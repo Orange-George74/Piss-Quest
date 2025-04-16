@@ -6,6 +6,7 @@ import { useGameState } from "./lib/stores/useGameState";
 import { CONTROLS } from "./lib/constants";
 import BathroomScene from "./components/Game/BathroomScene";
 import Controls from "./components/Game/Controls";
+import GameTimers from "./components/Game/GameTimers";
 import GameUI from "./components/Game/GameUI";
 import SoundManager from "./components/Game/SoundManager";
 import MainMenu from "./components/Menu/MainMenu";
@@ -78,8 +79,13 @@ function App() {
                   <BathroomScene />
                 </Suspense>
                 
-                {/* Player Controls - Only active during gameplay */}
-                {gamePhase === 'playing' && <Controls />}
+                {/* Player Controls and Timers - Only active during gameplay */}
+                {gamePhase === 'playing' && (
+                  <>
+                    <Controls />
+                    <GameTimers />
+                  </>
+                )}
               </Canvas>
               
               {/* Game UI */}

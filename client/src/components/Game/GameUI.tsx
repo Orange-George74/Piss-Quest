@@ -1,24 +1,11 @@
 import React, { useEffect } from 'react';
-import { useFrame } from '@react-three/fiber';
 import { useGameState } from '../../lib/stores/useGameState';
 import { GAME_CONSTANTS } from '../../lib/constants';
 
 const GameUI: React.FC = () => {
   const { 
-    score, squirtsLeft, refillProgress, isRefilling,
-    updateRefill, updateBonusTimer, gamePhase
+    score, squirtsLeft, refillProgress, isRefilling, gamePhase
   } = useGameState();
-  
-  // Update timers
-  useFrame((_, delta) => {
-    if (gamePhase !== 'playing') return;
-    
-    // Update refill timer
-    updateRefill(delta);
-    
-    // Update bonus timer
-    updateBonusTimer(delta);
-  });
   
   return (
     <div style={{
