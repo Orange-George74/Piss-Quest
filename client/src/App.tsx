@@ -65,24 +65,18 @@ function App() {
             <>
               <div style={{ width: '100%', height: '100%', position: 'absolute' }}>
                 <Canvas
-                  style={{ background: '#4a6d8c' }}
-                  camera={{ position: [0, 1.7, 0.5], fov: 60 }}
+                  camera={{ position: [0, 1.7, 0.5], fov: 70 }}
                 >
-                  {/* Basic scene - simplified for debugging */}
-                  <ambientLight intensity={0.8} />
-                  <directionalLight position={[5, 5, 5]} intensity={1} />
-                  
-                  {/* Simple object to confirm render is working */}
-                  <mesh position={[0, 0, -5]}>
-                    <boxGeometry args={[1, 1, 1]} />
-                    <meshStandardMaterial color="hotpink" />
-                  </mesh>
-                  
-                  {/* Game Scene (when stable) */}
+                  {/* Game Scene */}
                   <BathroomScene />
                   
                   {/* Player Controls and Timers - Only active during gameplay */}
-                  {gamePhase === 'playing' && <GameTimers />}
+                  {gamePhase === 'playing' && (
+                    <>
+                      <Controls />
+                      <GameTimers />
+                    </>
+                  )}
                 </Canvas>
               </div>
               

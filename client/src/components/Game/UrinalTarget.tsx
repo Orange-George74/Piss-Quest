@@ -1,7 +1,6 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
-import { useTexture } from '@react-three/drei';
 import { GAME_CONSTANTS } from '../../lib/constants';
 import { useGameState } from '../../lib/stores/useGameState';
 
@@ -15,30 +14,6 @@ const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
   const bonusRef = useRef<THREE.Mesh>(null);
   
   console.log("Rendering UrinalTarget at position:", position);
-  
-  // Load textures
-  const urinalTexture = useTexture('/textures/urinal.svg');
-  const targetTexture = useTexture('/textures/target.svg');
-  const bonusTexture = useTexture('/textures/bonus.svg');
-  
-  // Log when textures are loaded
-  useEffect(() => {
-    if (urinalTexture) {
-      console.log("Urinal texture loaded successfully");
-    }
-    if (targetTexture) {
-      console.log("Target texture loaded successfully");
-    }
-    if (bonusTexture) {
-      console.log("Bonus texture loaded successfully");
-    }
-  }, [urinalTexture, targetTexture, bonusTexture]);
-  
-  // Log when component mounts
-  useEffect(() => {
-    console.log("UrinalTarget component mounted");
-    return () => console.log("UrinalTarget component unmounted");
-  }, []);
   
   // Get game state
   const { bonusActive, bonusPosition } = useGameState();
@@ -68,7 +43,6 @@ const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
       <mesh receiveShadow position={[0, 0, 0]}>
         <boxGeometry args={[0.6, 1, 0.4]} />
         <meshStandardMaterial 
-          map={urinalTexture} 
           color="white" 
         />
       </mesh>
@@ -82,8 +56,7 @@ const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
       >
         <planeGeometry args={[GAME_CONSTANTS.TARGET_SIZE * 2, GAME_CONSTANTS.TARGET_SIZE * 2]} />
         <meshStandardMaterial 
-          map={targetTexture}
-          transparent={true}
+          color="red"
         />
       </mesh>
       
@@ -96,8 +69,6 @@ const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
       >
         <planeGeometry args={[0.1, 0.1]} />
         <meshStandardMaterial 
-          map={bonusTexture}
-          transparent={true}
           color="#FFD700"
           emissive="#FFD700"
           emissiveIntensity={0.5}

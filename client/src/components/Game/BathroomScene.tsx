@@ -1,46 +1,83 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import * as THREE from 'three';
+import { useFrame } from '@react-three/fiber';
 import { ROOM_LAYOUT } from '../../lib/constants';
+import UrinalTarget from './UrinalTarget';
+import Character from './Character';
 
-// Simplified bathroom scene for debugging
 const BathroomScene: React.FC = () => {
-  console.log("Rendering simplified bathroom scene");
+  const groupRef = useRef<THREE.Group>(null);
   
+  console.log("Rendering bathroom scene with urinal target");
+  
+  // Update scene
+  useFrame((state, delta) => {
+    if (groupRef.current) {
+      // Any ambient animations can go here
+    }
+  });
+
   return (
-    <group>
-      {/* Simple lighting */}
-      <ambientLight intensity={0.8} />
-      <directionalLight 
-        position={[1, 2, 3]} 
-        intensity={1}
+    <group ref={groupRef}>
+      {/* Ambient light for general illumination */}
+      <ambientLight intensity={0.5} />
+      
+      {/* Main light source - overhead light */}
+      <pointLight 
+        position={[0, 2.5, 0]} 
+        intensity={1} 
+        color="#ffffff" 
+        castShadow
       />
       
       {/* Floor */}
       <mesh 
         rotation={[-Math.PI / 2, 0, 0]} 
-        position={[0, 0, 0]}
+        position={[0, 0, 0]} 
+        receiveShadow
       >
-        <planeGeometry args={[5, 5]} />
-        <meshStandardMaterial color="#8899aa" />
+        <planeGeometry args={[ROOM_LAYOUT.ROOM_WIDTH, ROOM_LAYOUT.ROOM_DEPTH]} />
+        <meshStandardMaterial 
+          color={ROOM_LAYOUT.FLOOR_COLOR}
+        />
       </mesh>
       
-      {/* Back wall */}
-      <mesh position={[0, 1.5, -2.5]}>
-        <boxGeometry args={[5, 3, 0.1]} />
-        <meshStandardMaterial color="#aabbcc" />
+      {/* Walls */}
+      {/* Back wall with urinal */}
+      <mesh position={[0, ROOM_LAYOUT.WALL_HEIGHT / 2, -ROOM_LAYOUT.ROOM_DEPTH / 2]} receiveShadow>
+        <boxGeometry args={[ROOM_LAYOUT.ROOM_WIDTH, ROOM_LAYOUT.WALL_HEIGHT, 0.1]} />
+        <meshStandardMaterial 
+          color={ROOM_LAYOUT.WALL_COLOR}
+        />
       </mesh>
       
-      {/* Target */}
-      <mesh position={[0, 1.2, -2.4]}>
-        <circleGeometry args={[0.3, 32]} />
-        <meshStandardMaterial color="red" />
+      {/* Left wall */}
+      <mesh position={[-ROOM_LAYOUT.ROOM_WIDTH / 2, ROOM_LAYOUT.WALL_HEIGHT / 2, 0]} receiveShadow>
+        <boxGeometry args={[0.1, ROOM_LAYOUT.WALL_HEIGHT, ROOM_LAYOUT.ROOM_DEPTH]} />
+        <meshStandardMaterial 
+          color={ROOM_LAYOUT.WALL_COLOR}
+        />
       </mesh>
       
-      {/* Simple character */}
-      <mesh position={[0, 0.5, 0]}>
-        <boxGeometry args={[0.2, 0.2, 0.2]} />
-        <meshStandardMaterial color="orange" />
+      {/* Right wall */}
+      <mesh position={[ROOM_LAYOUT.ROOM_WIDTH / 2, ROOM_LAYOUT.WALL_HEIGHT / 2, 0]} receiveShadow>
+        <boxGeometry args={[0.1, ROOM_LAYOUT.WALL_HEIGHT, ROOM_LAYOUT.ROOM_DEPTH]} />
+        <meshStandardMaterial 
+          color={ROOM_LAYOUT.WALL_COLOR}
+        />
       </mesh>
+      
+      {/* Ceiling */}
+      <mesh position={[0, ROOM_LAYOUT.WALL_HEIGHT, 0]} receiveShadow>
+        <planeGeometry args={[ROOM_LAYOUT.ROOM_WIDTH, ROOM_LAYOUT.ROOM_DEPTH]} />
+        <meshStandardMaterial color="#e0e0e0" />
+      </mesh>
+      
+      {/* Urinal with target */}
+      <UrinalTarget position={ROOM_LAYOUT.URINAL_POSITION} />
+      
+      {/* Character hands/model */}
+      <Character />
     </group>
   );
 };
