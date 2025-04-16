@@ -1,0 +1,73 @@
+import * as THREE from 'three';
+
+// Control mapping for keyboard
+export const CONTROLS = [
+  { name: 'shoot', keys: ['Space', 'MouseLeft'] },
+  { name: 'restart', keys: ['KeyR'] },
+  { name: 'menu', keys: ['Escape'] },
+];
+
+// Game constants
+export const GAME_CONSTANTS = {
+  TOTAL_SQUIRTS: 10,
+  REFILL_TIME: 5, // seconds
+  MAX_SCORE: 1000,
+  BULLSEYE_SCORE: 100,
+  REGULAR_HIT_SCORE: 50,
+  BONUS_SCORE: 150,
+  BONUS_SPAWN_CHANCE: 0.3, // 30% chance per refill
+  BONUS_DURATION: 3, // seconds
+  PROJECTILE_SPEED: 0.5,
+  PROJECTILE_SIZE: 0.03,
+  PROJECTILE_COLOR: new THREE.Color(0xF9F6EE),
+  TARGET_SIZE: 0.3,
+  BULLSEYE_SIZE: 0.1,
+};
+
+// Sway effect constants
+export const SWAY_CONSTANTS = {
+  BASE_SWAY_SPEED: 0.5,
+  MAX_SWAY_SPEED: 3,
+  BASE_SWAY_AMPLITUDE: 0.02,
+  MAX_SWAY_AMPLITUDE: 0.15,
+  SWAY_PROGRESSION_RATE: 0.05,
+};
+
+// Game phase types
+export type GamePhase = 'menu' | 'character_selection' | 'playing' | 'game_over';
+
+// Score titles based on score
+export const SCORE_TITLES = [
+  { minScore: 0, title: "Peeing Rookie", message: "Did you even try to aim?" },
+  { minScore: 200, title: "Potty Trainee", message: "Not bad, but my grandma can aim better!" },
+  { minScore: 400, title: "Adequate Aim", message: "The janitor won't hate you... much." },
+  { minScore: 600, title: "Piss-Our Prodigy", message: "Your aim is becoming legendary!" },
+  { minScore: 800, title: "Golden Stream Master", message: "You've mastered the art of the aim!" },
+  { minScore: 950, title: "Urinal GOAT", message: "You should compete professionally!" },
+];
+
+// Character customization options
+export const CHARACTER_OPTIONS = {
+  SKIN_COLORS: [
+    { name: "Light", color: "#FFD6B0" },
+    { name: "Medium", color: "#E8B282" },
+    { name: "Tan", color: "#C68642" },
+    { name: "Dark", color: "#705038" },
+  ],
+  STREAM_COLORS: [
+    { name: "Normal", color: "#F9F6EE" },
+    { name: "Dehydrated", color: "#E5BE01" },
+    { name: "Healthy", color: "#FFE87C" },
+    { name: "Radioactive", color: "#39FF14" },
+  ]
+};
+
+// Room layout
+export const ROOM_LAYOUT = {
+  WALL_HEIGHT: 3,
+  ROOM_WIDTH: 5,
+  ROOM_DEPTH: 5,
+  URINAL_POSITION: new THREE.Vector3(0, 1.2, -2),
+  FLOOR_COLOR: '#a9a9a9',
+  WALL_COLOR: '#d3d3d3',
+};

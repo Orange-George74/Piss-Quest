@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Star shape -->
+  <path d="M 50 5 
+           L 61 40 
+           L 98 40 
+           L 68 60 
+           L 79 95 
+           L 50 75 
+           L 21 95 
+           L 32 60 
+           L 2 40 
+           L 39 40 
+           Z" 
+        fill="#ffdd00" 
+        stroke="#ff9900" 
+        stroke-width="2" />
+  
+  <!-- Inner glow -->
+  <path d="M 50 15 
+           L 59 42 
+           L 88 42 
+           L 65 58 
+           L 74 85 
+           L 50 70 
+           L 26 85 
+           L 35 58 
+           L 12 42 
+           L 41 42 
+           Z" 
+        fill="#ffffaa" />
+  
+  <!-- Text -->
+  <text x="50" y="55" 
+        font-family="Arial" 
+        font-size="18" 
+        font-weight="bold" 
+        text-anchor="middle" 
+        fill="#ff6600">2X</text>
+</svg>
