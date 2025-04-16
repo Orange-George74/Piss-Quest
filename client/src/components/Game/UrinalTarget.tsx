@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
@@ -14,10 +14,31 @@ const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
   const targetRef = useRef<THREE.Mesh>(null);
   const bonusRef = useRef<THREE.Mesh>(null);
   
+  console.log("Rendering UrinalTarget at position:", position);
+  
   // Load textures
   const urinalTexture = useTexture('/textures/urinal.svg');
   const targetTexture = useTexture('/textures/target.svg');
   const bonusTexture = useTexture('/textures/bonus.svg');
+  
+  // Log when textures are loaded
+  useEffect(() => {
+    if (urinalTexture) {
+      console.log("Urinal texture loaded successfully");
+    }
+    if (targetTexture) {
+      console.log("Target texture loaded successfully");
+    }
+    if (bonusTexture) {
+      console.log("Bonus texture loaded successfully");
+    }
+  }, [urinalTexture, targetTexture, bonusTexture]);
+  
+  // Log when component mounts
+  useEffect(() => {
+    console.log("UrinalTarget component mounted");
+    return () => console.log("UrinalTarget component unmounted");
+  }, []);
   
   // Get game state
   const { bonusActive, bonusPosition } = useGameState();

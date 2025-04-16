@@ -19,6 +19,11 @@ function App() {
   const { gamePhase } = useGameState();
   const [showCanvas, setShowCanvas] = useState(false);
   const { setBackgroundMusic, setHitSound, setSuccessSound } = useAudio();
+  
+  // Log game phase changes for debugging
+  useEffect(() => {
+    console.log("Game phase changed to:", gamePhase);
+  }, [gamePhase]);
 
   // Initialize sound effects
   useEffect(() => {
@@ -59,6 +64,7 @@ function App() {
           {(gamePhase === 'playing' || gamePhase === 'game_over') && (
             <>
               <Canvas
+                id="gameCanvas"
                 shadows
                 camera={{
                   position: [0, 1.7, 0.5], // First-person position (eye height)
@@ -69,6 +75,12 @@ function App() {
                 gl={{
                   antialias: true,
                   alpha: false
+                }}
+                onCreated={(state) => {
+                  console.log("Canvas created successfully!", state);
+                }}
+                style={{
+                  background: '#4a6d8c' // Add a distinct background color for debugging
                 }}
               >
                 <color attach="background" args={["#121212"]} />
