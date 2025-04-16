@@ -63,42 +63,28 @@ function App() {
           
           {(gamePhase === 'playing' || gamePhase === 'game_over') && (
             <>
-              <Canvas
-                id="gameCanvas"
-                shadows
-                camera={{
-                  position: [0, 1.7, 0.5], // First-person position (eye height)
-                  fov: 70,
-                  near: 0.1,
-                  far: 100
-                }}
-                gl={{
-                  antialias: true,
-                  alpha: false
-                }}
-                onCreated={(state) => {
-                  console.log("Canvas created successfully!", state);
-                }}
-                style={{
-                  background: '#4a6d8c' // Add a distinct background color for debugging
-                }}
-              >
-                <color attach="background" args={["#121212"]} />
-                <fog attach="fog" args={["#121212", 1, 15]} />
-                
-                {/* Game Scene */}
-                <Suspense fallback={null}>
+              <div style={{ width: '100%', height: '100%', position: 'absolute' }}>
+                <Canvas
+                  style={{ background: '#4a6d8c' }}
+                  camera={{ position: [0, 1.7, 0.5], fov: 60 }}
+                >
+                  {/* Basic scene - simplified for debugging */}
+                  <ambientLight intensity={0.8} />
+                  <directionalLight position={[5, 5, 5]} intensity={1} />
+                  
+                  {/* Simple object to confirm render is working */}
+                  <mesh position={[0, 0, -5]}>
+                    <boxGeometry args={[1, 1, 1]} />
+                    <meshStandardMaterial color="hotpink" />
+                  </mesh>
+                  
+                  {/* Game Scene (when stable) */}
                   <BathroomScene />
-                </Suspense>
-                
-                {/* Player Controls and Timers - Only active during gameplay */}
-                {gamePhase === 'playing' && (
-                  <>
-                    <Controls />
-                    <GameTimers />
-                  </>
-                )}
-              </Canvas>
+                  
+                  {/* Player Controls and Timers - Only active during gameplay */}
+                  {gamePhase === 'playing' && <GameTimers />}
+                </Canvas>
+              </div>
               
               {/* Game UI */}
               <GameUI />
