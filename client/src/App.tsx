@@ -65,16 +65,19 @@ function App() {
             <>
               <div style={{ width: '100%', height: '100%', position: 'absolute' }}>
                 <Canvas
+                  style={{ background: '#5c8ca7' }}
                   camera={{ 
-                    position: [0, 1.7, 0.7],  // Standing position (eye level)
-                    fov: 70,
-                    rotation: [Math.PI * -0.15, 0, 0] // Looking down at the urinal
+                    position: [0, 0.5, 1],
+                    fov: 60,
+                    near: 0.1,
+                    far: 100,
+                    rotation: [-0.3, 0, 0]
                   }}
                 >
-                  {/* Game Scene */}
+                  {/* Basic scene with urinal and target */}
                   <BathroomScene />
                   
-                  {/* Player Controls and Timers - Only active during gameplay */}
+                  {/* Handle shooting */}
                   {gamePhase === 'playing' && (
                     <>
                       <Controls />
