@@ -65,7 +65,11 @@ function App() {
             <>
               <div style={{ width: '100%', height: '100%', position: 'absolute' }}>
                 <Canvas
-                  camera={{ position: [0, 1.7, 0.5], fov: 70 }}
+                  camera={{ 
+                    position: [0, 1.7, 0.7],  // Standing position (eye level)
+                    fov: 70,
+                    rotation: [Math.PI * -0.15, 0, 0] // Looking down at the urinal
+                  }}
                 >
                   {/* Game Scene */}
                   <BathroomScene />

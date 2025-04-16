@@ -67,7 +67,7 @@ export const ROOM_LAYOUT = {
   WALL_HEIGHT: 3,
   ROOM_WIDTH: 5,
   ROOM_DEPTH: 5,
-  URINAL_POSITION: new THREE.Vector3(0, 1.2, -2),
+  URINAL_POSITION: new THREE.Vector3(0, 1.0, -1.2), // Moved closer and lower
   FLOOR_COLOR: '#a9a9a9',
   WALL_COLOR: '#d3d3d3',
 };

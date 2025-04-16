@@ -33,44 +33,54 @@ const Character: React.FC = () => {
   
   return (
     <group ref={playerModelRef}>
-      {/* Left hand */}
+      {/* Both hands holding the "equipment" */}
       <group 
-        ref={leftHandRef}
-        position={[-0.2, -0.3, -0.2]}
-        rotation={[0.3, 0.1, 0]}
+        position={[0, -0.5, -0.4]} // Lower in the view
+        rotation={[0.5, 0, 0]} // Tilted down to point at urinal
       >
-        <mesh castShadow>
-          <boxGeometry args={[0.04, 0.1, 0.04]} />
+        {/* Left hand */}
+        <group 
+          ref={leftHandRef}
+          position={[-0.08, 0, 0]}
+          rotation={[0, 0.2, 0]}
+        >
+          <mesh castShadow>
+            <boxGeometry args={[0.04, 0.08, 0.04]} />
+            <meshStandardMaterial color={skinColor} />
+          </mesh>
+          {/* Thumb */}
+          <mesh position={[-0.025, 0, 0.02]} rotation={[0, 0, 0.3]} castShadow>
+            <boxGeometry args={[0.02, 0.05, 0.02]} />
+            <meshStandardMaterial color={skinColor} />
+          </mesh>
+        </group>
+        
+        {/* Right hand */}
+        <group 
+          ref={rightHandRef}
+          position={[0.08, 0, 0]}
+          rotation={[0, -0.2, 0]}
+        >
+          <mesh castShadow>
+            <boxGeometry args={[0.04, 0.08, 0.04]} />
+            <meshStandardMaterial color={skinColor} />
+          </mesh>
+          {/* Thumb */}
+          <mesh position={[0.025, 0, 0.02]} rotation={[0, 0, -0.3]} castShadow>
+            <boxGeometry args={[0.02, 0.05, 0.02]} />
+            <meshStandardMaterial color={skinColor} />
+          </mesh>
+        </group>
+        
+        {/* Player "anatomy" (simplified) - between the hands */}
+        <mesh position={[0, 0, 0.015]} castShadow>
+          <cylinderGeometry args={[0.02, 0.02, 0.15, 8]} />
           <meshStandardMaterial color={skinColor} />
         </mesh>
-        {/* Fingers */}
-        <mesh position={[0, -0.06, 0]} castShadow>
-          <boxGeometry args={[0.035, 0.05, 0.035]} />
-          <meshStandardMaterial color={skinColor} />
-        </mesh>
-      </group>
-      
-      {/* Right hand */}
-      <group 
-        ref={rightHandRef}
-        position={[0.15, -0.3, -0.3]}
-        rotation={[0.2, -0.3, 0]}
-      >
-        <mesh castShadow>
-          <boxGeometry args={[0.04, 0.1, 0.04]} />
-          <meshStandardMaterial color={skinColor} />
-        </mesh>
-        {/* Fingers */}
-        <mesh position={[0, -0.06, 0]} castShadow>
-          <boxGeometry args={[0.035, 0.05, 0.035]} />
-          <meshStandardMaterial color={skinColor} />
-        </mesh>
-      </group>
-      
-      {/* Player "anatomy" (simplified) */}
-      <group position={[0, -0.4, -0.3]}>
-        <mesh castShadow>
-          <cylinderGeometry args={[0.02, 0.02, 0.1, 8]} />
+        
+        {/* End of the "equipment" - where streams come from */}
+        <mesh position={[0, 0, 0.09]} castShadow>
+          <sphereGeometry args={[0.025, 8, 8]} />
           <meshStandardMaterial color={skinColor} />
         </mesh>
       </group>
