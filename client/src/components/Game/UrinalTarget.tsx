@@ -120,10 +120,10 @@ const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
     <group ref={groupRef} position={position}>
       {/* Spotlight focused on the target */}
       <spotLight
-        position={[0, 0.1, 0.1]}
-        angle={0.5}
-        penumbra={0.5}
-        intensity={2}
+        position={[0, 0.2, 0.2]}
+        angle={0.7}
+        penumbra={0.7}
+        intensity={4}
         distance={0.5}
         color={"#ffffff"}
         castShadow={false}
@@ -131,22 +131,22 @@ const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
       
       {/* Target backing (paper square) */}
       <mesh
-        position={[0, 0, -0.047]}
-        rotation={[0.3, 0, 0]}
+        position={[0, 0, -0.07]}
+        rotation={[-0.2, 0, 0]}
         receiveShadow
       >
-        <boxGeometry args={[0.36, 0.36, 0.005]} />
+        <boxGeometry args={[0.25, 0.25, 0.005]} />
         <meshStandardMaterial color="#e6d6a9" roughness={0.9} />
       </mesh>
       
       {/* Target in the urinal */}
       <mesh 
         ref={targetRef}
-        position={[0, 0, -0.044]} 
-        rotation={[0.3, 0, 0]}
+        position={[0, 0, -0.065]} 
+        rotation={[-0.2, 0, 0]}
         receiveShadow
       >
-        <planeGeometry args={[0.35, 0.35]} />
+        <planeGeometry args={[0.24, 0.24]} />
         <meshStandardMaterial 
           map={targetTexture}
           side={THREE.DoubleSide}

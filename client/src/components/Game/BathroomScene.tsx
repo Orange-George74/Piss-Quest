@@ -161,7 +161,7 @@ const BathroomScene: React.FC = () => {
       )}
       
       {/* Bullseye target in the urinal */}
-      <UrinalTarget position={new THREE.Vector3(0, -0.1, -0.3)} />
+      <UrinalTarget position={new THREE.Vector3(0, -0.25, -0.25)} />
       
       {/* Small puddle at bottom of urinal */}
       <mesh position={[0, -0.36, -0.45]} rotation={[-Math.PI/2, 0, 0]}>
