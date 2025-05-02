@@ -119,37 +119,52 @@ const GameUI: React.FC = () => {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        zIndex: 100
+        zIndex: 100,
+        border: '3px solid black',
+        overflow: 'hidden'
       }}>
-        {/* Red outer ring */}
+        {/* Outer target ring */}
         <div style={{
-          width: '200px',
-          height: '200px',
+          position: 'absolute',
+          width: '165px',
+          height: '165px',
           borderRadius: '50%',
-          backgroundColor: 'red',
-          display: 'flex',
-          justifyContent: 'center',
-          alignItems: 'center'
-        }}>
-          {/* Blue middle ring */}
-          <div style={{
-            width: '130px',
-            height: '130px',
-            borderRadius: '50%',
-            backgroundColor: 'blue',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center'
-          }}>
-            {/* Black bullseye center */}
-            <div style={{
-              width: '60px',
-              height: '60px',
-              borderRadius: '50%',
-              backgroundColor: 'black'
-            }}></div>
-          </div>
-        </div>
+          border: '3px solid black',
+        }}></div>
+        
+        {/* Middle target ring */}
+        <div style={{
+          position: 'absolute',
+          width: '110px',
+          height: '110px',
+          borderRadius: '50%',
+          border: '3px solid black',
+        }}></div>
+        
+        {/* Red bullseye center */}
+        <div style={{
+          position: 'absolute',
+          width: '60px',
+          height: '60px',
+          borderRadius: '50%',
+          backgroundColor: '#d20000'
+        }}></div>
+        
+        {/* Vertical line */}
+        <div style={{
+          position: 'absolute',
+          width: '3px',
+          height: '250px',
+          backgroundColor: 'black'
+        }}></div>
+        
+        {/* Horizontal line */}
+        <div style={{
+          position: 'absolute',
+          width: '250px',
+          height: '3px',
+          backgroundColor: 'black'
+        }}></div>
       </div>
       
       {/* Crosshair (always centered) */}
