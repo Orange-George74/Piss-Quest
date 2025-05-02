@@ -110,12 +110,12 @@ const GameUI: React.FC = () => {
         position: 'absolute',
         top: '50%',
         left: '50%',
-        transform: 'translate(-50%, -50%) translateY(40px)',
-        width: '140px',
-        height: '140px',
+        transform: 'translate(-50%, -50%) translateY(80px)',
+        width: '200px',
+        height: '200px',
         borderRadius: '50%',
         backgroundColor: 'white',
-        boxShadow: '0 0 15px 5px rgba(255,255,255,0.7)',
+        boxShadow: '0 0 20px 10px rgba(255,255,255,0.8)',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
@@ -123,38 +123,38 @@ const GameUI: React.FC = () => {
       }}>
         {/* Red outer ring */}
         <div style={{
-          width: '120px',
-          height: '120px',
+          width: '170px',
+          height: '170px',
           borderRadius: '50%',
-          border: '10px solid red',
+          border: '15px solid red',
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center'
         }}>
           {/* Blue middle ring */}
           <div style={{
-            width: '80px',
-            height: '80px',
+            width: '120px',
+            height: '120px',
             borderRadius: '50%',
-            border: '8px solid blue',
+            border: '12px solid blue',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center'
           }}>
             {/* Yellow inner ring */}
             <div style={{
-              width: '50px',
-              height: '50px',
+              width: '75px',
+              height: '75px',
               borderRadius: '50%',
-              border: '6px solid yellow',
+              border: '9px solid yellow',
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center'
             }}>
               {/* Black bullseye center */}
               <div style={{
-                width: '25px',
-                height: '25px',
+                width: '35px',
+                height: '35px',
                 borderRadius: '50%',
                 backgroundColor: 'black'
               }}></div>
