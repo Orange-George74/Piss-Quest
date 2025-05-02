@@ -86,8 +86,8 @@ const Controls: React.FC = () => {
             proj.velocity.clone().multiplyScalar(delta)
           );
           
-          // Check for hitting the target on wall
-          if (newPos.z < -1.4 && Math.abs(newPos.x) < 0.25 && Math.abs(newPos.y - 0.7) < 0.25) {
+          // Check for hitting anywhere on the urinal
+          if (newPos.z < -1.7 && Math.abs(newPos.x) < 0.4 && newPos.y > 0 && newPos.y < 1.1) {
             // Determine hit type
             const distFromCenter = Math.sqrt(
               Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.7, 2)
@@ -156,7 +156,7 @@ const Controls: React.FC = () => {
     // Create new projectile
     const newProjectile: Projectile = {
       id: nanoid(),
-      position: new THREE.Vector3(0, 0.9, -0.5), // Start from player position
+      position: new THREE.Vector3(0, 0.7, 0), // Start right at camera position
       velocity: velocity,
       createdAt: Date.now()
     };
