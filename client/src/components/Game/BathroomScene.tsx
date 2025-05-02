@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import * as THREE from 'three';
-import { useLoader, useFrame } from '@react-three/fiber';
+import { useLoader } from '@react-three/fiber';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 
 // Bathroom scene with urinal, first-person view
@@ -91,11 +91,9 @@ const BathroomScene: React.FC = () => {
     }
   }, []);
   
-  // Add wobble animation to the stream
-  useFrame((state) => {
+  // Update stream animation
+  const streamAnimation = (time: number) => {
     if (streamRef.current) {
-      const time = state.clock.getElapsedTime();
-      
       // Apply wobble to each droplet in the stream
       streamRef.current.children.forEach((child, i) => {
         if (i > 2) { // Don't animate the first few segments close to the "source"
@@ -115,7 +113,26 @@ const BathroomScene: React.FC = () => {
         }
       });
     }
-  });
+  };
+  
+  // Use frame loop for animation
+  useEffect(() => {
+    let frameId: number;
+    let startTime = Date.now();
+    
+    const animate = () => {
+      const now = Date.now();
+      const elapsed = (now - startTime) / 1000;
+      streamAnimation(elapsed);
+      frameId = requestAnimationFrame(animate);
+    };
+    
+    animate();
+    
+    return () => {
+      cancelAnimationFrame(frameId);
+    };
+  }, []);
   
   return (
     // First-person view - no rotation to simulate looking straight ahead
