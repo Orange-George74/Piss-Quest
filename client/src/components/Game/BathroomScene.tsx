@@ -32,6 +32,7 @@ const BathroomScene: React.FC = () => {
       // Apply materials to the model
       urinalModel.traverse((child: any) => {
         if (child instanceof THREE.Mesh) {
+          // Keep most of the urinal white
           child.material = new THREE.MeshStandardMaterial({ 
             color: '#ffffff',
             roughness: 0.2,
@@ -207,29 +208,47 @@ const BathroomScene: React.FC = () => {
         </group>
       )}
       
-      {/* Large target on wall behind urinal */}
-      <mesh 
-        position={[0, 0, -0.7]} 
-        rotation={[0, 0, 0]}
-      >
-        <planeGeometry args={[0.5, 0.5]} />
-        <meshStandardMaterial 
-          map={targetTexture} 
-          transparent={true}
-          side={THREE.DoubleSide}
-          emissive={"#ffffff"}
-          emissiveIntensity={0.5}
-        />
-      </mesh>
+      {/* ULTRA BRIGHT TARGET at the back of the urinal */}
+      <group position={[0, -0.10, -0.50]}>
+        {/* White background with red edges */}
+        <mesh>
+          <circleGeometry args={[0.2, 32]} />
+          <meshBasicMaterial color="white" />
+        </mesh>
+        
+        {/* Outer red ring */}
+        <mesh position={[0, 0, 0.001]}>
+          <ringGeometry args={[0.15, 0.18, 32]} />
+          <meshBasicMaterial color="red" />
+        </mesh>
+        
+        {/* Middle blue ring */}
+        <mesh position={[0, 0, 0.002]}>
+          <ringGeometry args={[0.08, 0.11, 32]} />
+          <meshBasicMaterial color="blue" />
+        </mesh>
+        
+        {/* Inner yellow ring */}
+        <mesh position={[0, 0, 0.003]}>
+          <ringGeometry args={[0.03, 0.06, 32]} />
+          <meshBasicMaterial color="yellow" />
+        </mesh>
+        
+        {/* Bullseye center */}
+        <mesh position={[0, 0, 0.004]}>
+          <circleGeometry args={[0.02, 32]} />
+          <meshBasicMaterial color="black" />
+        </mesh>
+      </group>
       
-      {/* Strong spotlight on target */}
+      {/* SUPER INTENSE spotlight directly on target */}
       <spotLight 
-        position={[0, 0.5, 0]} 
-        target-position={[0, 0, -0.7]}
+        position={[0, 0.1, 0]} 
+        target-position={[0, -0.1, -0.5]}
         angle={0.5} 
-        penumbra={0.5} 
-        distance={1.5}
-        intensity={10}
+        penumbra={0} 
+        distance={0.8}
+        intensity={30}
         color={"#ffffff"}
       />
       
