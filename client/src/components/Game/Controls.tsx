@@ -87,10 +87,10 @@ const Controls: React.FC = () => {
           );
           
           // Check for hitting the target on wall
-          if (newPos.z < -2.98 && Math.abs(newPos.x) < 0.25 && Math.abs(newPos.y - 1) < 0.25) {
+          if (newPos.z < -1.4 && Math.abs(newPos.x) < 0.25 && Math.abs(newPos.y - 0.7) < 0.25) {
             // Determine hit type
             const distFromCenter = Math.sqrt(
-              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 1, 2)
+              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.7, 2)
             );
             
             // Bullseye hit (center white dot)
