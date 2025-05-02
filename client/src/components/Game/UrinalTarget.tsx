@@ -8,7 +8,7 @@ interface UrinalTargetProps {
   position: THREE.Vector3;
 }
 
-// Create a bullseye target texture similar to the reference image
+// Create a traditional bullseye target texture similar to the reference image
 const createBullseyeTexture = () => {
   const canvas = document.createElement('canvas');
   canvas.width = 512;
@@ -19,54 +19,67 @@ const createBullseyeTexture = () => {
     const centerX = canvas.width / 2;
     const centerY = canvas.height / 2;
     
-    // Draw the outer blue ring (6 points)
+    // Draw tan/paper background
+    context.fillStyle = '#e6d6a9'; // Tan/beige paper color
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // Draw small marks in the corners to simulate paper folds
+    context.fillStyle = '#bba978';
+    context.fillRect(0, 0, 30, 30);
+    context.fillRect(canvas.width - 30, 0, 30, 30);
+    context.fillRect(0, canvas.height - 30, 30, 30);
+    context.fillRect(canvas.width - 30, canvas.height - 30, 30, 30);
+    
+    // Draw the concentric circles
+    const numRings = 10;
+    const maxRadius = 220;
+    const ringWidth = maxRadius / numRings;
+    
+    for (let i = numRings; i > 0; i--) {
+      context.beginPath();
+      context.arc(centerX, centerY, i * ringWidth, 0, Math.PI * 2);
+      context.strokeStyle = '#000000';
+      context.lineWidth = 1;
+      context.stroke();
+      
+      // Add ring numbers (1-10)
+      if (i < numRings) {
+        // Draw numbers around the ring in different positions
+        for (let angle = 0; angle < 2 * Math.PI; angle += Math.PI / 2) {
+          const x = centerX + (i * ringWidth + ringWidth/2) * Math.cos(angle);
+          const y = centerY + (i * ringWidth + ringWidth/2) * Math.sin(angle);
+          
+          context.save();
+          context.translate(x, y);
+          context.rotate(angle + Math.PI/2);
+          context.font = '12px Arial';
+          context.fillStyle = '#000000';
+          context.textAlign = 'center';
+          context.textBaseline = 'middle';
+          context.fillText(i.toString(), 0, 0);
+          context.restore();
+        }
+      }
+    }
+    
+    // Draw the black bullseye
     context.beginPath();
-    context.arc(centerX, centerY, 240, 0, Math.PI * 2);
-    context.fillStyle = '#1a4da6'; // Dark blue
+    context.arc(centerX, centerY, ringWidth, 0, Math.PI * 2);
+    context.fillStyle = '#000000';
     context.fill();
     
-    // Draw the white ring (7 points)
-    context.beginPath();
-    context.arc(centerX, centerY, 200, 0, Math.PI * 2);
-    context.fillStyle = 'white';
-    context.fill();
-    
-    // Draw the blue ring (8 points)
-    context.beginPath();
-    context.arc(centerX, centerY, 160, 0, Math.PI * 2);
-    context.fillStyle = '#1a4da6'; // Dark blue
-    context.fill();
-    
-    // Draw the red ring (9 points)
-    context.beginPath();
-    context.arc(centerX, centerY, 120, 0, Math.PI * 2);
-    context.fillStyle = '#b21a1a'; // Dark red
-    context.fill();
-    
-    // Draw the white ring
-    context.beginPath();
-    context.arc(centerX, centerY, 80, 0, Math.PI * 2);
-    context.fillStyle = 'white';
-    context.fill();
-    
-    // Draw the blue bullseye (10 points)
-    context.beginPath();
-    context.arc(centerX, centerY, 40, 0, Math.PI * 2);
-    context.fillStyle = '#1a4da6'; // Dark blue
-    context.fill();
-    
-    // Add text for point values
-    context.font = 'bold 28px Arial';
-    context.fillStyle = 'white';
-    context.textAlign = 'center';
-    context.textBaseline = 'middle';
-    
-    // Add the numbers
-    context.fillText('6', centerX - 220, centerY);
-    context.fillText('7', centerX - 180, centerY);
-    context.fillText('8', centerX - 140, centerY);
-    context.fillText('9', centerX - 100, centerY);
-    context.fillText('10', centerX - 40, centerY);
+    // Draw some subtle stain marks to make it look used
+    context.globalAlpha = 0.05;
+    for (let i = 0; i < 50; i++) {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height;
+      const radius = Math.random() * 10 + 5;
+      context.beginPath();
+      context.arc(x, y, radius, 0, Math.PI * 2);
+      context.fillStyle = '#a38d56';
+      context.fill();
+    }
+    context.globalAlpha = 1.0;
   }
   
   return canvas;
@@ -116,19 +129,28 @@ const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
         castShadow={false}
       />
       
-      {/* Target in the urinal */}
-      <mesh 
-        ref={targetRef}
-        position={[0, 0, -0.05]} 
+      {/* Target backing (paper square) */}
+      <mesh
+        position={[0, 0, -0.047]}
         rotation={[0.3, 0, 0]}
         receiveShadow
       >
-        <circleGeometry args={[0.18, 32]} />
+        <boxGeometry args={[0.36, 0.36, 0.005]} />
+        <meshStandardMaterial color="#e6d6a9" roughness={0.9} />
+      </mesh>
+      
+      {/* Target in the urinal */}
+      <mesh 
+        ref={targetRef}
+        position={[0, 0, -0.044]} 
+        rotation={[0.3, 0, 0]}
+        receiveShadow
+      >
+        <planeGeometry args={[0.35, 0.35]} />
         <meshStandardMaterial 
           map={targetTexture}
           side={THREE.DoubleSide}
-          emissive={"#ffffff"}
-          emissiveIntensity={0.2}
+          roughness={0.8}
         />
       </mesh>
       
