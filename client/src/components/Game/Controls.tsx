@@ -63,7 +63,7 @@ const Controls: React.FC = () => {
     // increaseDrunkenness(delta);
     
     // Keep camera stable - no swaying yet
-    camera.rotation.x = 0;
+    camera.rotation.x = -0.2;
     camera.rotation.z = 0;
     
     // Handle keyboard shooting
@@ -86,11 +86,11 @@ const Controls: React.FC = () => {
             proj.velocity.clone().multiplyScalar(delta)
           );
           
-          // Check for hitting the urinal target area (simplified black silhouette with target) 
-          if (newPos.z < -3.4 && Math.abs(newPos.x) < 0.2 && Math.abs(newPos.y - 1.0) < 0.2) {
+          // Check for hitting the urinal target area (white urinal with target)
+          if (newPos.z < -5.3 && Math.abs(newPos.x) < 0.4 && Math.abs(newPos.y - 0.85) < 0.45) {
             // Determine hit type
             const distFromCenter = Math.sqrt(
-              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 1.0, 2)
+              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.85, 2)
             );
             
             // Bullseye hit (center white dot)
@@ -118,7 +118,7 @@ const Controls: React.FC = () => {
           }
           
           // Remove if out of bounds or too old
-          if (newPos.z < -5 || newPos.y < -1 || newPos.y > 3 || Math.abs(newPos.x) > 3 || 
+          if (newPos.z < -6 || newPos.y < -1 || newPos.y > 3 || Math.abs(newPos.x) > 3 || 
               Date.now() - proj.createdAt > 5000) {
             return { ...proj, remove: true };
           }
