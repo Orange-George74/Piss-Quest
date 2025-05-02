@@ -12,10 +12,10 @@ const BathroomScene: React.FC = () => {
       <directionalLight position={[0, 5, 5]} intensity={1.8} />
       <hemisphereLight intensity={1.0} />
       
-      {/* Add a spot light aimed at the urinal */}
+      {/* Add a spot light aimed at the urinal - reduced intensity */}
       <spotLight 
         position={[0, 1.5, 0]} 
-        intensity={1.2} 
+        intensity={0.8} 
         angle={0.5} 
         penumbra={0.5} 
         target-position={[0, 0.65, -1.0]}
@@ -24,10 +24,10 @@ const BathroomScene: React.FC = () => {
       
       {/* Full height bathroom walls - tiled */}
       <group>
-        {/* Back wall (large and extends to top of screen) - darker for better contrast */}
+        {/* Back wall (large and extends to top of screen) - much darker for better contrast */}
         <mesh position={[0, 2, -2]} receiveShadow>
           <planeGeometry args={[5, 6]} />
-          <meshStandardMaterial color="#c0c0c0" />
+          <meshStandardMaterial color="#a0a0a0" />
         </mesh>
         
         {/* Floor */}
@@ -76,7 +76,7 @@ const BathroomScene: React.FC = () => {
         {/* Main urinal body - more oval shape */}
         <mesh rotation={[0, 0, 0]} castShadow receiveShadow>
           <boxGeometry args={[1.2, 0.7, 0.6]} />
-          <meshStandardMaterial color="#f5f5f5" roughness={0.15} />
+          <meshStandardMaterial color="#e0e0e0" roughness={0.3} />
         </mesh>
         
         {/* Wall-mounted plate on top of urinal */}
@@ -85,10 +85,10 @@ const BathroomScene: React.FC = () => {
           <meshStandardMaterial color="#d8d8d8" roughness={0.4} />
         </mesh>
         
-        {/* Urinal inner bowl - curved shape */}
+        {/* Urinal inner bowl - curved shape - less bright */}
         <mesh position={[0, -0.1, 0.05]} rotation={[Math.PI/12, 0, 0]}>
           <sphereGeometry args={[0.52, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2]} />
-          <meshStandardMaterial color="#e8e8e8" roughness={0.25} metalness={0.1} />
+          <meshStandardMaterial color="#d5d5d5" roughness={0.3} metalness={0.05} />
         </mesh>
         
         {/* Rim/edge of urinal - for better definition */}
