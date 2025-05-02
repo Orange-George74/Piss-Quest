@@ -46,94 +46,6 @@ const BathroomScene: React.FC = () => {
     }
   }, [urinalModel]);
   
-  // Create a pee stream animation
-  const streamRef = useRef<THREE.Group>(null);
-  
-  // Create and animate the stream
-  useEffect(() => {
-    const streamPoints = [];
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, -0.25, 0.3),  // Starting from player position
-      new THREE.Vector3(0, -0.3, 0.1),   // Curve downward
-      new THREE.Vector3(0, -0.35, -0.3), // Curve toward urinal
-      new THREE.Vector3(0, -0.38, -0.5), // Ending in urinal
-    ]);
-    
-    // Create points along the curve
-    const numPoints = 15;
-    for (let i = 0; i <= numPoints; i++) {
-      streamPoints.push(curve.getPoint(i / numPoints));
-    }
-    
-    // Create spheres for the stream
-    if (streamRef.current) {
-      // Clear any existing children
-      while (streamRef.current.children.length > 0) {
-        streamRef.current.remove(streamRef.current.children[0]);
-      }
-      
-      // Add new stream elements
-      streamPoints.forEach((point, i) => {
-        const size = 0.018 - (i * 0.001); // Gradually smaller
-        const sphere = new THREE.Mesh(
-          new THREE.SphereGeometry(size, 8, 8),
-          new THREE.MeshStandardMaterial({
-            color: '#f1e9b9',
-            transparent: true,
-            opacity: 0.9 - (i / numPoints) * 0.3
-          })
-        );
-        sphere.position.copy(point);
-        sphere.userData.originalPosition = point.clone();
-        sphere.userData.randomOffset = Math.random() * 10;
-        streamRef.current?.add(sphere);
-      });
-    }
-  }, []);
-  
-  // Update stream animation
-  const streamAnimation = (time: number) => {
-    if (streamRef.current) {
-      // Apply wobble to each droplet in the stream
-      streamRef.current.children.forEach((child, i) => {
-        if (i > 2) { // Don't animate the first few segments close to the "source"
-          const mesh = child as THREE.Mesh;
-          const wobbleAmount = 0.002 + (i * 0.0002); // More wobble further from source
-          const wobbleSpeed = 10 + (i * 0.5);
-          
-          // Get original position
-          const original = mesh.userData.originalPosition as THREE.Vector3;
-          if (original) {
-            const offset = mesh.userData.randomOffset || 0;
-            
-            // Apply the wobble
-            mesh.position.x = original.x + Math.sin(time * wobbleSpeed + offset) * wobbleAmount * i;
-            mesh.position.z = original.z + Math.cos(time * wobbleSpeed + offset + 1.5) * wobbleAmount * i;
-          }
-        }
-      });
-    }
-  };
-  
-  // Use frame loop for animation
-  useEffect(() => {
-    let frameId: number;
-    let startTime = Date.now();
-    
-    const animate = () => {
-      const now = Date.now();
-      const elapsed = (now - startTime) / 1000;
-      streamAnimation(elapsed);
-      frameId = requestAnimationFrame(animate);
-    };
-    
-    animate();
-    
-    return () => {
-      cancelAnimationFrame(frameId);
-    };
-  }, []);
-  
   return (
     // First-person view - no rotation to simulate looking straight ahead
     <group>
@@ -214,13 +126,13 @@ const BathroomScene: React.FC = () => {
       {/* Urinal Model positioned at the right height for first-person view */}
       <group 
         ref={urinalRef} 
-        position={[0, 0, -0.7]} 
+        position={[0, 0, -0.5]} 
         rotation={[0, Math.PI, 0]}
       />
       
       {/* Fallback urinal if model fails to load */}
       {modelError && (
-        <group position={[0, 0, -0.7]}>
+        <group position={[0, 0, -0.5]}>
           {/* Main urinal body */}
           <mesh position={[0, 0, 0]} castShadow receiveShadow>
             <boxGeometry args={[0.6, 0.7, 0.4]} />
@@ -247,34 +159,8 @@ const BathroomScene: React.FC = () => {
         </group>
       )}
       
-      {/* Player's feet/shoes visible at bottom of view */}
-      <group position={[0, -0.58, 0.3]}>
-        {/* Left shoe */}
-        <mesh position={[-0.1, 0, 0]} rotation={[0, 0.2, 0]}>
-          <boxGeometry args={[0.1, 0.05, 0.2]} />
-          <meshStandardMaterial color="#854D0E" /> {/* Brown shoe color */}
-        </mesh>
-        
-        {/* Right shoe */}
-        <mesh position={[0.1, 0, 0]} rotation={[0, -0.2, 0]}>
-          <boxGeometry args={[0.1, 0.05, 0.2]} />
-          <meshStandardMaterial color="#854D0E" /> {/* Brown shoe color */}
-        </mesh>
-      </group>
-      
-      {/* Player's hand visible at bottom-right */}
-      <group position={[0.25, -0.3, 0.3]}>
-        <mesh>
-          <sphereGeometry args={[0.04, 16, 16]} />
-          <meshStandardMaterial color="#FFCBA4" /> {/* Skin color */}
-        </mesh>
-      </group>
-      
-      {/* Pee stream animation */}
-      <group ref={streamRef} />
-      
       {/* Small puddle at bottom of urinal */}
-      <mesh position={[0, -0.36, -0.65]} rotation={[-Math.PI/2, 0, 0]}>
+      <mesh position={[0, -0.36, -0.45]} rotation={[-Math.PI/2, 0, 0]}>
         <circleGeometry args={[0.12, 32]} />
         <meshStandardMaterial color="#f1e9b9" transparent opacity={0.4} />
       </mesh>
