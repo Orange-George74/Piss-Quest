@@ -2,7 +2,6 @@ import React, { useRef, useState, useEffect } from 'react';
 import * as THREE from 'three';
 import { useLoader } from '@react-three/fiber';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
-import UrinalTarget from './UrinalTarget';
 
 // Bathroom scene with urinal, first-person view
 const BathroomScene: React.FC = () => {
@@ -160,8 +159,49 @@ const BathroomScene: React.FC = () => {
         </group>
       )}
       
-      {/* Bullseye target in the urinal */}
-      <UrinalTarget position={new THREE.Vector3(0, -0.25, -0.25)} />
+      {/* Bullseye target created directly */}
+      
+      {/* Target spotlight */}
+      <spotLight
+        position={[0, 0, -0.1]}
+        angle={0.5}
+        penumbra={0.5}
+        intensity={8}
+        distance={0.5}
+        color={"#ffffff"}
+        castShadow={false}
+        target-position={[0, -0.15, -0.4]}
+      />
+      
+      {/* Add a flat target on the back wall of the urinal */}
+      <mesh position={[0, -0.15, -0.38]} rotation={[0, 0, 0]}>
+        <planeGeometry args={[0.3, 0.3]} />
+        <meshStandardMaterial color="#f5f5dc" emissive="#ffffff" emissiveIntensity={0.2} />
+      </mesh>
+      
+      {/* Bullseye - outer red ring */}
+      <mesh position={[0, -0.15, -0.379]} rotation={[0, 0, 0]}>
+        <ringGeometry args={[0.12, 0.14, 32]} />
+        <meshStandardMaterial color="#ff0000" emissive="#ff0000" emissiveIntensity={0.2} />
+      </mesh>
+      
+      {/* Bullseye - middle blue ring */}
+      <mesh position={[0, -0.15, -0.378]} rotation={[0, 0, 0]}>
+        <ringGeometry args={[0.08, 0.10, 32]} />
+        <meshStandardMaterial color="#0000ff" emissive="#0000ff" emissiveIntensity={0.2} />
+      </mesh>
+      
+      {/* Bullseye - inner yellow ring */}
+      <mesh position={[0, -0.15, -0.377]} rotation={[0, 0, 0]}>
+        <ringGeometry args={[0.04, 0.06, 32]} />
+        <meshStandardMaterial color="#ffff00" emissive="#ffff00" emissiveIntensity={0.2} />
+      </mesh>
+      
+      {/* Bullseye - center black */}
+      <mesh position={[0, -0.15, -0.376]} rotation={[0, 0, 0]}>
+        <circleGeometry args={[0.03, 32]} />
+        <meshStandardMaterial color="black" emissive="#000000" emissiveIntensity={0.1} />
+      </mesh>
       
       {/* Small puddle at bottom of urinal */}
       <mesh position={[0, -0.36, -0.45]} rotation={[-Math.PI/2, 0, 0]}>
