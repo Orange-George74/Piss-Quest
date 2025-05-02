@@ -6,7 +6,7 @@ const BathroomScene: React.FC = () => {
   console.log("Rendering top-down urinal view");
   
   return (
-    <group rotation={[-0.1, 0, 0]}>
+    <group rotation={[-0.3, 0, 0]}>
       {/* Enhanced lighting - increased intensity */}
       <ambientLight intensity={1.5} />
       <directionalLight position={[0, 5, 5]} intensity={1.8} />
@@ -14,10 +14,10 @@ const BathroomScene: React.FC = () => {
       
       {/* Full height bathroom walls - tiled */}
       <group>
-        {/* Back wall (large and extends to top of screen) */}
+        {/* Back wall (large and extends to top of screen) - darker for better contrast */}
         <mesh position={[0, 2, -2]} receiveShadow>
           <planeGeometry args={[5, 6]} />
-          <meshStandardMaterial color="#e8e8e8" />
+          <meshStandardMaterial color="#c0c0c0" />
         </mesh>
         
         {/* Floor */}
@@ -66,25 +66,25 @@ const BathroomScene: React.FC = () => {
         {/* Main urinal body - more oval shape */}
         <mesh rotation={[0, 0, 0]} castShadow receiveShadow>
           <boxGeometry args={[1.2, 0.7, 0.6]} />
-          <meshStandardMaterial color="#e0e0e0" roughness={0.3} />
+          <meshStandardMaterial color="#ffffff" roughness={0.2} />
         </mesh>
         
         {/* Wall-mounted plate on top of urinal */}
         <mesh position={[0, 0.35, -0.15]} rotation={[0, 0, 0]}>
           <boxGeometry args={[1.2, 0.05, 0.35]} />
-          <meshStandardMaterial color="#d8d8d8" roughness={0.4} />
+          <meshStandardMaterial color="#f5f5f5" roughness={0.3} />
         </mesh>
         
         {/* Urinal inner bowl - curved shape */}
         <mesh position={[0, -0.1, 0.05]} rotation={[Math.PI/12, 0, 0]}>
           <sphereGeometry args={[0.52, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2]} />
-          <meshStandardMaterial color="#e8e8e8" roughness={0.25} metalness={0.1} />
+          <meshStandardMaterial color="#ffffff" roughness={0.15} metalness={0.1} />
         </mesh>
         
         {/* Rim/edge of urinal - for better definition */}
         <mesh position={[0, 0, 0.28]} rotation={[-Math.PI/12, 0, 0]}>
           <torusGeometry args={[0.52, 0.05, 16, 32, Math.PI * 1.5]} />
-          <meshStandardMaterial color="#d0d0d0" roughness={0.3} />
+          <meshStandardMaterial color="#f0f0f0" roughness={0.2} />
         </mesh>
         
         {/* Yellowish water/liquid in the urinal */}
