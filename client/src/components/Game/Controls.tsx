@@ -63,7 +63,7 @@ const Controls: React.FC = () => {
     // increaseDrunkenness(delta);
     
     // Keep camera stable - no swaying yet
-    camera.rotation.x = -0.5;
+    camera.rotation.x = 0;
     camera.rotation.z = 0;
     
     // Handle keyboard shooting
@@ -87,7 +87,7 @@ const Controls: React.FC = () => {
           );
           
           // Check for hitting the urinal target area (adjusted for new position and size)
-          if (newPos.z < -4.2 && Math.abs(newPos.x) < 0.35 && Math.abs(newPos.y - 0.8) < 0.45) {
+          if (newPos.z < -4 && Math.abs(newPos.x) < 0.35 && Math.abs(newPos.y - 0.8) < 0.45) {
             // Determine hit type
             const distFromCenter = Math.sqrt(
               Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.8, 2)
@@ -118,7 +118,7 @@ const Controls: React.FC = () => {
           }
           
           // Remove if out of bounds or too old
-          if (newPos.z < -6 || newPos.y < -1 || newPos.y > 3 || Math.abs(newPos.x) > 3 || 
+          if (newPos.z < -5 || newPos.y < -1 || newPos.y > 3 || Math.abs(newPos.x) > 3 || 
               Date.now() - proj.createdAt > 5000) {
             return { ...proj, remove: true };
           }
@@ -156,7 +156,7 @@ const Controls: React.FC = () => {
     // Create new projectile
     const newProjectile: Projectile = {
       id: nanoid(),
-      position: new THREE.Vector3(0, 0, -0.8), // Start from player's position
+      position: new THREE.Vector3(0, 0.5, -1.6), // Start from player's equipment position
       velocity: velocity,
       createdAt: Date.now()
     };
