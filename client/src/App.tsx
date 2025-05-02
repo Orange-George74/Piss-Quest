@@ -65,10 +65,10 @@ function App() {
             <>
               <div style={{ width: '100%', height: '100%', position: 'absolute' }}>
                 <Canvas
-                  style={{ background: '#cccccc' }}
+                  style={{ background: '#e5e5e5' }}
                   camera={{ 
-                    position: [0, 0.8, 0], // Position to see the urinal and wall
-                    fov: 75,
+                    position: [0, 1.6, 0.5], // First-person standing height
+                    fov: 65,
                     near: 0.1,
                     far: 100
                   }}

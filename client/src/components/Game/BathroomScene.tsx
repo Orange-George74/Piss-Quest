@@ -2,8 +2,9 @@ import React from 'react';
 import * as THREE from 'three';
 
 // Ultra-simplified bathroom scene - just a tiled wall and a white urinal
+// First-person perspective
 const BathroomScene: React.FC = () => {
-  console.log("Rendering basic tiled wall and urinal");
+  console.log("Rendering first-person bathroom view");
   
   return (
     <group>
@@ -11,29 +12,44 @@ const BathroomScene: React.FC = () => {
       <ambientLight intensity={1.0} />
       <directionalLight position={[0, 1, 0]} intensity={1.5} />
       
-      {/* Floor */}
-      <mesh position={[0, -0.5, 0]} rotation={[-Math.PI/2, 0, 0]}>
-        <planeGeometry args={[5, 5]} />
-        <meshBasicMaterial color="#a0a0a0" />
+      {/* Tiled wall directly in front */}
+      <mesh position={[0, 1.5, -1.5]}>
+        <planeGeometry args={[3, 3]} />
+        <meshBasicMaterial color="#d9d9d9" />
       </mesh>
       
-      {/* Tiled wall - just a plane with grid pattern */}
-      <mesh position={[0, 1, -2]}>
-        <planeGeometry args={[4, 4]} />
-        <meshBasicMaterial color="#e8e8e8" />
-      </mesh>
-      
-      {/* Grid lines for tiles */}
-      <lineSegments position={[0, 1, -1.99]}>
-        <edgesGeometry args={[new THREE.PlaneGeometry(4, 4, 8, 8)]} />
-        <lineBasicMaterial color="#bbbbbb" />
+      {/* Grid lines for tiles - placed just in front of the wall */}
+      <lineSegments position={[0, 1.5, -1.49]}>
+        <edgesGeometry args={[new THREE.PlaneGeometry(3, 3, 6, 6)]} />
+        <lineBasicMaterial color="#a0a0a0" />
       </lineSegments>
       
-      {/* Simple white urinal - just a box */}
-      <mesh position={[0, 0.5, -1.8]}>
-        <boxGeometry args={[0.8, 1.2, 0.5]} />
-        <meshBasicMaterial color="#ffffff" />
-      </mesh>
+      {/* Simple white urinal - positioned to be visible from first-person view */}
+      <group position={[0, 1.1, -1.3]}>
+        {/* Main urinal body */}
+        <mesh>
+          <boxGeometry args={[0.7, 1.0, 0.4]} />
+          <meshBasicMaterial color="#ffffff" />
+        </mesh>
+        
+        {/* Inner bowl - slight indent */}
+        <mesh position={[0, -0.15, 0.05]}>
+          <boxGeometry args={[0.5, 0.6, 0.1]} />
+          <meshBasicMaterial color="#f5f5f5" />
+        </mesh>
+        
+        {/* Drain at the bottom */}
+        <mesh position={[0, -0.45, 0.05]} rotation={[-Math.PI/2, 0, 0]}>
+          <circleGeometry args={[0.1, 16]} />
+          <meshBasicMaterial color="#333333" />
+        </mesh>
+        
+        {/* Target */}
+        <mesh position={[0, 0, -0.21]}>
+          <planeGeometry args={[0.4, 0.4]} />
+          <meshBasicMaterial color="#d4a76a" />
+        </mesh>
+      </group>
     </group>
   );
 };

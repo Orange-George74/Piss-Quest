@@ -86,11 +86,11 @@ const Controls: React.FC = () => {
             proj.velocity.clone().multiplyScalar(delta)
           );
           
-          // Check for hitting anywhere on the urinal
-          if (newPos.z < -1.7 && Math.abs(newPos.x) < 0.4 && newPos.y > 0 && newPos.y < 1.1) {
+          // Check for hitting the urinal in first-person view
+          if (newPos.z < -1.2 && Math.abs(newPos.x) < 0.35 && newPos.y > 0.8 && newPos.y < 1.6) {
             // Determine hit type
             const distFromCenter = Math.sqrt(
-              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.7, 2)
+              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 1.1, 2)
             );
             
             // Bullseye hit (center white dot)
@@ -156,7 +156,7 @@ const Controls: React.FC = () => {
     // Create new projectile
     const newProjectile: Projectile = {
       id: nanoid(),
-      position: new THREE.Vector3(0, 0.7, 0), // Start right at camera position
+      position: new THREE.Vector3(0, 1.5, 0.4), // Start from first-person view height
       velocity: velocity,
       createdAt: Date.now()
     };
