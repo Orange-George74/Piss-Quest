@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import * as THREE from 'three';
 import { useLoader } from '@react-three/fiber';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
+import { TextureLoader } from 'three/src/loaders/TextureLoader.js';
 
 // Bathroom scene with urinal, first-person view
 const BathroomScene: React.FC = () => {
@@ -19,6 +20,9 @@ const BathroomScene: React.FC = () => {
       setModelError(error.toString());
     }
   );
+  
+  // Load target texture
+  const targetTexture = useLoader(TextureLoader, '/textures/target.svg');
   
   // Set up the urinal model when it loads
   useEffect(() => {
@@ -203,53 +207,31 @@ const BathroomScene: React.FC = () => {
         </group>
       )}
       
-      {/* Bullseye target created directly */}
+      {/* Large target on wall behind urinal */}
+      <mesh 
+        position={[0, 0, -0.7]} 
+        rotation={[0, 0, 0]}
+      >
+        <planeGeometry args={[0.5, 0.5]} />
+        <meshStandardMaterial 
+          map={targetTexture} 
+          transparent={true}
+          side={THREE.DoubleSide}
+          emissive={"#ffffff"}
+          emissiveIntensity={0.5}
+        />
+      </mesh>
       
-      {/* Simple bullseye target drawn on the urinal */}
-      {urinalModel && (
-        <group>
-          {/* Enhanced light for visibility */}
-          <spotLight
-            position={[0, 0.3, 0.2]}
-            angle={0.6}
-            penumbra={0.5}
-            intensity={5}
-            distance={1}
-            color={"#ffffff"}
-            castShadow={false}
-          />
-          
-          {/* Simple decal on the urinal back */}
-          <mesh position={[0, -0.13, -0.47]} rotation={[0, 0, 0]}>
-            <circleGeometry args={[0.14, 32]} />
-            <meshStandardMaterial color="#ffffff" side={THREE.DoubleSide} />
-          </mesh>
-          
-          {/* Red ring */}
-          <mesh position={[0, -0.13, -0.46]} rotation={[0, 0, 0]}>
-            <ringGeometry args={[0.10, 0.13, 32]} />
-            <meshStandardMaterial color="#ff0000" side={THREE.DoubleSide} />
-          </mesh>
-          
-          {/* Blue ring */}
-          <mesh position={[0, -0.13, -0.45]} rotation={[0, 0, 0]}>
-            <ringGeometry args={[0.07, 0.09, 32]} />
-            <meshStandardMaterial color="#0000ff" side={THREE.DoubleSide} />
-          </mesh>
-          
-          {/* Yellow center ring */}
-          <mesh position={[0, -0.13, -0.44]} rotation={[0, 0, 0]}>
-            <ringGeometry args={[0.03, 0.06, 32]} />
-            <meshStandardMaterial color="#ffff00" side={THREE.DoubleSide} />
-          </mesh>
-          
-          {/* Black bullseye */}
-          <mesh position={[0, -0.13, -0.43]} rotation={[0, 0, 0]}>
-            <circleGeometry args={[0.025, 32]} />
-            <meshStandardMaterial color="#000000" side={THREE.DoubleSide} />
-          </mesh>
-        </group>
-      )}
+      {/* Strong spotlight on target */}
+      <spotLight 
+        position={[0, 0.5, 0]} 
+        target-position={[0, 0, -0.7]}
+        angle={0.5} 
+        penumbra={0.5} 
+        distance={1.5}
+        intensity={10}
+        color={"#ffffff"}
+      />
       
       {/* Small puddle at bottom of urinal */}
       <mesh position={[0, -0.36, -0.45]} rotation={[-Math.PI/2, 0, 0]}>
