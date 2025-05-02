@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useKeyboardControls } from '@react-three/drei';
 import * as THREE from 'three';
@@ -9,66 +9,153 @@ import { usePlayerState } from '../../lib/stores/usePlayerState';
 import { useAudio } from '../../lib/stores/useAudio';
 import { GAME_CONSTANTS } from '../../lib/constants';
 
-// Super-simplified Controls component
+// Projectile interface - better typing
+interface Projectile {
+  id: string;
+  position: THREE.Vector3;
+  velocity: THREE.Vector3;
+  createdAt: number;
+}
+
 const Controls: React.FC = () => {
   const { camera } = useThree();
-  const { decrementSquirt, addScore, isRefilling } = useGameState();
-  const { streamColor } = usePlayerState();
-  const { playHit } = useAudio();
+  const { 
+    decrementSquirt, 
+    addScore, 
+    isRefilling, 
+    bonusActive, 
+    bonusPosition 
+  } = useGameState();
+  const { 
+    streamColor, 
+    swayAmount, 
+    swaySpeed, 
+    updateSwayEffect, 
+    increaseDrunkenness 
+  } = usePlayerState();
+  const { playHit, playSuccess } = useAudio();
   
   // Track projectiles
-  const [projectiles, setProjectiles] = useState<any[]>([]);
+  const [projectiles, setProjectiles] = useState<Projectile[]>([]);
   const canShoot = useRef(true);
   
   // Get keyboard controls
   const shoot = useKeyboardControls((state) => state.shoot);
   
-  // Update projectiles and handle shooting
-  useFrame((_state, delta) => {
-    // Handle spacebar/keyboard shoot
-    if (shoot && canShoot.current && !isRefilling && projectiles.length < 10) {
+  // Handle mouse click shooting
+  useEffect(() => {
+    const handleMouseDown = () => {
+      if (canShoot.current && !isRefilling) {
+        shootProjectile();
+      }
+    };
+    
+    window.addEventListener('mousedown', handleMouseDown);
+    return () => {
+      window.removeEventListener('mousedown', handleMouseDown);
+    };
+  }, [isRefilling]);
+  
+  // Update camera and projectiles
+  useFrame((state, delta) => {
+    // Disabled for now - will add back later:
+    // increaseDrunkenness(delta);
+    
+    // Keep camera stable - no swaying yet
+    camera.rotation.x = -0.8;
+    camera.rotation.z = 0;
+    
+    // Handle keyboard shooting
+    if (shoot && canShoot.current && !isRefilling) {
       shootProjectile();
       canShoot.current = false;
       
       // Reset can shoot state after a short delay
       setTimeout(() => {
         canShoot.current = true;
-      }, 100);
+      }, 200);
     }
     
     // Update projectiles
     if (projectiles.length > 0) {
       setProjectiles(prevProjectiles => {
         return prevProjectiles.map(proj => {
-          // Simple update - move forward
+          // Update position based on velocity and delta time
           const newPos = proj.position.clone().add(
-            new THREE.Vector3(0, 0, -1).multiplyScalar(delta * 5)
+            proj.velocity.clone().multiplyScalar(delta)
           );
           
-          // Check for hitting the urinal (simplified)
-          if (newPos.z < -2) {
-            // Hit the target area, add score
-            addScore(GAME_CONSTANTS.REGULAR_HIT_SCORE);
-            playHit();
+          // Check for hitting the urinal target area
+          if (newPos.z < -2 && Math.abs(newPos.x) < 0.4) {
+            // Determine hit type
+            const distFromCenter = Math.sqrt(
+              Math.pow(newPos.x, 2) + Math.pow(newPos.y, 2)
+            );
             
-            // Remove this projectile
+            // Bullseye hit (center)
+            if (distFromCenter < 0.1) {
+              addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
+              playSuccess();
+              console.log('Bullseye hit!');
+            } 
+            // Bonus hit
+            else if (bonusActive && Math.abs(newPos.x - bonusPosition.x) < 0.1 && 
+                     Math.abs(newPos.y - bonusPosition.y) < 0.1) {
+              addScore(GAME_CONSTANTS.BONUS_SCORE);
+              playSuccess();
+              console.log('Bonus target hit!');
+            } 
+            // Regular hit 
+            else if (distFromCenter < 0.2) {
+              addScore(GAME_CONSTANTS.REGULAR_HIT_SCORE);
+              playHit();
+              console.log('Target hit!');
+            }
+            
+            // Remove this projectile on any hit
             return { ...proj, remove: true };
           }
           
-          return { ...proj, position: newPos };
+          // Remove if out of bounds or too old
+          if (newPos.z < -3 || newPos.y < -1 || 
+              Date.now() - proj.createdAt > 5000) {
+            return { ...proj, remove: true };
+          }
+          
+          // Otherwise, keep the projectile with updated position
+          return {
+            ...proj,
+            position: newPos
+          };
         }).filter(p => !p.remove);
       });
     }
   });
   
-  // Handle shooting
+  // Shoot a projectile from player position
   const shootProjectile = () => {
     if (isRefilling) return;
     
-    // Create new projectile from camera position
-    const newProjectile = {
+    // Calculate projectile direction with some randomness from sway
+    const directionZ = -1; // Always shoot forward
+    const swayFactor = swayAmount * 5; // Apply sway effect to shots
+    
+    // Random offset based on drunkenness
+    const randomX = (Math.random() - 0.5) * swayFactor;
+    const randomY = (Math.random() - 0.5) * swayFactor;
+    
+    // Create velocity vector with randomness
+    const velocity = new THREE.Vector3(
+      randomX, 
+      randomY, 
+      directionZ
+    ).normalize().multiplyScalar(5); // Speed factor
+    
+    // Create new projectile
+    const newProjectile: Projectile = {
       id: nanoid(),
-      position: new THREE.Vector3(0, 0, 0.5),
+      position: new THREE.Vector3(0, 0, -0.8), // Start from player's position
+      velocity: velocity,
       createdAt: Date.now()
     };
     
@@ -88,11 +175,12 @@ const Controls: React.FC = () => {
         <mesh 
           key={projectile.id}
           position={projectile.position}
+          castShadow
         >
-          <sphereGeometry args={[0.05, 8, 8]} />
+          <sphereGeometry args={[0.03, 8, 8]} />
           <meshStandardMaterial 
-            color={streamColor || "#FFFFFF"}
-            emissive={streamColor || "#FFFFFF"}
+            color={streamColor || "#F9F6EE"}
+            emissive={streamColor || "#F9F6EE"}
             emissiveIntensity={0.2}
           />
         </mesh>
