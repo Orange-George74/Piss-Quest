@@ -17,51 +17,60 @@ const GameUI: React.FC = () => {
       pointerEvents: 'none',
       fontFamily: 'Inter, sans-serif'
     }}>
-      {/* Score display */}
+      {/* Score counter - dark box in top-right corner */}
       <div style={{
         position: 'absolute',
-        top: '20px',
-        right: '20px',
-        backgroundColor: 'rgba(0, 0, 0, 0.7)',
+        top: '10px',
+        right: '10px',
+        backgroundColor: '#1a1a1a',
         color: 'white',
-        padding: '10px 20px',
+        padding: '5px 15px',
         borderRadius: '10px',
-        fontSize: '24px',
-        fontWeight: 'bold'
+        fontSize: '22px',
+        fontWeight: 'bold',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minWidth: '40px',
+        boxShadow: '0 2px 8px rgba(0,0,0,0.3)'
       }}>
-        {score.toLocaleString()}
+        {score}
       </div>
       
-      {/* Squirts remaining display */}
+      {/* Squirts remaining display - at the bottom with yellow meter */}
       <div style={{
         position: 'absolute',
-        bottom: '20px',
-        right: '20px',
+        bottom: '10px',
+        right: '10px',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-end',
-        gap: '5px'
+        gap: '5px',
+        width: '300px'
       }}>
         <div style={{
           color: 'white',
-          backgroundColor: 'rgba(0, 0, 0, 0.7)',
-          padding: '5px 10px',
+          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          padding: '4px 10px',
           borderRadius: '5px',
-          fontSize: '14px'
+          fontSize: '16px',
+          marginBottom: '3px'
         }}>
           Squirts Left
         </div>
         <div style={{
-          width: '200px',
-          height: '20px',
-          backgroundColor: 'rgba(0, 0, 0, 0.7)',
-          borderRadius: '10px',
-          overflow: 'hidden'
+          width: '100%',
+          height: '25px',
+          backgroundColor: '#333333',
+          borderRadius: '15px',
+          overflow: 'hidden',
+          boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
+          border: '2px solid #000000'
         }}>
           <div style={{
             width: `${(squirtsLeft / GAME_CONSTANTS.TOTAL_SQUIRTS) * 100}%`,
             height: '100%',
-            backgroundColor: '#FFD700',
+            background: 'linear-gradient(to right, #ffcc00, #ffdd55)',
             transition: 'width 0.3s ease'
           }} />
         </div>
@@ -105,18 +114,24 @@ const GameUI: React.FC = () => {
         </div>
       )}
       
-      {/* Crosshair (always centered) */}
-      <div style={{
-        position: 'absolute',
-        top: '50%',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
-        width: '10px',
-        height: '10px',
-        borderRadius: '50%',
-        border: '2px solid white',
-        backgroundColor: 'rgba(255, 255, 255, 0.3)'
-      }} />
+      {/* Small droplet indicators - scattered at the bottom */}
+      <div style={{ position: 'absolute', bottom: '80px', left: '50%', transform: 'translateX(-50%)' }}>
+        {Array(5).fill(0).map((_, i) => (
+          <div 
+            key={`droplet-${i}`} 
+            style={{
+              position: 'absolute',
+              left: `${(i - 2) * 30}px`,
+              bottom: `${Math.sin(i * 1.5) * 20}px`,
+              width: '10px',
+              height: '15px',
+              backgroundColor: i < 3 ? '#f1e9b9' : 'transparent',
+              borderRadius: '50% 50% 50% 50% / 60% 60% 40% 40%',
+              opacity: 0.8 - (i * 0.15)
+            }} 
+          />
+        ))}
+      </div>
     </div>
   );
 };

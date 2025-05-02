@@ -3,263 +3,183 @@ import * as THREE from 'three';
 import { useLoader, useFrame } from '@react-three/fiber';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 
-// Bathroom scene with urinal, first-person view
+// Bathroom scene with urinal view matching the reference image
 const BathroomScene: React.FC = () => {
-  console.log("Rendering first-person urinal view");
+  console.log("Rendering urinal view");
   
-  // Reference for the urinal model
-  const urinalRef = useRef<THREE.Group>(null);
-  
-  // Try to load the urinal model
-  const [modelError, setModelError] = useState<string | null>(null);
-  const urinalModel = useLoader(OBJLoader, '/models/Urinal.obj', 
-    undefined, 
-    (error: any) => {
-      console.error("Failed to load urinal model:", error);
-      setModelError(error.toString());
-    }
-  );
-  
-  // Set up the urinal model when it loads
-  useEffect(() => {
-    if (urinalModel && urinalRef.current) {
-      console.log("Urinal model loaded successfully");
-      
-      // Apply materials to the model
-      urinalModel.traverse((child: any) => {
-        if (child instanceof THREE.Mesh) {
-          child.material = new THREE.MeshStandardMaterial({ 
-            color: '#ffffff',
-            roughness: 0.2,
-            metalness: 0.1
-          });
-          child.castShadow = true;
-          child.receiveShadow = true;
-        }
-      });
-      
-      // Scale and position the model appropriately
-      urinalModel.scale.set(0.01, 0.01, 0.01);
-      
-      // Add the model to the ref
-      urinalRef.current.add(urinalModel.clone());
-    }
-  }, [urinalModel]);
-  
-  // Create a pee stream animation
+  // Reference for animation
   const streamRef = useRef<THREE.Group>(null);
   
-  // Create and animate the stream
+  // Simple urinal geometry using primitive shapes
+  const createSimpleUrinal = () => {
+    return (
+      <group position={[0, 0, -1.5]}>
+        {/* Main urinal body - tapered shape */}
+        <mesh castShadow receiveShadow>
+          <cylinderGeometry args={[0.3, 0.5, 1.2, 32, 1, true, 0, Math.PI]} />
+          <meshStandardMaterial color="#f0f0f0" roughness={0.1} side={THREE.DoubleSide} />
+        </mesh>
+        
+        {/* Top edge */}
+        <mesh position={[0, 0.61, 0]} rotation={[Math.PI/2, 0, 0]}>
+          <ringGeometry args={[0.28, 0.32, 32, 1, 0, Math.PI]} />
+          <meshStandardMaterial color="#f0f0f0" roughness={0.1} side={THREE.DoubleSide} />
+        </mesh>
+        
+        {/* Bottom part */}
+        <mesh position={[0, -0.6, 0]} rotation={[Math.PI/2, 0, 0]}>
+          <ringGeometry args={[0.48, 0.52, 32, 1, 0, Math.PI]} />
+          <meshStandardMaterial color="#e0e0e0" roughness={0.1} side={THREE.DoubleSide} />
+        </mesh>
+        
+        {/* Inside bowl/cavity */}
+        <mesh position={[0, 0, 0.05]} rotation={[0, 0, 0]}>
+          <cylinderGeometry args={[0.25, 0.45, 1.1, 32, 1, true, 0, Math.PI]} />
+          <meshStandardMaterial color="#ffffff" roughness={0.1} side={THREE.BackSide} />
+        </mesh>
+        
+        {/* Drain circle */}
+        <mesh position={[0, -0.4, 0.05]} rotation={[Math.PI/2, 0, 0]}>
+          <circleGeometry args={[0.07, 32]} />
+          <meshStandardMaterial color="#cccccc" />
+        </mesh>
+        
+        {/* Drain hole */}
+        <mesh position={[0, -0.4, 0.051]} rotation={[Math.PI/2, 0, 0]}>
+          <circleGeometry args={[0.02, 32]} />
+          <meshStandardMaterial color="#333333" />
+        </mesh>
+      </group>
+    );
+  };
+  
+  // Create stream points for the animation
   useEffect(() => {
-    const streamPoints = [];
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, -0.25, 0.3),  // Starting from player position
-      new THREE.Vector3(0, -0.3, 0.1),   // Curve downward
-      new THREE.Vector3(0, -0.35, -0.3), // Curve toward urinal
-      new THREE.Vector3(0, -0.38, -0.5), // Ending in urinal
-    ]);
-    
-    // Create points along the curve
-    const numPoints = 15;
-    for (let i = 0; i <= numPoints; i++) {
-      streamPoints.push(curve.getPoint(i / numPoints));
-    }
-    
-    // Create spheres for the stream
+    // Create droplets for the stream
     if (streamRef.current) {
-      // Clear any existing children
+      // Clear existing elements
       while (streamRef.current.children.length > 0) {
         streamRef.current.remove(streamRef.current.children[0]);
       }
       
-      // Add new stream elements
-      streamPoints.forEach((point, i) => {
-        const size = 0.018 - (i * 0.001); // Gradually smaller
-        const sphere = new THREE.Mesh(
+      // Create several droplets
+      for (let i = 0; i < 10; i++) {
+        const x = (Math.random() - 0.5) * 0.1;
+        const y = -Math.random() * 0.6 - 0.2; // Position between top of screen and urinal
+        const z = -1.45 + (Math.random() - 0.5) * 0.1;
+        
+        const size = 0.03 + Math.random() * 0.02;
+        const droplet = new THREE.Mesh(
           new THREE.SphereGeometry(size, 8, 8),
           new THREE.MeshStandardMaterial({
             color: '#f1e9b9',
             transparent: true,
-            opacity: 0.9 - (i / numPoints) * 0.3
+            opacity: 0.7
           })
         );
-        sphere.position.copy(point);
-        sphere.userData.originalPosition = point.clone();
-        sphere.userData.randomOffset = Math.random() * 10;
-        streamRef.current?.add(sphere);
-      });
+        
+        droplet.position.set(x, y, z);
+        droplet.userData.speed = 0.01 + Math.random() * 0.02;
+        droplet.userData.originalX = x;
+        droplet.userData.originalZ = z;
+        streamRef.current.add(droplet);
+      }
     }
   }, []);
   
-  // Add wobble animation to the stream
+  // Animate the droplets
   useFrame((state) => {
     if (streamRef.current) {
       const time = state.clock.getElapsedTime();
       
-      // Apply wobble to each droplet in the stream
-      streamRef.current.children.forEach((child, i) => {
-        if (i > 2) { // Don't animate the first few segments close to the "source"
-          const mesh = child as THREE.Mesh;
-          const wobbleAmount = 0.002 + (i * 0.0002); // More wobble further from source
-          const wobbleSpeed = 10 + (i * 0.5);
-          
-          // Get original position
-          const original = mesh.userData.originalPosition as THREE.Vector3;
-          if (original) {
-            const offset = mesh.userData.randomOffset || 0;
-            
-            // Apply the wobble
-            mesh.position.x = original.x + Math.sin(time * wobbleSpeed + offset) * wobbleAmount * i;
-            mesh.position.z = original.z + Math.cos(time * wobbleSpeed + offset + 1.5) * wobbleAmount * i;
-          }
+      streamRef.current.children.forEach((child) => {
+        const droplet = child as THREE.Mesh;
+        // Move downward
+        droplet.position.y -= droplet.userData.speed;
+        
+        // Add slight wobble
+        droplet.position.x = droplet.userData.originalX + Math.sin(time * 5 + droplet.position.y * 10) * 0.01;
+        droplet.position.z = droplet.userData.originalZ + Math.cos(time * 4 + droplet.position.y * 10) * 0.01;
+        
+        // Reset position if reached bottom
+        if (droplet.position.y < -0.9) {
+          droplet.position.y = -0.2;
+          // Create splash effect by adjusting opacity
+          const material = droplet.material as THREE.MeshStandardMaterial;
+          material.opacity = 0.7;
+        } else if (droplet.position.y < -0.7) {
+          // Fade out as it reaches the bottom/urinal
+          const material = droplet.material as THREE.MeshStandardMaterial;
+          material.opacity = 0.7 * ((-0.9 - droplet.position.y) / -0.2);
         }
       });
     }
   });
   
   return (
-    // First-person view - no rotation to simulate looking straight ahead
     <group>
-      {/* Enhanced lighting */}
-      <ambientLight intensity={1.0} />
-      <directionalLight position={[1, 3, 1]} intensity={1.2} />
-      <hemisphereLight intensity={0.8} />
+      {/* Lighting */}
+      <ambientLight intensity={0.8} />
+      <directionalLight position={[2, 5, 2]} intensity={1.0} />
+      <hemisphereLight intensity={0.7} />
       
-      {/* Add a spot light aimed at the urinal */}
-      <spotLight 
-        position={[0, 1.7, 0]} 
-        intensity={0.6} 
-        angle={0.5} 
-        penumbra={0.5} 
-        target-position={[0, 0.4, -0.7]}
-        castShadow
-      />
-      
-      {/* Bathroom walls and floor with blue tiles to match reference image */}
+      {/* Blue tiled bathroom walls and floor */}
       <group>
-        {/* Back wall with blue tiling */}
-        <mesh position={[0, 0.8, -0.8]} receiveShadow>
-          <planeGeometry args={[3, 2.5]} />
-          <meshStandardMaterial color="#3a8eb9" /> {/* Blue color from reference */}
-        </mesh>
-        
-        {/* Floor with blue tiles */}
-        <mesh position={[0, -0.6, 0]} rotation={[-Math.PI/2, 0, 0]}>
-          <planeGeometry args={[3, 3]} />
+        {/* Back wall */}
+        <mesh position={[0, 0, -2]} receiveShadow>
+          <planeGeometry args={[10, 10]} />
           <meshStandardMaterial color="#3a8eb9" />
         </mesh>
         
-        {/* Left wall */}
-        <mesh position={[-1.5, 0.8, 0]} rotation={[0, Math.PI/2, 0]} receiveShadow>
-          <planeGeometry args={[3, 2.5]} />
-          <meshStandardMaterial color="#3a8eb9" />
-        </mesh>
-        
-        {/* Right wall */}
-        <mesh position={[1.5, 0.8, 0]} rotation={[0, -Math.PI/2, 0]} receiveShadow>
-          <planeGeometry args={[3, 2.5]} />
+        {/* Floor */}
+        <mesh position={[0, -1, 0]} rotation={[-Math.PI/2, 0, 0]} receiveShadow>
+          <planeGeometry args={[10, 10]} />
           <meshStandardMaterial color="#3a8eb9" />
         </mesh>
         
         {/* Tile grout lines - horizontal on back wall */}
-        {Array(10).fill(0).map((_, i) => (
-          <mesh key={`h-${i}`} position={[0, i * 0.25, -0.79]}>
-            <boxGeometry args={[3, 0.004, 0.001]} />
+        {Array(20).fill(0).map((_, i) => (
+          <mesh key={`h-${i}`} position={[0, i * 0.5 - 5, -1.99]}>
+            <boxGeometry args={[10, 0.02, 0.01]} />
             <meshBasicMaterial color="#ffffff" />
           </mesh>
         ))}
         
         {/* Tile grout lines - vertical on back wall */}
-        {Array(13).fill(0).map((_, i) => (
-          <mesh key={`v-${i}`} position={[-1.5 + i * 0.25, 0.8, -0.79]}>
-            <boxGeometry args={[0.004, 2.5, 0.001]} />
+        {Array(20).fill(0).map((_, i) => (
+          <mesh key={`v-${i}`} position={[i * 0.5 - 5, 0, -1.99]}>
+            <boxGeometry args={[0.02, 10, 0.01]} />
             <meshBasicMaterial color="#ffffff" />
           </mesh>
         ))}
         
         {/* Floor tile grout lines - horizontal */}
-        {Array(10).fill(0).map((_, i) => (
-          <mesh key={`fh-${i}`} position={[0, -0.599, -1.5 + i * 0.25]} rotation={[-Math.PI/2, 0, 0]}>
-            <boxGeometry args={[3, 0.004, 0.001]} />
+        {Array(20).fill(0).map((_, i) => (
+          <mesh key={`fh-${i}`} position={[0, -0.99, i * 0.5 - 5]} rotation={[-Math.PI/2, 0, 0]}>
+            <boxGeometry args={[10, 0.02, 0.01]} />
             <meshBasicMaterial color="#ffffff" />
           </mesh>
         ))}
         
         {/* Floor tile grout lines - vertical */}
-        {Array(13).fill(0).map((_, i) => (
-          <mesh key={`fv-${i}`} position={[-1.5 + i * 0.25, -0.599, 0]} rotation={[-Math.PI/2, 0, 0]}>
-            <boxGeometry args={[0.004, 3, 0.001]} />
+        {Array(20).fill(0).map((_, i) => (
+          <mesh key={`fv-${i}`} position={[i * 0.5 - 5, -0.99, 0]} rotation={[-Math.PI/2, 0, 0]}>
+            <boxGeometry args={[0.02, 10, 0.01]} />
             <meshBasicMaterial color="#ffffff" />
           </mesh>
         ))}
       </group>
       
-      {/* Urinal Model positioned at the right height for first-person view */}
-      <group 
-        ref={urinalRef} 
-        position={[0, 0, -0.7]} 
-        rotation={[0, Math.PI, 0]}
-      />
+      {/* Simple urinal using primitive shapes */}
+      {createSimpleUrinal()}
       
-      {/* Fallback urinal if model fails to load */}
-      {modelError && (
-        <group position={[0, 0, -0.7]}>
-          {/* Main urinal body */}
-          <mesh position={[0, 0, 0]} castShadow receiveShadow>
-            <boxGeometry args={[0.6, 0.7, 0.4]} />
-            <meshStandardMaterial color="#ffffff" roughness={0.1} />
-          </mesh>
-          
-          {/* Curved inner part */}
-          <mesh position={[0, 0, 0.1]} rotation={[0.2, 0, 0]}>
-            <boxGeometry args={[0.5, 0.65, 0.4]} />
-            <meshStandardMaterial color="#ffffff" roughness={0.1} />
-          </mesh>
-          
-          {/* Inner cavity */}
-          <mesh position={[0, 0, 0.15]}>
-            <boxGeometry args={[0.4, 0.5, 0.35]} />
-            <meshStandardMaterial color="#f8f8f8" side={THREE.BackSide} roughness={0.15} />
-          </mesh>
-          
-          {/* Drain */}
-          <mesh position={[0, -0.25, 0.15]}>
-            <circleGeometry args={[0.05, 24]} />
-            <meshStandardMaterial color="#333333" />
-          </mesh>
-        </group>
-      )}
-      
-      {/* Player's feet/shoes visible at bottom of view */}
-      <group position={[0, -0.58, 0.3]}>
-        {/* Left shoe */}
-        <mesh position={[-0.1, 0, 0]} rotation={[0, 0.2, 0]}>
-          <boxGeometry args={[0.1, 0.05, 0.2]} />
-          <meshStandardMaterial color="#854D0E" /> {/* Brown shoe color */}
-        </mesh>
-        
-        {/* Right shoe */}
-        <mesh position={[0.1, 0, 0]} rotation={[0, -0.2, 0]}>
-          <boxGeometry args={[0.1, 0.05, 0.2]} />
-          <meshStandardMaterial color="#854D0E" /> {/* Brown shoe color */}
-        </mesh>
-      </group>
-      
-      {/* Player's hand visible at bottom-right */}
-      <group position={[0.25, -0.3, 0.3]}>
-        <mesh>
-          <sphereGeometry args={[0.04, 16, 16]} />
-          <meshStandardMaterial color="#FFCBA4" /> {/* Skin color */}
-        </mesh>
-      </group>
-      
-      {/* Pee stream animation */}
+      {/* Stream of droplets */}
       <group ref={streamRef} />
       
-      {/* Small puddle at bottom of urinal */}
-      <mesh position={[0, -0.36, -0.65]} rotation={[-Math.PI/2, 0, 0]}>
-        <circleGeometry args={[0.12, 32]} />
-        <meshStandardMaterial color="#f1e9b9" transparent opacity={0.4} />
+      {/* Puddle at the bottom of the urinal */}
+      <mesh position={[0, -0.98, -1.5]} rotation={[-Math.PI/2, 0, 0]}>
+        <circleGeometry args={[0.3, 32]} />
+        <meshStandardMaterial color="#f1e9b9" transparent opacity={0.3} />
       </mesh>
     </group>
   );
