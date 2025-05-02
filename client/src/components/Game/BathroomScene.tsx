@@ -39,7 +39,7 @@ const BathroomScene: React.FC = () => {
     
     for (let x = -wallWidth/2; x < wallWidth/2; x += tileSize) {
       for (let y = 0; y < wallHeight; y += tileSize) {
-        tiles.push([x, y, -2]);
+        tiles.push([x, y, -1.5]);
       }
     }
     return tiles;
@@ -84,7 +84,7 @@ const BathroomScene: React.FC = () => {
       ))}
       
       {/* Urinal */}
-      <group position={[0, 0.8, -1.8]}>
+      <group position={[0, 0.8, -1.3]}>
         {/* Main urinal body */}
         <mesh castShadow receiveShadow>
           <boxGeometry args={[0.7, 0.8, 0.4]} />

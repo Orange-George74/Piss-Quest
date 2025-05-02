@@ -156,7 +156,7 @@ const Controls: React.FC = () => {
     // Create new projectile
     const newProjectile: Projectile = {
       id: nanoid(),
-      position: new THREE.Vector3(0, 0.5, -1.0), // Start from the simplified hand position
+      position: new THREE.Vector3(0, 0.9, -0.5), // Start from player position
       velocity: velocity,
       createdAt: Date.now()
     };
