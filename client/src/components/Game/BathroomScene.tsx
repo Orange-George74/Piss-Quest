@@ -71,48 +71,54 @@ const BathroomScene: React.FC = () => {
         ))}
       </group>
       
-      {/* Simple Oval Urinal - Based on reference image */}
+      {/* Square Urinal - Based on latest reference image */}
       <group position={[0, 0.3, -1.0]}>
-        {/* Main outer shell - egg shape */}
+        {/* Main urinal body - rectangular with angled front */}
         <mesh position={[0, 0, 0]} castShadow receiveShadow>
-          <sphereGeometry args={[0.5, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.6]} />
-          <meshStandardMaterial color="#ffffff" roughness={0.1} />
+          <boxGeometry args={[0.7, 0.9, 0.6]} />
+          <meshStandardMaterial color="#f8f8f8" roughness={0.1} />
         </mesh>
         
-        {/* Inner cavity */}
-        <mesh position={[0, 0, 0.1]}>
-          <sphereGeometry args={[0.4, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.5]} />
-          <meshStandardMaterial color="#f5f5f5" side={THREE.BackSide} roughness={0.1} />
+        {/* Front angled face - to give the rectangular urinal its distinctive shape */}
+        <mesh position={[0, 0, 0.1]} rotation={[0.2, 0, 0]}>
+          <boxGeometry args={[0.65, 0.85, 0.6]} />
+          <meshStandardMaterial color="#f8f8f8" roughness={0.1} />
         </mesh>
         
-        {/* Rim/edge */}
-        <mesh position={[0, 0, 0]} rotation={[0, 0, 0]}>
-          <torusGeometry args={[0.42, 0.04, 16, 32, Math.PI]} />
-          <meshStandardMaterial color="#ffffff" roughness={0.1} />
+        {/* Inner cavity - rectangular cutout */}
+        <mesh position={[0, 0, 0.2]}>
+          <boxGeometry args={[0.5, 0.7, 0.5]} />
+          <meshStandardMaterial color="#f0f0f0" side={THREE.BackSide} roughness={0.15} />
         </mesh>
         
-        {/* Base/bottom part - flatter */}
-        <mesh position={[0, -0.4, 0.1]} rotation={[Math.PI/8, 0, 0]}>
-          <cylinderGeometry args={[0.3, 0.15, 0.2, 32]} />
-          <meshStandardMaterial color="#ffffff" roughness={0.1} />
+        {/* Bottom drain outlet - conical shape */}
+        <mesh position={[0, -0.45, 0.2]} rotation={[0, 0, 0]}>
+          <cylinderGeometry args={[0.08, 0.06, 0.15, 16]} />
+          <meshStandardMaterial color="#f0f0f0" roughness={0.1} />
         </mesh>
         
-        {/* Bottom drain */}
-        <mesh position={[0, -0.4, 0.15]} rotation={[Math.PI/8, 0, 0]}>
-          <circleGeometry args={[0.08, 24]} />
+        {/* Bottom drain opening */}
+        <mesh position={[0, -0.52, 0.2]} rotation={[0, 0, 0]}>
+          <circleGeometry args={[0.06, 24]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         
-        {/* Simple flush pipe at top */}
-        <mesh position={[0, 0.45, -0.1]} rotation={[0, 0, 0]}>
-          <cylinderGeometry args={[0.02, 0.02, 0.2, 8]} />
-          <meshStandardMaterial color="#c0c0c0" metalness={0.7} />
+        {/* Flush mechanism - pipe at top */}
+        <mesh position={[0, 0.5, -0.15]} rotation={[0, 0, 0]}>
+          <cylinderGeometry args={[0.03, 0.03, 0.2, 8]} />
+          <meshStandardMaterial color="#c0c0c0" metalness={0.8} />
         </mesh>
         
-        {/* Small puddle at bottom */}
-        <mesh position={[0, -0.38, 0.18]} rotation={[Math.PI/8, 0, 0]}>
+        {/* Flush knob */}
+        <mesh position={[0, 0.5, -0.05]} rotation={[0, 0, 0]}>
+          <sphereGeometry args={[0.06, 16, 16]} />
+          <meshStandardMaterial color="#c0c0c0" metalness={0.8} />
+        </mesh>
+        
+        {/* Slight water at bottom of urinal */}
+        <mesh position={[0, -0.4, 0.2]} rotation={[0, 0, 0]}>
           <circleGeometry args={[0.15, 32]} />
-          <meshStandardMaterial color="#f1e9b9" transparent opacity={0.7} />
+          <meshStandardMaterial color="#f1e9b9" transparent opacity={0.6} />
         </mesh>
       </group>
     </group>
