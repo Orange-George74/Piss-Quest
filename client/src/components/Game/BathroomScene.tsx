@@ -7,10 +7,11 @@ const BathroomScene: React.FC = () => {
   
   return (
     <group rotation={[-0.1, 0, 0]}>
-      {/* Enhanced lighting - increased intensity */}
-      <ambientLight intensity={1.5} />
-      <directionalLight position={[0, 5, 5]} intensity={1.8} />
-      <hemisphereLight intensity={1.0} />
+      {/* Enhanced 3D lighting with more contrast */}
+      <ambientLight intensity={0.8} />
+      <directionalLight position={[1, 2, 3]} intensity={1.5} castShadow />
+      <directionalLight position={[-2, 1, 1]} intensity={0.7} />
+      <hemisphereLight intensity={0.6} />
       
       {/* Add a spot light aimed at the urinal - reduced intensity */}
       <spotLight 
@@ -71,54 +72,84 @@ const BathroomScene: React.FC = () => {
         ))}
       </group>
       
-      {/* Square Urinal - Based on latest reference image */}
+      {/* Square Urinal - Enhanced 3D with less brightness */}
       <group position={[0, 0.3, -1.0]}>
-        {/* Main urinal body - rectangular with angled front */}
+        {/* Main urinal body - rectangular with better shape */}
         <mesh position={[0, 0, 0]} castShadow receiveShadow>
-          <boxGeometry args={[0.7, 0.9, 0.6]} />
-          <meshStandardMaterial color="#f8f8f8" roughness={0.1} />
+          <boxGeometry args={[0.7, 0.9, 0.65]} />
+          <meshStandardMaterial color="#e5e5e5" roughness={0.25} metalness={0.05} />
         </mesh>
         
-        {/* Front angled face - to give the rectangular urinal its distinctive shape */}
-        <mesh position={[0, 0, 0.1]} rotation={[0.2, 0, 0]}>
-          <boxGeometry args={[0.65, 0.85, 0.6]} />
-          <meshStandardMaterial color="#f8f8f8" roughness={0.1} />
+        {/* Side edges for better definition - left */}
+        <mesh position={[-0.35, 0, 0.15]} castShadow>
+          <boxGeometry args={[0.05, 0.9, 0.35]} />
+          <meshStandardMaterial color="#d8d8d8" roughness={0.3} />
         </mesh>
         
-        {/* Inner cavity - rectangular cutout */}
-        <mesh position={[0, 0, 0.2]}>
-          <boxGeometry args={[0.5, 0.7, 0.5]} />
-          <meshStandardMaterial color="#f0f0f0" side={THREE.BackSide} roughness={0.15} />
+        {/* Side edges for better definition - right */}
+        <mesh position={[0.35, 0, 0.15]} castShadow>
+          <boxGeometry args={[0.05, 0.9, 0.35]} />
+          <meshStandardMaterial color="#d8d8d8" roughness={0.3} />
+        </mesh>
+        
+        {/* Top edge */}
+        <mesh position={[0, 0.45, 0.15]} castShadow>
+          <boxGeometry args={[0.7, 0.05, 0.35]} />
+          <meshStandardMaterial color="#dadada" roughness={0.3} />
+        </mesh>
+        
+        {/* Front angled face - sloped for better 3D appearance */}
+        <mesh position={[0, 0, 0.2]} rotation={[0.25, 0, 0]}>
+          <boxGeometry args={[0.65, 0.85, 0.4]} />
+          <meshStandardMaterial color="#e0e0e0" roughness={0.25} />
+        </mesh>
+        
+        {/* Inner cavity - deeper with shadow */}
+        <mesh position={[0, 0, 0.25]}>
+          <boxGeometry args={[0.55, 0.75, 0.45]} />
+          <meshStandardMaterial color="#d0d0d0" side={THREE.BackSide} roughness={0.35} metalness={0.05} />
+        </mesh>
+        
+        {/* Additional depth shadowing for inner bowl */}
+        <mesh position={[0, 0, 0.27]} rotation={[0.1, 0, 0]}>
+          <boxGeometry args={[0.53, 0.73, 0.35]} />
+          <meshStandardMaterial color="#c8c8c8" side={THREE.BackSide} roughness={0.4} />
+        </mesh>
+        
+        {/* Bottom tapered section */}
+        <mesh position={[0, -0.45, 0.25]} rotation={[0.1, 0, 0]}>
+          <cylinderGeometry args={[0.2, 0.1, 0.2, 16]} />
+          <meshStandardMaterial color="#d5d5d5" roughness={0.3} />
         </mesh>
         
         {/* Bottom drain outlet - conical shape */}
-        <mesh position={[0, -0.45, 0.2]} rotation={[0, 0, 0]}>
-          <cylinderGeometry args={[0.08, 0.06, 0.15, 16]} />
-          <meshStandardMaterial color="#f0f0f0" roughness={0.1} />
+        <mesh position={[0, -0.55, 0.25]} rotation={[0, 0, 0]}>
+          <cylinderGeometry args={[0.09, 0.07, 0.15, 16]} />
+          <meshStandardMaterial color="#c8c8c8" roughness={0.25} />
         </mesh>
         
         {/* Bottom drain opening */}
-        <mesh position={[0, -0.52, 0.2]} rotation={[0, 0, 0]}>
-          <circleGeometry args={[0.06, 24]} />
-          <meshStandardMaterial color="#333333" />
+        <mesh position={[0, -0.62, 0.25]} rotation={[0, 0, 0]}>
+          <circleGeometry args={[0.065, 24]} />
+          <meshStandardMaterial color="#444444" />
         </mesh>
         
         {/* Flush mechanism - pipe at top */}
         <mesh position={[0, 0.5, -0.15]} rotation={[0, 0, 0]}>
-          <cylinderGeometry args={[0.03, 0.03, 0.2, 8]} />
-          <meshStandardMaterial color="#c0c0c0" metalness={0.8} />
+          <cylinderGeometry args={[0.03, 0.03, 0.25, 8]} />
+          <meshStandardMaterial color="#b0b0b0" metalness={0.6} roughness={0.2} />
         </mesh>
         
         {/* Flush knob */}
         <mesh position={[0, 0.5, -0.05]} rotation={[0, 0, 0]}>
-          <sphereGeometry args={[0.06, 16, 16]} />
-          <meshStandardMaterial color="#c0c0c0" metalness={0.8} />
+          <sphereGeometry args={[0.07, 16, 16]} />
+          <meshStandardMaterial color="#b8b8b8" metalness={0.7} roughness={0.1} />
         </mesh>
         
         {/* Slight water at bottom of urinal */}
-        <mesh position={[0, -0.4, 0.2]} rotation={[0, 0, 0]}>
-          <circleGeometry args={[0.15, 32]} />
-          <meshStandardMaterial color="#f1e9b9" transparent opacity={0.6} />
+        <mesh position={[0, -0.5, 0.28]} rotation={[0.1, 0, 0]}>
+          <circleGeometry args={[0.17, 32]} />
+          <meshStandardMaterial color="#ece5c7" transparent opacity={0.7} />
         </mesh>
       </group>
     </group>
