@@ -2,49 +2,66 @@ import React from 'react';
 import * as THREE from 'three';
 import { GAME_CONSTANTS } from '../../lib/constants';
 
-// Function to create a realistic urinal based on reference images
+// Function to create a realistic white ceramic urinal based on reference images
 const createUrinal = (position: THREE.Vector3, hasTarget: boolean = false) => {
   return (
     <group position={position}>
-      {/* Main outer urinal bowl shape - white ceramic */}
-      <mesh rotation={[0, 0, 0]}>
-        <cylinderGeometry args={[0.4, 0.5, 0.7, 24, 1, true, Math.PI*0.25, Math.PI*1.5]} />
-        <meshStandardMaterial color="white" side={THREE.DoubleSide} roughness={0.2} />
+      {/* Urinal back section */}
+      <mesh position={[0, 0, -0.2]}>
+        <boxGeometry args={[0.6, 0.9, 0.1]} />
+        <meshStandardMaterial color="white" roughness={0.05} />
       </mesh>
       
-      {/* Inner bowl */}
-      <mesh rotation={[0, 0, 0]} position={[0, 0, 0.02]}>
-        <cylinderGeometry args={[0.38, 0.48, 0.69, 24, 1, true, Math.PI*0.25, Math.PI*1.5]} />
-        <meshStandardMaterial color="#fffdf0" side={THREE.DoubleSide} roughness={0.1} />
+      {/* Main outer urinal bowl shape - white ceramic curved */}
+      <mesh>
+        <cylinderGeometry args={[0.3, 0.4, 0.8, 32, 4, true]} />
+        <meshStandardMaterial color="white" side={THREE.DoubleSide} roughness={0.05} />
       </mesh>
       
-      {/* Bottom flat part */}
-      <mesh position={[0, -0.35, 0.15]} rotation={[-Math.PI/2, 0, 0]}>
-        <circleGeometry args={[0.5, 32, 0, Math.PI*1.5]} />
-        <meshStandardMaterial color="white" roughness={0.2} />
+      {/* Top lip - more rounded */}
+      <mesh position={[0, 0.4, 0]} rotation={[0, 0, 0]}>
+        <torusGeometry args={[0.3, 0.05, 16, 32, Math.PI]} />
+        <meshStandardMaterial color="white" roughness={0.05} />
+      </mesh>
+      
+      {/* Sides - to make it more like a urinal shape */}
+      <mesh position={[0.3, 0, 0]} rotation={[0, -Math.PI/2, 0]}>
+        <cylinderGeometry args={[0.4, 0.4, 0.05, 32, 1, true, 0, Math.PI]} />
+        <meshStandardMaterial color="white" side={THREE.DoubleSide} roughness={0.05} />
+      </mesh>
+      
+      <mesh position={[-0.3, 0, 0]} rotation={[0, Math.PI/2, 0]}>
+        <cylinderGeometry args={[0.4, 0.4, 0.05, 32, 1, true, 0, Math.PI]} />
+        <meshStandardMaterial color="white" side={THREE.DoubleSide} roughness={0.05} />
+      </mesh>
+      
+      {/* Bottom part with drain */}
+      <mesh position={[0, -0.4, 0]} rotation={[-Math.PI/2, 0, 0]}>
+        <cylinderGeometry args={[0.1, 0.05, 0.1, 32]} />
+        <meshStandardMaterial color="white" roughness={0.05} />
       </mesh>
       
       {/* Drain hole */}
-      <mesh position={[0, -0.35, 0.2]} rotation={[-Math.PI/2, 0, 0]}>
-        <circleGeometry args={[0.08, 32]} />
+      <mesh position={[0, -0.4, 0.05]} rotation={[-Math.PI/2, 0, 0]}>
+        <circleGeometry args={[0.05, 32]} />
         <meshStandardMaterial color="#222222" roughness={1.0} />
       </mesh>
       
-      {/* Flush pipe at top */}
-      <mesh position={[0, 0.4, -0.05]} rotation={[0, 0, 0]}>
-        <cylinderGeometry args={[0.03, 0.03, 0.3, 8]} />
+      {/* Flush pipe - metallic */}
+      <mesh position={[0, 0.6, -0.15]} rotation={[0, 0, 0]}>
+        <cylinderGeometry args={[0.03, 0.03, 0.4, 16]} />
         <meshStandardMaterial color="#c0c0c0" metalness={0.9} roughness={0.1} />
       </mesh>
       
-      {/* Flush button/valve */}
-      <mesh position={[0, 0.55, -0.05]} rotation={[0, 0, 0]}>
-        <cylinderGeometry args={[0.05, 0.05, 0.1, 16]} />
+      {/* Flush valve/button */}
+      <mesh position={[0, 0.6, -0.35]} rotation={[Math.PI/2, 0, 0]}>
+        <cylinderGeometry args={[0.06, 0.06, 0.1, 16]} />
         <meshStandardMaterial color="#c0c0c0" metalness={0.9} roughness={0.1} />
       </mesh>
       
-      {/* Target */}
+      {/* Target with bullseye - positioned correctly inside urinal */}
       {hasTarget && (
-        <group position={[0, 0, 0.2]}>
+        <group position={[0, 0, 0.1]}>
           {/* Cardboard backing */}
           <mesh>
             <boxGeometry args={[0.4, 0.4, 0.01]} />
@@ -92,9 +109,17 @@ const BathroomScene: React.FC = () => {
   
   return (
     <group>
-      {/* Basic lighting */}
-      <ambientLight intensity={0.6} />
+      {/* Enhanced lighting for better urinal visibility */}
+      <ambientLight intensity={0.8} />
       <pointLight position={[0, 2, 0]} intensity={0.7} color="#ffffff" />
+      <spotLight 
+        position={[0, 1.5, -3]} 
+        angle={0.5} 
+        penumbra={0.5} 
+        intensity={1.0} 
+        castShadow 
+        target-position={[0, 0.8, -4]}
+      />
       
       {/* Ceiling grid - as shown in the reference screenshot */}
       <group position={[0, 2.5, 0]}>
@@ -171,28 +196,36 @@ const BathroomScene: React.FC = () => {
         </mesh>
       </group>
       
-      {/* Back wall with ceramic tiles - more light beige/white like in reference */}
-      <group position={[0, 1, -2.1]}>
+      {/* Back wall with ceramic tiles - clearly visible white tiles like in the reference */}
+      <group position={[0, 1, -4.5]}>
         {/* Main wall */}
         <mesh>
           <boxGeometry args={[5, 3, 0.1]} />
-          <meshStandardMaterial color="#f5f2ea" /> {/* Light beige ceramic color */}
+          <meshStandardMaterial color="#ffffff" /> {/* Pure white ceramic color */}
         </mesh>
         
-        {/* Horizontal tile lines */}
-        {Array.from({ length: 8 }).map((_, i) => (
-          <mesh key={`h-line-${i}`} position={[0, -1.5 + i * 0.4, 0.06]}>
-            <boxGeometry args={[5, 0.01, 0.01]} />
-            <meshStandardMaterial color="#dbd8d0" />
-          </mesh>
-        ))}
-        
-        {/* Vertical tile lines */}
-        {Array.from({ length: 12 }).map((_, i) => (
-          <mesh key={`v-line-${i}`} position={[-2.5 + i * 0.45, 0, 0.06]}>
-            <boxGeometry args={[0.01, 3, 0.01]} />
-            <meshStandardMaterial color="#dbd8d0" />
-          </mesh>
+        {/* Create actual 3D tiles with grout lines for more realism */}
+        {Array.from({ length: 8 }).map((_, row) => (
+          Array.from({ length: 10 }).map((_, col) => (
+            <group key={`tile-${row}-${col}`}>
+              {/* Individual white tile */}
+              <mesh position={[-2.25 + col * 0.5, -1.25 + row * 0.5, 0.06]}>
+                <boxGeometry args={[0.45, 0.45, 0.02]} />
+                <meshStandardMaterial color="#ffffff" roughness={0.1} />
+              </mesh>
+              
+              {/* Grout between tiles */}
+              <mesh position={[-2.25 + col * 0.5, -1.5 + row * 0.5 + 0.24, 0.05]}>
+                <boxGeometry args={[0.45, 0.01, 0.015]} />
+                <meshStandardMaterial color="#cccccc" />
+              </mesh>
+              
+              <mesh position={[-2.5 + col * 0.5 + 0.24, -1.25 + row * 0.5, 0.05]}>
+                <boxGeometry args={[0.01, 0.45, 0.015]} />
+                <meshStandardMaterial color="#cccccc" />
+              </mesh>
+            </group>
+          ))
         ))}
       </group>
       
