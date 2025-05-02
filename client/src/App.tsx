@@ -67,12 +67,11 @@ function App() {
                 <Canvas
                   style={{ background: '#e5e5e5' }}
                   camera={{ 
-                    position: [0, 2, 0.5], // Looking down at the urinal
-                    fov: 60,
+                    position: [0, 1.5, 2], // Looking down at the urinal from a distance
+                    fov: 50,
                     near: 0.1,
                     far: 100
                   }}
-                  shadows
                 >
                   {/* Basic scene with urinal and target */}
                   <BathroomScene />

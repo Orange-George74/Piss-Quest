@@ -6,57 +6,63 @@ const BathroomScene: React.FC = () => {
   console.log("Rendering top-down urinal view");
   
   return (
-    <group rotation={[0.3, 0, 0]}>
-      {/* Enhanced lighting */}
-      <ambientLight intensity={0.8} />
-      <directionalLight position={[1, 3, 1]} intensity={1.0} castShadow />
-      <pointLight position={[0, 0.5, 0]} intensity={0.5} />
+    <group rotation={[0, 0, 0]}>
+      {/* Enhanced lighting - increased intensity */}
+      <ambientLight intensity={1.5} />
+      <directionalLight position={[0, 5, 5]} intensity={2.0} />
+      <hemisphereLight intensity={1.0} />
       
       {/* Tiled walls - background */}
-      <group position={[0, 0, -0.3]}>
+      <group position={[0, 0, 0]}>
         {/* Back wall with tiles */}
-        <mesh position={[0, 0.5, -0.5]} receiveShadow>
-          <planeGeometry args={[2, 1.5]} />
+        <mesh position={[0, 0, -0.8]} receiveShadow>
+          <planeGeometry args={[2.5, 1.8]} />
           <meshStandardMaterial color="#e8e8e8" />
         </mesh>
         
         {/* Tile grid pattern */}
-        <group position={[0, 0.5, -0.49]}>
+        <group position={[0, 0, -0.79]}>
           {/* Horizontal lines */}
           {[-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75].map((y, i) => (
             <mesh key={`h-${i}`} position={[0, y, 0]}>
-              <boxGeometry args={[2, 0.01, 0.01]} />
+              <boxGeometry args={[2.5, 0.01, 0.01]} />
               <meshBasicMaterial color="#999999" />
             </mesh>
           ))}
           
           {/* Vertical lines */}
-          {[-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1].map((x, i) => (
+          {[-1.25, -1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1, 1.25].map((x, i) => (
             <mesh key={`v-${i}`} position={[x, 0, 0]}>
-              <boxGeometry args={[0.01, 1.5, 0.01]} />
+              <boxGeometry args={[0.01, 1.8, 0.01]} />
               <meshBasicMaterial color="#999999" />
             </mesh>
           ))}
         </group>
         
         {/* Side walls */}
-        <mesh position={[-1, 0.5, -0.25]} rotation={[0, Math.PI/2, 0]} receiveShadow>
-          <planeGeometry args={[0.5, 1.5]} />
+        <mesh position={[-1.25, 0, -0.4]} rotation={[0, Math.PI/2, 0]} receiveShadow>
+          <planeGeometry args={[0.8, 1.8]} />
           <meshStandardMaterial color="#e8e8e8" />
         </mesh>
         
-        <mesh position={[1, 0.5, -0.25]} rotation={[0, -Math.PI/2, 0]} receiveShadow>
-          <planeGeometry args={[0.5, 1.5]} />
+        <mesh position={[1.25, 0, -0.4]} rotation={[0, -Math.PI/2, 0]} receiveShadow>
+          <planeGeometry args={[0.8, 1.8]} />
           <meshStandardMaterial color="#e8e8e8" />
         </mesh>
       </group>
       
       {/* Urinal with target */}
-      <group position={[0, 0, 0]}>
+      <group position={[0, -0.3, 0.1]}>
         {/* Main urinal body - more oval shape */}
         <mesh castShadow receiveShadow rotation={[Math.PI/2, 0, 0]}>
           <torusGeometry args={[0.5, 0.3, 16, 16, Math.PI]} />
           <meshStandardMaterial color="white" roughness={0.1} />
+        </mesh>
+        
+        {/* Yellowish water in the urinal */}
+        <mesh position={[0, -0.05, 0]} rotation={[-Math.PI/2, 0, 0]}>
+          <circleGeometry args={[0.45, 32]} />
+          <meshStandardMaterial color="#f1e9b9" transparent opacity={0.8} />
         </mesh>
         
         {/* Back wall of urinal */}
