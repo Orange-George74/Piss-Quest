@@ -105,17 +105,30 @@ const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
 
   return (
     <group ref={groupRef} position={position}>
+      {/* Spotlight focused on the target */}
+      <spotLight
+        position={[0, 0.1, 0.1]}
+        angle={0.5}
+        penumbra={0.5}
+        intensity={2}
+        distance={0.5}
+        color={"#ffffff"}
+        castShadow={false}
+      />
+      
       {/* Target in the urinal */}
       <mesh 
         ref={targetRef}
-        position={[0, -0.10, -0.19]} 
-        rotation={[0, 0, 0]}
+        position={[0, 0, -0.05]} 
+        rotation={[0.3, 0, 0]}
         receiveShadow
       >
-        <circleGeometry args={[0.14, 32]} />
+        <circleGeometry args={[0.18, 32]} />
         <meshStandardMaterial 
           map={targetTexture}
           side={THREE.DoubleSide}
+          emissive={"#ffffff"}
+          emissiveIntensity={0.2}
         />
       </mesh>
       
