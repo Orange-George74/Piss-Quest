@@ -108,11 +108,11 @@ const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
       {/* Target in the urinal */}
       <mesh 
         ref={targetRef}
-        position={[0, 0.05, -0.19]} 
+        position={[0, -0.10, -0.19]} 
         rotation={[0, 0, 0]}
         receiveShadow
       >
-        <circleGeometry args={[0.11, 32]} />
+        <circleGeometry args={[0.14, 32]} />
         <meshStandardMaterial 
           map={targetTexture}
           side={THREE.DoubleSide}
