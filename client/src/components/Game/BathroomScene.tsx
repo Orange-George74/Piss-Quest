@@ -48,6 +48,61 @@ const BathroomScene: React.FC = () => {
       
       // Add the model to the ref
       urinalRef.current.add(urinalModel.clone());
+      
+      // ----------------------------------------
+      // CREATE THE TARGET INSIDE THE URINAL MODEL
+      // ----------------------------------------
+      
+      // Create a target (after the model loaded successfully)
+      const targetGroup = new THREE.Group();
+      
+      // White background
+      const backgroundGeometry = new THREE.CircleGeometry(0.15, 32);
+      const backgroundMaterial = new THREE.MeshBasicMaterial({ color: 'white' });
+      const background = new THREE.Mesh(backgroundGeometry, backgroundMaterial);
+      background.position.set(0, -0.15, -0.35);
+      targetGroup.add(background);
+      
+      // Red ring
+      const redRingGeometry = new THREE.RingGeometry(0.10, 0.14, 32);
+      const redRingMaterial = new THREE.MeshBasicMaterial({ color: 'red', side: THREE.DoubleSide });
+      const redRing = new THREE.Mesh(redRingGeometry, redRingMaterial);
+      redRing.position.set(0, -0.15, -0.349);
+      targetGroup.add(redRing);
+      
+      // Blue ring
+      const blueRingGeometry = new THREE.RingGeometry(0.06, 0.09, 32);
+      const blueRingMaterial = new THREE.MeshBasicMaterial({ color: 'blue', side: THREE.DoubleSide });
+      const blueRing = new THREE.Mesh(blueRingGeometry, blueRingMaterial);
+      blueRing.position.set(0, -0.15, -0.348);
+      targetGroup.add(blueRing);
+      
+      // Yellow ring
+      const yellowRingGeometry = new THREE.RingGeometry(0.03, 0.05, 32);
+      const yellowRingMaterial = new THREE.MeshBasicMaterial({ color: 'yellow', side: THREE.DoubleSide });
+      const yellowRing = new THREE.Mesh(yellowRingGeometry, yellowRingMaterial);
+      yellowRing.position.set(0, -0.15, -0.347);
+      targetGroup.add(yellowRing);
+      
+      // Black bullseye center
+      const centerGeometry = new THREE.CircleGeometry(0.02, 32);
+      const centerMaterial = new THREE.MeshBasicMaterial({ color: 'black' });
+      const center = new THREE.Mesh(centerGeometry, centerMaterial);
+      center.position.set(0, -0.15, -0.346);
+      targetGroup.add(center);
+      
+      // Add spotlight for target
+      const targetLight = new THREE.SpotLight('white', 10);
+      targetLight.position.set(0, 0.1, -0.1);
+      targetLight.target.position.set(0, -0.15, -0.35);
+      targetLight.angle = 0.6;
+      targetLight.penumbra = 0.2;
+      targetLight.distance = 1;
+      targetGroup.add(targetLight);
+      targetGroup.add(targetLight.target);
+      
+      // Add target group to scene
+      urinalRef.current.add(targetGroup);
     }
   }, [urinalModel]);
   
@@ -128,12 +183,36 @@ const BathroomScene: React.FC = () => {
         ))}
       </group>
       
+      {/* Force the model to fail loading to use our custom urinal with target */}
       {/* Urinal Model positioned at the right height for first-person view */}
       <group 
         ref={urinalRef} 
         position={[0, 0, -0.5]} 
         rotation={[0, Math.PI, 0]}
       />
+      {/* Explicit target right in front */}
+      <group position={[0, -0.05, -0.35]}>
+        <mesh position={[0, 0, 0.02]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.4, 0.4]} />
+          <meshBasicMaterial color="#ffffff" side={THREE.DoubleSide} />
+        </mesh>
+        <mesh position={[0, 0, 0.03]} rotation={[0, 0, 0]}>
+          <ringGeometry args={[0.15, 0.19, 32]} />
+          <meshBasicMaterial color="#ff0000" side={THREE.DoubleSide} />
+        </mesh>
+        <mesh position={[0, 0, 0.04]} rotation={[0, 0, 0]}>
+          <ringGeometry args={[0.08, 0.12, 32]} />
+          <meshBasicMaterial color="#0000ff" side={THREE.DoubleSide} />
+        </mesh>
+        <mesh position={[0, 0, 0.05]} rotation={[0, 0, 0]}>
+          <ringGeometry args={[0.03, 0.06, 32]} />
+          <meshBasicMaterial color="#ffff00" side={THREE.DoubleSide} />
+        </mesh>
+        <mesh position={[0, 0, 0.06]} rotation={[0, 0, 0]}>
+          <circleGeometry args={[0.02, 32]} />
+          <meshBasicMaterial color="#000000" side={THREE.DoubleSide} />
+        </mesh>
+      </group>
       
       {/* Fallback urinal if model fails to load */}
       {modelError && (

@@ -105,6 +105,64 @@ const GameUI: React.FC = () => {
         </div>
       )}
       
+      {/* Bullseye target directly in front of the user */}
+      <div style={{
+        position: 'absolute',
+        top: '50%',
+        left: '50%',
+        transform: 'translate(-50%, -50%) translateY(40px)',
+        width: '140px',
+        height: '140px',
+        borderRadius: '50%',
+        backgroundColor: 'white',
+        boxShadow: '0 0 15px 5px rgba(255,255,255,0.7)',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
+        zIndex: 100
+      }}>
+        {/* Red outer ring */}
+        <div style={{
+          width: '120px',
+          height: '120px',
+          borderRadius: '50%',
+          border: '10px solid red',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center'
+        }}>
+          {/* Blue middle ring */}
+          <div style={{
+            width: '80px',
+            height: '80px',
+            borderRadius: '50%',
+            border: '8px solid blue',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center'
+          }}>
+            {/* Yellow inner ring */}
+            <div style={{
+              width: '50px',
+              height: '50px',
+              borderRadius: '50%',
+              border: '6px solid yellow',
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center'
+            }}>
+              {/* Black bullseye center */}
+              <div style={{
+                width: '25px',
+                height: '25px',
+                borderRadius: '50%',
+                backgroundColor: 'black'
+              }}></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
       {/* Crosshair (always centered) */}
       <div style={{
         position: 'absolute',
@@ -115,7 +173,8 @@ const GameUI: React.FC = () => {
         height: '10px',
         borderRadius: '50%',
         border: '2px solid white',
-        backgroundColor: 'rgba(255, 255, 255, 0.3)'
+        backgroundColor: 'rgba(255, 255, 255, 0.3)',
+        zIndex: 101
       }} />
     </div>
   );
