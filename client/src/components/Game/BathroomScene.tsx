@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import * as THREE from 'three';
 import { useLoader } from '@react-three/fiber';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
+import UrinalTarget from './UrinalTarget';
 
 // Bathroom scene with urinal, first-person view
 const BathroomScene: React.FC = () => {
@@ -158,6 +159,9 @@ const BathroomScene: React.FC = () => {
           </mesh>
         </group>
       )}
+      
+      {/* Bullseye target in the urinal */}
+      <UrinalTarget position={new THREE.Vector3(0, -0.05, -0.5)} />
       
       {/* Small puddle at bottom of urinal */}
       <mesh position={[0, -0.36, -0.45]} rotation={[-Math.PI/2, 0, 0]}>

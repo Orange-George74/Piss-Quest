@@ -8,17 +8,83 @@ interface UrinalTargetProps {
   position: THREE.Vector3;
 }
 
+// Create a bullseye target texture similar to the reference image
+const createBullseyeTexture = () => {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 512;
+  const context = canvas.getContext('2d');
+  
+  if (context) {
+    const centerX = canvas.width / 2;
+    const centerY = canvas.height / 2;
+    
+    // Draw the outer blue ring (6 points)
+    context.beginPath();
+    context.arc(centerX, centerY, 240, 0, Math.PI * 2);
+    context.fillStyle = '#1a4da6'; // Dark blue
+    context.fill();
+    
+    // Draw the white ring (7 points)
+    context.beginPath();
+    context.arc(centerX, centerY, 200, 0, Math.PI * 2);
+    context.fillStyle = 'white';
+    context.fill();
+    
+    // Draw the blue ring (8 points)
+    context.beginPath();
+    context.arc(centerX, centerY, 160, 0, Math.PI * 2);
+    context.fillStyle = '#1a4da6'; // Dark blue
+    context.fill();
+    
+    // Draw the red ring (9 points)
+    context.beginPath();
+    context.arc(centerX, centerY, 120, 0, Math.PI * 2);
+    context.fillStyle = '#b21a1a'; // Dark red
+    context.fill();
+    
+    // Draw the white ring
+    context.beginPath();
+    context.arc(centerX, centerY, 80, 0, Math.PI * 2);
+    context.fillStyle = 'white';
+    context.fill();
+    
+    // Draw the blue bullseye (10 points)
+    context.beginPath();
+    context.arc(centerX, centerY, 40, 0, Math.PI * 2);
+    context.fillStyle = '#1a4da6'; // Dark blue
+    context.fill();
+    
+    // Add text for point values
+    context.font = 'bold 28px Arial';
+    context.fillStyle = 'white';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    
+    // Add the numbers
+    context.fillText('6', centerX - 220, centerY);
+    context.fillText('7', centerX - 180, centerY);
+    context.fillText('8', centerX - 140, centerY);
+    context.fillText('9', centerX - 100, centerY);
+    context.fillText('10', centerX - 40, centerY);
+  }
+  
+  return canvas;
+};
+
 const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
   const groupRef = useRef<THREE.Group>(null);
   const targetRef = useRef<THREE.Mesh>(null);
   const bonusRef = useRef<THREE.Mesh>(null);
   
-  console.log("Rendering UrinalTarget at position:", position);
+  // Create target texture
+  const targetTextureCanvas = createBullseyeTexture();
+  const targetTexture = new THREE.CanvasTexture(targetTextureCanvas);
   
   // Get game state
   const { bonusActive, bonusPosition } = useGameState();
   
-  // Update target
+  // Update target animation
   useFrame((_, delta) => {
     if (bonusRef.current) {
       bonusRef.current.visible = bonusActive;
@@ -26,8 +92,8 @@ const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
       if (bonusActive) {
         // Position bonus indicator on the target
         bonusRef.current.position.set(
-          bonusPosition.x * GAME_CONSTANTS.TARGET_SIZE, 
-          bonusPosition.y * GAME_CONSTANTS.TARGET_SIZE, 
+          bonusPosition.x * GAME_CONSTANTS.TARGET_SIZE * 0.5, 
+          bonusPosition.y * GAME_CONSTANTS.TARGET_SIZE * 0.5, 
           0.01
         );
         
@@ -39,24 +105,17 @@ const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
 
   return (
     <group ref={groupRef} position={position}>
-      {/* Urinal base */}
-      <mesh receiveShadow position={[0, 0, 0]}>
-        <boxGeometry args={[0.6, 1, 0.4]} />
-        <meshStandardMaterial 
-          color="white" 
-        />
-      </mesh>
-      
-      {/* Target on back wall of urinal */}
+      {/* Target in the urinal */}
       <mesh 
         ref={targetRef}
-        position={[0, 0, -0.2]} 
+        position={[0, -0.10, -0.19]} 
         rotation={[0, 0, 0]}
         receiveShadow
       >
-        <planeGeometry args={[GAME_CONSTANTS.TARGET_SIZE * 2, GAME_CONSTANTS.TARGET_SIZE * 2]} />
+        <circleGeometry args={[0.14, 32]} />
         <meshStandardMaterial 
-          color="red"
+          map={targetTexture}
+          side={THREE.DoubleSide}
         />
       </mesh>
       
@@ -67,18 +126,12 @@ const UrinalTarget: React.FC<UrinalTargetProps> = ({ position }) => {
         rotation={[0, 0, 0]}
         visible={false}
       >
-        <planeGeometry args={[0.1, 0.1]} />
+        <planeGeometry args={[0.05, 0.05]} />
         <meshStandardMaterial 
           color="#FFD700"
           emissive="#FFD700"
           emissiveIntensity={0.5}
         />
-      </mesh>
-      
-      {/* Drain */}
-      <mesh position={[0, -0.45, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <circleGeometry args={[0.1, 16]} />
-        <meshStandardMaterial color="#333333" />
       </mesh>
     </group>
   );
