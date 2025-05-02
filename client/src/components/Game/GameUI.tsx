@@ -111,11 +111,11 @@ const GameUI: React.FC = () => {
         top: '50%',
         left: '50%',
         transform: 'translate(-50%, -50%) translateY(80px)',
-        width: '200px',
-        height: '200px',
+        width: '250px',
+        height: '250px',
         borderRadius: '50%',
         backgroundColor: 'white',
-        boxShadow: '0 0 20px 10px rgba(255,255,255,0.8)',
+        boxShadow: '0 0 25px 15px rgba(255,255,255,0.8)',
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
@@ -123,42 +123,31 @@ const GameUI: React.FC = () => {
       }}>
         {/* Red outer ring */}
         <div style={{
-          width: '170px',
-          height: '170px',
+          width: '200px',
+          height: '200px',
           borderRadius: '50%',
-          border: '15px solid red',
+          backgroundColor: 'red',
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center'
         }}>
           {/* Blue middle ring */}
           <div style={{
-            width: '120px',
-            height: '120px',
+            width: '130px',
+            height: '130px',
             borderRadius: '50%',
-            border: '12px solid blue',
+            backgroundColor: 'blue',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center'
           }}>
-            {/* Yellow inner ring */}
+            {/* Black bullseye center */}
             <div style={{
-              width: '75px',
-              height: '75px',
+              width: '60px',
+              height: '60px',
               borderRadius: '50%',
-              border: '9px solid yellow',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center'
-            }}>
-              {/* Black bullseye center */}
-              <div style={{
-                width: '35px',
-                height: '35px',
-                borderRadius: '50%',
-                backgroundColor: 'black'
-              }}></div>
-            </div>
+              backgroundColor: 'black'
+            }}></div>
           </div>
         </div>
       </div>
