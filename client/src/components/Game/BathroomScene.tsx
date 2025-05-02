@@ -24,10 +24,10 @@ const BathroomScene: React.FC = () => {
       
       {/* Full height bathroom walls - tiled */}
       <group>
-        {/* Back wall (large and extends to top of screen) - much darker for better contrast */}
+        {/* Back wall (large and extends to top of screen) - even darker for better contrast */}
         <mesh position={[0, 2, -2]} receiveShadow>
           <planeGeometry args={[5, 6]} />
-          <meshStandardMaterial color="#a0a0a0" />
+          <meshStandardMaterial color="#707070" />
         </mesh>
         
         {/* Floor */}
@@ -58,7 +58,7 @@ const BathroomScene: React.FC = () => {
         {Array(12).fill(0).map((_, i) => (
           <mesh key={`h-${i}`} position={[0, i * 0.5, -1.99]}>
             <boxGeometry args={[5, 0.01, 0.01]} />
-            <meshBasicMaterial color="#999999" />
+            <meshBasicMaterial color="#444444" />
           </mesh>
         ))}
         
@@ -66,7 +66,7 @@ const BathroomScene: React.FC = () => {
         {Array(11).fill(0).map((_, i) => (
           <mesh key={`v-${i}`} position={[-2.5 + i * 0.5, 2, -1.99]}>
             <boxGeometry args={[0.01, 6, 0.01]} />
-            <meshBasicMaterial color="#999999" />
+            <meshBasicMaterial color="#444444" />
           </mesh>
         ))}
       </group>
