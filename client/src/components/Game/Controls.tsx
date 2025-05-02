@@ -62,8 +62,8 @@ const Controls: React.FC = () => {
     // Disabled for now - will add back later:
     // increaseDrunkenness(delta);
     
-    // Keep camera stable - no swaying yet
-    camera.rotation.x = -0.2;
+    // Keep camera stable
+    camera.rotation.x = 0;
     camera.rotation.z = 0;
     
     // Handle keyboard shooting
@@ -86,11 +86,11 @@ const Controls: React.FC = () => {
             proj.velocity.clone().multiplyScalar(delta)
           );
           
-          // Check for hitting the urinal target area (white urinal with target)
-          if (newPos.z < -5.3 && Math.abs(newPos.x) < 0.4 && Math.abs(newPos.y - 0.85) < 0.45) {
+          // Check for hitting the target on wall
+          if (newPos.z < -2.98 && Math.abs(newPos.x) < 0.25 && Math.abs(newPos.y - 1) < 0.25) {
             // Determine hit type
             const distFromCenter = Math.sqrt(
-              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.85, 2)
+              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 1, 2)
             );
             
             // Bullseye hit (center white dot)
@@ -118,7 +118,7 @@ const Controls: React.FC = () => {
           }
           
           // Remove if out of bounds or too old
-          if (newPos.z < -6 || newPos.y < -1 || newPos.y > 3 || Math.abs(newPos.x) > 3 || 
+          if (newPos.z < -4 || newPos.y < -1 || newPos.y > 3 || Math.abs(newPos.x) > 3 || 
               Date.now() - proj.createdAt > 5000) {
             return { ...proj, remove: true };
           }
@@ -156,7 +156,7 @@ const Controls: React.FC = () => {
     // Create new projectile
     const newProjectile: Projectile = {
       id: nanoid(),
-      position: new THREE.Vector3(0, 0.3, -1.0), // Start from the new equipment position
+      position: new THREE.Vector3(0, 0.5, -1.0), // Start from the simplified hand position
       velocity: velocity,
       createdAt: Date.now()
     };

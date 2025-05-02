@@ -67,11 +67,10 @@ function App() {
                 <Canvas
                   style={{ background: '#5c8ca7' }}
                   camera={{ 
-                    position: [0, 1.65, -3], // Positioned to see both ceiling and urinal
-                    fov: 70,
+                    position: [0, 1, -2], // Simple position
+                    fov: 60,
                     near: 0.1,
-                    far: 100,
-                    rotation: [-0.2, 0, 0]    // Angled to see both ceiling and urinal
+                    far: 100
                   }}
                 >
                   {/* Basic scene with urinal and target */}
