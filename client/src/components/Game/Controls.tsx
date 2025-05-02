@@ -86,15 +86,15 @@ const Controls: React.FC = () => {
             proj.velocity.clone().multiplyScalar(delta)
           );
           
-          // Check for hitting the urinal target area (adjusted for new position and size)
-          if (newPos.z < -4 && Math.abs(newPos.x) < 0.35 && Math.abs(newPos.y - 0.8) < 0.45) {
+          // Check for hitting the urinal target area (simplified black silhouette with target) 
+          if (newPos.z < -3.4 && Math.abs(newPos.x) < 0.2 && Math.abs(newPos.y - 1.0) < 0.2) {
             // Determine hit type
             const distFromCenter = Math.sqrt(
-              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.8, 2)
+              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 1.0, 2)
             );
             
             // Bullseye hit (center white dot)
-            if (distFromCenter < 0.1) {
+            if (distFromCenter < 0.05) {
               addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
               playSuccess();
               console.log('Bullseye hit!');
@@ -156,7 +156,7 @@ const Controls: React.FC = () => {
     // Create new projectile
     const newProjectile: Projectile = {
       id: nanoid(),
-      position: new THREE.Vector3(0, 0.5, -1.6), // Start from player's equipment position
+      position: new THREE.Vector3(0, 0.3, -1.0), // Start from the new equipment position
       velocity: velocity,
       createdAt: Date.now()
     };
