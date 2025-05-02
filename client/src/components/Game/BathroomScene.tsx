@@ -1,54 +1,115 @@
 import React from 'react';
 import * as THREE from 'three';
 
-// Ultra-simplified bathroom scene - just a tiled wall and a white urinal
-// First-person perspective
+// Bathroom scene with urinal and target, viewed from above
 const BathroomScene: React.FC = () => {
-  console.log("Rendering first-person bathroom view");
+  console.log("Rendering top-down urinal view");
   
   return (
-    <group>
-      {/* Bright lighting */}
-      <ambientLight intensity={1.0} />
-      <directionalLight position={[0, 1, 0]} intensity={1.5} />
+    <group rotation={[0.3, 0, 0]}>
+      {/* Enhanced lighting */}
+      <ambientLight intensity={0.8} />
+      <directionalLight position={[1, 3, 1]} intensity={1.0} castShadow />
+      <pointLight position={[0, 0.5, 0]} intensity={0.5} />
       
-      {/* Tiled wall directly in front */}
-      <mesh position={[0, 1.5, -1.5]}>
-        <planeGeometry args={[3, 3]} />
-        <meshBasicMaterial color="#d9d9d9" />
-      </mesh>
-      
-      {/* Grid lines for tiles - placed just in front of the wall */}
-      <lineSegments position={[0, 1.5, -1.49]}>
-        <edgesGeometry args={[new THREE.PlaneGeometry(3, 3, 6, 6)]} />
-        <lineBasicMaterial color="#a0a0a0" />
-      </lineSegments>
-      
-      {/* Simple white urinal - positioned to be visible from first-person view */}
-      <group position={[0, 1.1, -1.3]}>
-        {/* Main urinal body */}
-        <mesh>
-          <boxGeometry args={[0.7, 1.0, 0.4]} />
-          <meshBasicMaterial color="#ffffff" />
+      {/* Tiled walls - background */}
+      <group position={[0, 0, -0.3]}>
+        {/* Back wall with tiles */}
+        <mesh position={[0, 0.5, -0.5]} receiveShadow>
+          <planeGeometry args={[2, 1.5]} />
+          <meshStandardMaterial color="#e8e8e8" />
         </mesh>
         
-        {/* Inner bowl - slight indent */}
-        <mesh position={[0, -0.15, 0.05]}>
-          <boxGeometry args={[0.5, 0.6, 0.1]} />
-          <meshBasicMaterial color="#f5f5f5" />
+        {/* Tile grid pattern */}
+        <group position={[0, 0.5, -0.49]}>
+          {/* Horizontal lines */}
+          {[-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75].map((y, i) => (
+            <mesh key={`h-${i}`} position={[0, y, 0]}>
+              <boxGeometry args={[2, 0.01, 0.01]} />
+              <meshBasicMaterial color="#999999" />
+            </mesh>
+          ))}
+          
+          {/* Vertical lines */}
+          {[-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1].map((x, i) => (
+            <mesh key={`v-${i}`} position={[x, 0, 0]}>
+              <boxGeometry args={[0.01, 1.5, 0.01]} />
+              <meshBasicMaterial color="#999999" />
+            </mesh>
+          ))}
+        </group>
+        
+        {/* Side walls */}
+        <mesh position={[-1, 0.5, -0.25]} rotation={[0, Math.PI/2, 0]} receiveShadow>
+          <planeGeometry args={[0.5, 1.5]} />
+          <meshStandardMaterial color="#e8e8e8" />
+        </mesh>
+        
+        <mesh position={[1, 0.5, -0.25]} rotation={[0, -Math.PI/2, 0]} receiveShadow>
+          <planeGeometry args={[0.5, 1.5]} />
+          <meshStandardMaterial color="#e8e8e8" />
+        </mesh>
+      </group>
+      
+      {/* Urinal with target */}
+      <group position={[0, 0, 0]}>
+        {/* Main urinal body - more oval shape */}
+        <mesh castShadow receiveShadow rotation={[Math.PI/2, 0, 0]}>
+          <torusGeometry args={[0.5, 0.3, 16, 16, Math.PI]} />
+          <meshStandardMaterial color="white" roughness={0.1} />
+        </mesh>
+        
+        {/* Back wall of urinal */}
+        <mesh position={[0, 0, -0.3]} rotation={[0, 0, 0]}>
+          <boxGeometry args={[0.9, 0.8, 0.02]} />
+          <meshStandardMaterial color="#f5f5f5" />
+        </mesh>
+        
+        {/* Sides of urinal */}
+        <mesh position={[-0.45, 0, -0.15]} rotation={[0, Math.PI/2, 0]}>
+          <planeGeometry args={[0.3, 0.8]} />
+          <meshStandardMaterial color="white" />
+        </mesh>
+        
+        <mesh position={[0.45, 0, -0.15]} rotation={[0, -Math.PI/2, 0]}>
+          <planeGeometry args={[0.3, 0.8]} />
+          <meshStandardMaterial color="white" />
         </mesh>
         
         {/* Drain at the bottom */}
-        <mesh position={[0, -0.45, 0.05]} rotation={[-Math.PI/2, 0, 0]}>
-          <circleGeometry args={[0.1, 16]} />
-          <meshBasicMaterial color="#333333" />
+        <mesh position={[0, 0, 0.1]} rotation={[-Math.PI/2, 0, 0]}>
+          <circleGeometry args={[0.1, 24]} />
+          <meshStandardMaterial color="#333333" />
         </mesh>
         
-        {/* Target */}
-        <mesh position={[0, 0, -0.21]}>
-          <planeGeometry args={[0.4, 0.4]} />
-          <meshBasicMaterial color="#d4a76a" />
+        {/* Flush pipe */}
+        <mesh position={[0, 0.6, -0.31]} rotation={[0, 0, Math.PI/2]}>
+          <cylinderGeometry args={[0.03, 0.03, 0.2, 8]} />
+          <meshStandardMaterial color="#c0c0c0" metalness={0.8} />
         </mesh>
+        
+        {/* Target (cardboard with bullseye) */}
+        <group position={[0, 0.1, -0.31]}>
+          {/* Cardboard backing */}
+          <mesh>
+            <boxGeometry args={[0.4, 0.4, 0.02]} />
+            <meshStandardMaterial color="#e0c097" />
+          </mesh>
+          
+          {/* Bullseye circles */}
+          {[0.18, 0.15, 0.12, 0.09, 0.06, 0.03].map((radius, idx) => (
+            <mesh key={idx} position={[0, 0, 0.011]}>
+              <ringGeometry args={[radius - 0.02, radius, 32]} />
+              <meshBasicMaterial color="black" />
+            </mesh>
+          ))}
+          
+          {/* Center dot */}
+          <mesh position={[0, 0, 0.011]}>
+            <circleGeometry args={[0.015, 32]} />
+            <meshBasicMaterial color="black" />
+          </mesh>
+        </group>
       </group>
     </group>
   );
