@@ -12,12 +12,22 @@ const BathroomScene: React.FC = () => {
       <directionalLight position={[0, 5, 5]} intensity={1.8} />
       <hemisphereLight intensity={1.0} />
       
+      {/* Add a spot light aimed at the urinal */}
+      <spotLight 
+        position={[0, 1.5, 0]} 
+        intensity={1.2} 
+        angle={0.5} 
+        penumbra={0.5} 
+        target-position={[0, 0.65, -1.0]}
+        castShadow
+      />
+      
       {/* Full height bathroom walls - tiled */}
       <group>
-        {/* Back wall (large and extends to top of screen) */}
+        {/* Back wall (large and extends to top of screen) - darker for better contrast */}
         <mesh position={[0, 2, -2]} receiveShadow>
           <planeGeometry args={[5, 6]} />
-          <meshStandardMaterial color="#e8e8e8" />
+          <meshStandardMaterial color="#c0c0c0" />
         </mesh>
         
         {/* Floor */}
@@ -66,7 +76,7 @@ const BathroomScene: React.FC = () => {
         {/* Main urinal body - more oval shape */}
         <mesh rotation={[0, 0, 0]} castShadow receiveShadow>
           <boxGeometry args={[1.2, 0.7, 0.6]} />
-          <meshStandardMaterial color="#e0e0e0" roughness={0.3} />
+          <meshStandardMaterial color="#f5f5f5" roughness={0.15} />
         </mesh>
         
         {/* Wall-mounted plate on top of urinal */}
