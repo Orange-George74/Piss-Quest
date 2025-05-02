@@ -2,105 +2,28 @@ import React from 'react';
 import * as THREE from 'three';
 import { GAME_CONSTANTS } from '../../lib/constants';
 
-// Function to create a wall-mounted urinal with a target
+// Function to create a simple black urinal silhouette
 const createUrinal = (position: THREE.Vector3, hasTarget: boolean = false) => {
   return (
     <group position={position}>
-      {/* Wall-mounted urinal - main bowl - more oval-shaped */}
+      {/* Simple urinal silhouette - black outline as in reference */}
       <mesh rotation={[0, 0, 0]}>
-        <cylinderGeometry args={[0.35, 0.45, 0.9, 32, 1, true, Math.PI*0.25, Math.PI*1.5]} />
-        <meshStandardMaterial color="white" side={THREE.DoubleSide} />
+        <boxGeometry args={[0.3, 0.5, 0.1]} />
+        <meshStandardMaterial color="black" />
       </mesh>
       
-      {/* Urinal inner bowl */}
-      <mesh rotation={[0, 0, 0]} position={[0, 0, 0.02]}>
-        <cylinderGeometry args={[0.33, 0.43, 0.88, 32, 1, true, Math.PI*0.25, Math.PI*1.5]} />
-        <meshStandardMaterial color="#f8f8f8" side={THREE.DoubleSide} />
+      {/* Urinal handle/stem */}
+      <mesh position={[0, 0.3, 0]} rotation={[0, 0, 0]}>
+        <boxGeometry args={[0.1, 0.15, 0.1]} />
+        <meshStandardMaterial color="black" />
       </mesh>
       
-      {/* Bottom part - flat surface */}
-      <mesh position={[0, -0.45, 0.15]} rotation={[-Math.PI/2, 0, 0]}>
-        <circleGeometry args={[0.45, 32, 0, Math.PI*1.5]} />
-        <meshStandardMaterial color="white" />
-      </mesh>
-      
-      {/* Drain */}
-      <mesh position={[0, -0.44, 0.2]} rotation={[-Math.PI/2, 0, 0]}>
-        <ringGeometry args={[0.04, 0.06, 16]} />
-        <meshStandardMaterial color="#444444" />
-      </mesh>
-      
-      {/* Flush mechanism */}
-      <mesh position={[0, 0.55, -0.05]} rotation={[0, 0, 0]}>
-        <cylinderGeometry args={[0.07, 0.07, 0.12, 16]} />
-        <meshStandardMaterial color="#c0c0c0" metalness={0.9} roughness={0.1} />
-      </mesh>
-      
-      {/* Flush button */}
-      <mesh position={[0, 0.55, 0.03]} rotation={[Math.PI/2, 0, 0]}>
-        <circleGeometry args={[0.04, 16]} />
-        <meshStandardMaterial color="#303030" metalness={0.5} roughness={0.5} />
-      </mesh>
-      
-      {/* Flush pipe */}
-      <mesh position={[0, 0.3, -0.05]} rotation={[0, 0, 0]}>
-        <cylinderGeometry args={[0.03, 0.03, 0.4, 8]} />
-        <meshStandardMaterial color="#c0c0c0" metalness={0.9} roughness={0.1} />
-      </mesh>
-      
-      {/* Target (based on the cardboard design in reference) */}
+      {/* Target (crosshair dot in center) */}
       {hasTarget && (
-        <group position={[0, -0.05, 0.2]}>
-          {/* Cardboard background */}
-          <mesh>
-            <boxGeometry args={[0.4, 0.4, 0.02]} />
-            <meshStandardMaterial color="#d4a76a" /> {/* Cardboard color */}
-          </mesh>
-          
-          {/* Target circles */}
-          <mesh position={[0, 0, 0.011]}>
-            <ringGeometry args={[0.18, 0.19, 32]} />
-            <meshStandardMaterial color="#000000" />
-          </mesh>
-          
-          <mesh position={[0, 0, 0.012]}>
-            <ringGeometry args={[0.14, 0.15, 32]} />
-            <meshStandardMaterial color="#000000" />
-          </mesh>
-          
-          <mesh position={[0, 0, 0.013]}>
-            <ringGeometry args={[0.1, 0.11, 32]} />
-            <meshStandardMaterial color="#000000" />
-          </mesh>
-          
-          <mesh position={[0, 0, 0.014]}>
-            <ringGeometry args={[0.06, 0.07, 32]} />
-            <meshStandardMaterial color="#000000" />
-          </mesh>
-          
-          {/* Bullseye center */}
-          <mesh position={[0, 0, 0.015]}>
-            <circleGeometry args={[0.06, 32]} />
-            <meshStandardMaterial color="#000000" />
-          </mesh>
-          
-          {/* Crosshair lines */}
-          <mesh position={[0, 0, 0.016]} rotation={[0, 0, Math.PI/4]}>
-            <boxGeometry args={[0.4, 0.01, 0.001]} />
-            <meshStandardMaterial color="#000000" />
-          </mesh>
-          
-          <mesh position={[0, 0, 0.016]} rotation={[0, 0, -Math.PI/4]}>
-            <boxGeometry args={[0.4, 0.01, 0.001]} />
-            <meshStandardMaterial color="#000000" />
-          </mesh>
-          
-          {/* WINNER text */}
-          <mesh position={[0, 0.12, 0.016]}>
-            <boxGeometry args={[0.3, 0.08, 0.001]} />
-            <meshStandardMaterial color="#000000" />
-          </mesh>
-        </group>
+        <mesh position={[0, 0, 0.06]}>
+          <circleGeometry args={[0.02, 16]} />
+          <meshStandardMaterial color="white" emissive="white" emissiveIntensity={0.5} />
+        </mesh>
       )}
     </group>
   );
@@ -112,8 +35,39 @@ const BathroomScene: React.FC = () => {
   return (
     <group>
       {/* Basic lighting */}
-      <ambientLight intensity={0.5} />
-      <pointLight position={[0, 2, 0]} intensity={0.8} color="#f8f8ff" />
+      <ambientLight intensity={0.6} />
+      <pointLight position={[0, 2, 0]} intensity={0.7} color="#ffffff" />
+      
+      {/* Ceiling grid - as shown in the reference screenshot */}
+      <group position={[0, 2.5, 0]}>
+        {/* Main ceiling */}
+        <mesh rotation={[Math.PI/2, 0, 0]}>
+          <planeGeometry args={[5, 5]} />
+          <meshStandardMaterial color="#c5c5c5" />
+        </mesh>
+        
+        {/* Ceiling grid - horizontal lines */}
+        {Array.from({ length: 6 }).map((_, i) => (
+          <mesh key={`ch-line-${i}`} position={[0, 0, -2.5 + i]} rotation={[Math.PI/2, 0, 0]}>
+            <boxGeometry args={[5, 0.03, 0.03]} />
+            <meshStandardMaterial color="#a0a0a0" />
+          </mesh>
+        ))}
+        
+        {/* Ceiling grid - vertical lines */}
+        {Array.from({ length: 6 }).map((_, i) => (
+          <mesh key={`cv-line-${i}`} position={[-2.5 + i, 0, 0]} rotation={[Math.PI/2, 0, Math.PI/2]}>
+            <boxGeometry args={[5, 0.03, 0.03]} />
+            <meshStandardMaterial color="#a0a0a0" />
+          </mesh>
+        ))}
+        
+        {/* Crosshair dot in ceiling center (as seen in reference) */}
+        <mesh position={[0, -0.02, 0]} rotation={[Math.PI/2, 0, 0]}>
+          <circleGeometry args={[0.02, 16]} />
+          <meshStandardMaterial color="white" emissive="white" emissiveIntensity={0.5} />
+        </mesh>
+      </group>
       
       {/* Floor with blue tiles as in reference */}
       <mesh 
@@ -184,8 +138,8 @@ const BathroomScene: React.FC = () => {
         ))}
       </group>
       
-      {/* Single urinal in front of player - positioned to be clearly visible */}
-      <group position={[0, -0.2, -2]}>
+      {/* Single urinal in front of player - positioned to match the reference screenshot */}
+      <group position={[0, 0.3, -5]}>
         {createUrinal(new THREE.Vector3(0, 0, 0), true)}
       </group>
       

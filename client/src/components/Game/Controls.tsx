@@ -63,7 +63,7 @@ const Controls: React.FC = () => {
     // increaseDrunkenness(delta);
     
     // Keep camera stable - no swaying yet
-    camera.rotation.x = -0.8;
+    camera.rotation.x = -0.25;
     camera.rotation.z = 0;
     
     // Handle keyboard shooting
@@ -86,15 +86,15 @@ const Controls: React.FC = () => {
             proj.velocity.clone().multiplyScalar(delta)
           );
           
-          // Check for hitting the urinal target area
-          if (newPos.z < -2 && Math.abs(newPos.x) < 0.4) {
+          // Check for hitting the urinal target area (now further away at z=-5)
+          if (newPos.z < -5 && Math.abs(newPos.x) < 0.3 && Math.abs(newPos.y - 0.3) < 0.3) {
             // Determine hit type
             const distFromCenter = Math.sqrt(
-              Math.pow(newPos.x, 2) + Math.pow(newPos.y, 2)
+              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.3, 2)
             );
             
-            // Bullseye hit (center)
-            if (distFromCenter < 0.1) {
+            // Bullseye hit (center white dot)
+            if (distFromCenter < 0.05) {
               addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
               playSuccess();
               console.log('Bullseye hit!');
@@ -106,8 +106,8 @@ const Controls: React.FC = () => {
               playSuccess();
               console.log('Bonus target hit!');
             } 
-            // Regular hit 
-            else if (distFromCenter < 0.2) {
+            // Regular hit (anywhere on the urinal)
+            else {
               addScore(GAME_CONSTANTS.REGULAR_HIT_SCORE);
               playHit();
               console.log('Target hit!');
@@ -118,7 +118,7 @@ const Controls: React.FC = () => {
           }
           
           // Remove if out of bounds or too old
-          if (newPos.z < -3 || newPos.y < -1 || 
+          if (newPos.z < -6 || newPos.y < -1 || newPos.y > 3 || Math.abs(newPos.x) > 3 || 
               Date.now() - proj.createdAt > 5000) {
             return { ...proj, remove: true };
           }
