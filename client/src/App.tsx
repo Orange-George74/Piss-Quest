@@ -68,10 +68,10 @@ function App() {
                   style={{ background: '#5c8ca7' }}
                   camera={{ 
                     position: [0, 1.7, -1.4], // Standing position under ceiling
-                    fov: 45,
+                    fov: 60,
                     near: 0.1,
                     far: 100,
-                    rotation: [-0.25, 0, 0]    // Looking more straight ahead at ceiling and urinal
+                    rotation: [-0.5, 0, 0]    // Looking down more to see both ceiling and urinal
                   }}
                 >
                   {/* Basic scene with urinal and target */}

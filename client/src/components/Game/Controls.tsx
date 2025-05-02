@@ -63,7 +63,7 @@ const Controls: React.FC = () => {
     // increaseDrunkenness(delta);
     
     // Keep camera stable - no swaying yet
-    camera.rotation.x = -0.25;
+    camera.rotation.x = -0.5;
     camera.rotation.z = 0;
     
     // Handle keyboard shooting
@@ -86,15 +86,15 @@ const Controls: React.FC = () => {
             proj.velocity.clone().multiplyScalar(delta)
           );
           
-          // Check for hitting the urinal target area (now further away at z=-5)
-          if (newPos.z < -5 && Math.abs(newPos.x) < 0.3 && Math.abs(newPos.y - 0.3) < 0.3) {
+          // Check for hitting the urinal target area (adjusted for new position and size)
+          if (newPos.z < -4.2 && Math.abs(newPos.x) < 0.35 && Math.abs(newPos.y - 0.8) < 0.45) {
             // Determine hit type
             const distFromCenter = Math.sqrt(
-              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.3, 2)
+              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.8, 2)
             );
             
             // Bullseye hit (center white dot)
-            if (distFromCenter < 0.05) {
+            if (distFromCenter < 0.1) {
               addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
               playSuccess();
               console.log('Bullseye hit!');
