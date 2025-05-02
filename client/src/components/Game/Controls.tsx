@@ -15,6 +15,7 @@ interface Projectile {
   position: THREE.Vector3;
   velocity: THREE.Vector3;
   createdAt: number;
+  remove?: boolean;
 }
 
 const Controls: React.FC = () => {
@@ -125,7 +126,8 @@ const Controls: React.FC = () => {
           // Otherwise, keep the projectile with updated position
           return {
             ...proj,
-            position: newPos
+            position: newPos,
+            remove: false
           };
         }).filter(p => !p.remove);
       });

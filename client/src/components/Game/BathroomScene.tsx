@@ -6,67 +6,99 @@ import { GAME_CONSTANTS } from '../../lib/constants';
 const createUrinal = (position: THREE.Vector3, hasTarget: boolean = false) => {
   return (
     <group position={position}>
-      {/* Wall-mounted urinal - main bowl */}
+      {/* Wall-mounted urinal - main bowl - more oval-shaped */}
       <mesh rotation={[0, 0, 0]}>
-        <cylinderGeometry args={[0.25, 0.35, 0.7, 32, 1, true, Math.PI*0.25, Math.PI*1.5]} />
+        <cylinderGeometry args={[0.35, 0.45, 0.9, 32, 1, true, Math.PI*0.25, Math.PI*1.5]} />
         <meshStandardMaterial color="white" side={THREE.DoubleSide} />
       </mesh>
       
       {/* Urinal inner bowl */}
       <mesh rotation={[0, 0, 0]} position={[0, 0, 0.02]}>
-        <cylinderGeometry args={[0.23, 0.33, 0.69, 32, 1, true, Math.PI*0.25, Math.PI*1.5]} />
+        <cylinderGeometry args={[0.33, 0.43, 0.88, 32, 1, true, Math.PI*0.25, Math.PI*1.5]} />
         <meshStandardMaterial color="#f8f8f8" side={THREE.DoubleSide} />
       </mesh>
       
       {/* Bottom part - flat surface */}
-      <mesh position={[0, -0.35, 0.1]} rotation={[-Math.PI/2, 0, 0]}>
-        <circleGeometry args={[0.35, 32, 0, Math.PI*1.5]} />
+      <mesh position={[0, -0.45, 0.15]} rotation={[-Math.PI/2, 0, 0]}>
+        <circleGeometry args={[0.45, 32, 0, Math.PI*1.5]} />
         <meshStandardMaterial color="white" />
       </mesh>
       
       {/* Drain */}
-      <mesh position={[0, -0.34, 0.15]} rotation={[-Math.PI/2, 0, 0]}>
+      <mesh position={[0, -0.44, 0.2]} rotation={[-Math.PI/2, 0, 0]}>
         <ringGeometry args={[0.04, 0.06, 16]} />
         <meshStandardMaterial color="#444444" />
       </mesh>
       
-      {/* Flush mechanism box */}
-      <mesh position={[0, 0.5, -0.1]}>
-        <boxGeometry args={[0.2, 0.15, 0.08]} />
-        <meshStandardMaterial color="#999999" metalness={0.8} roughness={0.2} />
+      {/* Flush mechanism */}
+      <mesh position={[0, 0.55, -0.05]} rotation={[0, 0, 0]}>
+        <cylinderGeometry args={[0.07, 0.07, 0.12, 16]} />
+        <meshStandardMaterial color="#c0c0c0" metalness={0.9} roughness={0.1} />
+      </mesh>
+      
+      {/* Flush button */}
+      <mesh position={[0, 0.55, 0.03]} rotation={[Math.PI/2, 0, 0]}>
+        <circleGeometry args={[0.04, 16]} />
+        <meshStandardMaterial color="#303030" metalness={0.5} roughness={0.5} />
       </mesh>
       
       {/* Flush pipe */}
-      <mesh position={[0, 0.2, -0.05]} rotation={[0, 0, 0]}>
-        <cylinderGeometry args={[0.02, 0.02, 0.4, 8]} />
-        <meshStandardMaterial color="#cccccc" metalness={0.8} roughness={0.2} />
+      <mesh position={[0, 0.3, -0.05]} rotation={[0, 0, 0]}>
+        <cylinderGeometry args={[0.03, 0.03, 0.4, 8]} />
+        <meshStandardMaterial color="#c0c0c0" metalness={0.9} roughness={0.1} />
       </mesh>
       
-      {/* Connector from pipe to urinal */}
-      <mesh position={[0, 0, -0.02]} rotation={[Math.PI/2, 0, 0]}>
-        <sphereGeometry args={[0.03, 8, 8, 0, Math.PI*2, 0, Math.PI/2]} />
-        <meshStandardMaterial color="#cccccc" metalness={0.8} roughness={0.2} />
-      </mesh>
-      
-      {/* Target (only for the center urinal) */}
+      {/* Target (based on the cardboard design in reference) */}
       {hasTarget && (
-        <group position={[0, 0, 0.15]}>
-          {/* Outer ring */}
+        <group position={[0, -0.05, 0.2]}>
+          {/* Cardboard background */}
           <mesh>
-            <ringGeometry args={[0.15, 0.17, 32]} />
-            <meshStandardMaterial color="red" />
+            <boxGeometry args={[0.4, 0.4, 0.02]} />
+            <meshStandardMaterial color="#d4a76a" /> {/* Cardboard color */}
           </mesh>
           
-          {/* Middle ring */}
-          <mesh position={[0, 0, 0.005]}>
-            <ringGeometry args={[0.08, 0.12, 32]} />
-            <meshStandardMaterial color="white" />
+          {/* Target circles */}
+          <mesh position={[0, 0, 0.011]}>
+            <ringGeometry args={[0.18, 0.19, 32]} />
+            <meshStandardMaterial color="#000000" />
+          </mesh>
+          
+          <mesh position={[0, 0, 0.012]}>
+            <ringGeometry args={[0.14, 0.15, 32]} />
+            <meshStandardMaterial color="#000000" />
+          </mesh>
+          
+          <mesh position={[0, 0, 0.013]}>
+            <ringGeometry args={[0.1, 0.11, 32]} />
+            <meshStandardMaterial color="#000000" />
+          </mesh>
+          
+          <mesh position={[0, 0, 0.014]}>
+            <ringGeometry args={[0.06, 0.07, 32]} />
+            <meshStandardMaterial color="#000000" />
           </mesh>
           
           {/* Bullseye center */}
-          <mesh position={[0, 0, 0.01]}>
-            <circleGeometry args={[0.08, 32]} />
-            <meshStandardMaterial color="red" />
+          <mesh position={[0, 0, 0.015]}>
+            <circleGeometry args={[0.06, 32]} />
+            <meshStandardMaterial color="#000000" />
+          </mesh>
+          
+          {/* Crosshair lines */}
+          <mesh position={[0, 0, 0.016]} rotation={[0, 0, Math.PI/4]}>
+            <boxGeometry args={[0.4, 0.01, 0.001]} />
+            <meshStandardMaterial color="#000000" />
+          </mesh>
+          
+          <mesh position={[0, 0, 0.016]} rotation={[0, 0, -Math.PI/4]}>
+            <boxGeometry args={[0.4, 0.01, 0.001]} />
+            <meshStandardMaterial color="#000000" />
+          </mesh>
+          
+          {/* WINNER text */}
+          <mesh position={[0, 0.12, 0.016]}>
+            <boxGeometry args={[0.3, 0.08, 0.001]} />
+            <meshStandardMaterial color="#000000" />
           </mesh>
         </group>
       )}
@@ -75,7 +107,7 @@ const createUrinal = (position: THREE.Vector3, hasTarget: boolean = false) => {
 };
 
 const BathroomScene: React.FC = () => {
-  console.log("Rendering optimized bathroom scene with 3 urinals");
+  console.log("Rendering optimized bathroom scene with single urinal");
   
   return (
     <group>
@@ -127,33 +159,33 @@ const BathroomScene: React.FC = () => {
         </mesh>
       </group>
       
-      {/* Back wall with ceramic tiles */}
+      {/* Back wall with ceramic tiles - more light beige/white like in reference */}
       <group position={[0, 1, -2.1]}>
         {/* Main wall */}
         <mesh>
           <boxGeometry args={[5, 3, 0.1]} />
-          <meshStandardMaterial color="#e5dfd2" /> {/* Beige ceramic color */}
+          <meshStandardMaterial color="#f5f2ea" /> {/* Light beige ceramic color */}
         </mesh>
         
         {/* Horizontal tile lines */}
-        {Array.from({ length: 7 }).map((_, i) => (
-          <mesh key={`h-line-${i}`} position={[0, -1.5 + i * 0.5, 0.06]}>
-            <boxGeometry args={[5, 0.02, 0.01]} />
-            <meshStandardMaterial color="#a39f94" />
+        {Array.from({ length: 8 }).map((_, i) => (
+          <mesh key={`h-line-${i}`} position={[0, -1.5 + i * 0.4, 0.06]}>
+            <boxGeometry args={[5, 0.01, 0.01]} />
+            <meshStandardMaterial color="#dbd8d0" />
           </mesh>
         ))}
         
         {/* Vertical tile lines */}
-        {Array.from({ length: 11 }).map((_, i) => (
-          <mesh key={`v-line-${i}`} position={[-2.5 + i * 0.5, 0, 0.06]}>
-            <boxGeometry args={[0.02, 3, 0.01]} />
-            <meshStandardMaterial color="#a39f94" />
+        {Array.from({ length: 12 }).map((_, i) => (
+          <mesh key={`v-line-${i}`} position={[-2.5 + i * 0.45, 0, 0.06]}>
+            <boxGeometry args={[0.01, 3, 0.01]} />
+            <meshStandardMaterial color="#dbd8d0" />
           </mesh>
         ))}
       </group>
       
-      {/* Single urinal in front of player */}
-      <group position={[0, 0, -2]}>
+      {/* Single urinal in front of player - positioned to be clearly visible */}
+      <group position={[0, -0.2, -2]}>
         {createUrinal(new THREE.Vector3(0, 0, 0), true)}
       </group>
       
