@@ -6,7 +6,7 @@ const BathroomScene: React.FC = () => {
   console.log("Rendering top-down urinal view");
   
   return (
-    <group rotation={[-0.1, 0, 0]}>
+    <group rotation={[-0.4, 0, 0]}>
       {/* Enhanced 3D lighting with more contrast */}
       <ambientLight intensity={0.8} />
       <directionalLight position={[1, 2, 3]} intensity={1.5} castShadow />
@@ -73,7 +73,7 @@ const BathroomScene: React.FC = () => {
       </group>
       
       {/* Square Urinal - Enhanced 3D with less brightness */}
-      <group position={[0, 0.3, -1.0]}>
+      <group position={[0, 0.1, -1.1]}>
         {/* Main urinal body - rectangular with better shape */}
         <mesh position={[0, 0, 0]} castShadow receiveShadow>
           <boxGeometry args={[0.7, 0.9, 0.65]} />

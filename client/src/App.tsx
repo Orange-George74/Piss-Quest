@@ -67,8 +67,8 @@ function App() {
                 <Canvas
                   style={{ background: '#e5e5e5' }}
                   camera={{ 
-                    position: [0, 0.3, 1.3], // Adjusted for simple oval urinal
-                    fov: 40, // Adjusted field of view
+                    position: [0, 1.1, 0.8], // Higher position looking down (adult perspective)
+                    fov: 50, // Wider field of view
                     near: 0.1,
                     far: 100
                   }}
