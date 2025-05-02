@@ -156,7 +156,7 @@ const Controls: React.FC = () => {
     // Create new projectile
     const newProjectile: Projectile = {
       id: nanoid(),
-      position: new THREE.Vector3(0, 1.2, 0.4), // Positioned to shoot at the urinal from above
+      position: new THREE.Vector3(0, 0.7, 0.2), // Positioned to shoot at the urinal on the wall
       velocity: velocity,
       createdAt: Date.now()
     };
