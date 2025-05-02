@@ -67,7 +67,7 @@ const BathroomScene: React.FC = () => {
       {/* Bathroom walls and floor with blue tiles to match reference image */}
       <group>
         {/* Back wall with blue tiling */}
-        <mesh position={[0, 0.8, -0.8]} receiveShadow>
+        <mesh position={[0, 0.9, -0.7]} receiveShadow>
           <planeGeometry args={[3, 2.5]} />
           <meshStandardMaterial color="#3a8eb9" /> {/* Blue color from reference */}
         </mesh>
@@ -79,20 +79,20 @@ const BathroomScene: React.FC = () => {
         </mesh>
         
         {/* Left wall */}
-        <mesh position={[-1.5, 0.8, 0]} rotation={[0, Math.PI/2, 0]} receiveShadow>
+        <mesh position={[-1.5, 0.9, 0]} rotation={[0, Math.PI/2, 0]} receiveShadow>
           <planeGeometry args={[3, 2.5]} />
           <meshStandardMaterial color="#3a8eb9" />
         </mesh>
         
         {/* Right wall */}
-        <mesh position={[1.5, 0.8, 0]} rotation={[0, -Math.PI/2, 0]} receiveShadow>
+        <mesh position={[1.5, 0.9, 0]} rotation={[0, -Math.PI/2, 0]} receiveShadow>
           <planeGeometry args={[3, 2.5]} />
           <meshStandardMaterial color="#3a8eb9" />
         </mesh>
         
         {/* Tile grout lines - horizontal on back wall */}
         {Array(10).fill(0).map((_, i) => (
-          <mesh key={`h-${i}`} position={[0, i * 0.25, -0.79]}>
+          <mesh key={`h-${i}`} position={[0, i * 0.25, -0.69]}>
             <boxGeometry args={[3, 0.004, 0.001]} />
             <meshBasicMaterial color="#ffffff" />
           </mesh>
@@ -100,7 +100,7 @@ const BathroomScene: React.FC = () => {
         
         {/* Tile grout lines - vertical on back wall */}
         {Array(13).fill(0).map((_, i) => (
-          <mesh key={`v-${i}`} position={[-1.5 + i * 0.25, 0.8, -0.79]}>
+          <mesh key={`v-${i}`} position={[-1.5 + i * 0.25, 0.9, -0.69]}>
             <boxGeometry args={[0.004, 2.5, 0.001]} />
             <meshBasicMaterial color="#ffffff" />
           </mesh>
@@ -126,13 +126,13 @@ const BathroomScene: React.FC = () => {
       {/* Urinal Model positioned at the right height for first-person view */}
       <group 
         ref={urinalRef} 
-        position={[0, 0, -0.5]} 
+        position={[0, -0.2, -0.4]} 
         rotation={[0, Math.PI, 0]}
       />
       
       {/* Fallback urinal if model fails to load */}
       {modelError && (
-        <group position={[0, 0, -0.5]}>
+        <group position={[0, -0.2, -0.4]}>
           {/* Main urinal body */}
           <mesh position={[0, 0, 0]} castShadow receiveShadow>
             <boxGeometry args={[0.6, 0.7, 0.4]} />
@@ -160,7 +160,7 @@ const BathroomScene: React.FC = () => {
       )}
       
       {/* Small puddle at bottom of urinal */}
-      <mesh position={[0, -0.36, -0.45]} rotation={[-Math.PI/2, 0, 0]}>
+      <mesh position={[0, -0.56, -0.35]} rotation={[-Math.PI/2, 0, 0]}>
         <circleGeometry args={[0.12, 32]} />
         <meshStandardMaterial color="#f1e9b9" transparent opacity={0.4} />
       </mesh>
