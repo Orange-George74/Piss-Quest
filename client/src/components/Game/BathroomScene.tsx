@@ -127,13 +127,13 @@ const BathroomScene: React.FC = () => {
       {/* Urinal Model positioned at the right height for first-person view */}
       <group 
         ref={urinalRef} 
-        position={[0, 0, -0.5]} 
+        position={[0, 0.05, -0.4]} 
         rotation={[0, Math.PI, 0]}
       />
       
       {/* Fallback urinal if model fails to load */}
       {modelError && (
-        <group position={[0, 0, -0.5]}>
+        <group position={[0, 0.05, -0.4]}>
           {/* Main urinal body */}
           <mesh position={[0, 0, 0]} castShadow receiveShadow>
             <boxGeometry args={[0.6, 0.7, 0.4]} />
@@ -161,10 +161,10 @@ const BathroomScene: React.FC = () => {
       )}
       
       {/* Bullseye target in the urinal */}
-      <UrinalTarget position={new THREE.Vector3(0, -0.05, -0.5)} />
+      <UrinalTarget position={new THREE.Vector3(0, 0.00, -0.4)} />
       
       {/* Small puddle at bottom of urinal */}
-      <mesh position={[0, -0.36, -0.45]} rotation={[-Math.PI/2, 0, 0]}>
+      <mesh position={[0, -0.31, -0.35]} rotation={[-Math.PI/2, 0, 0]}>
         <circleGeometry args={[0.12, 32]} />
         <meshStandardMaterial color="#f1e9b9" transparent opacity={0.4} />
       </mesh>
