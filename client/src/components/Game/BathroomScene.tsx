@@ -71,91 +71,98 @@ const BathroomScene: React.FC = () => {
         ))}
       </group>
       
-      {/* Standard Wall-Mounted Urinal - Redesigned to match reference */}
-      <group position={[0, 0.65, -1.0]}>
-        {/* Back wall mounting plate */}
-        <mesh position={[0, 0, -0.25]} castShadow receiveShadow>
-          <boxGeometry args={[1.0, 1.2, 0.05]} />
-          <meshStandardMaterial color="#e8e8e8" roughness={0.2} />
+      {/* Realistic Wall-Mounted Urinal - Based on reference photo */}
+      <group position={[0, 0.5, -1.0]}>
+        {/* Main urinal body - classic teardrop/shield shape */}
+        <mesh position={[0, 0, 0]} castShadow receiveShadow>
+          {/* Using specialized geometry to create a teardrop shield shape */}
+          <cylinderGeometry args={[0.6, 0.45, 1.2, 32, 4, false, 0, Math.PI]} />
+          <meshStandardMaterial color="#f0f0f0" roughness={0.05} />
         </mesh>
         
-        {/* Main urinal body - more realistic curved shape */}
-        <mesh position={[0, -0.15, 0.1]} castShadow receiveShadow>
-          <cylinderGeometry args={[0.5, 0.4, 0.8, 32, 1, false, 0, Math.PI]} />
-          <meshStandardMaterial color="#e8e8e8" roughness={0.1} />
+        {/* Urinal outer edge/rim */}
+        <mesh position={[0, 0, 0]} rotation={[0, 0, 0]}>
+          <torusGeometry args={[0.6, 0.06, 16, 32, Math.PI]} />
+          <meshStandardMaterial color="#ffffff" roughness={0.05} />
         </mesh>
         
-        {/* Front top rim of the urinal */}
-        <mesh position={[0, 0.25, 0.1]} rotation={[0, 0, 0]}>
-          <torusGeometry args={[0.5, 0.05, 16, 32, Math.PI]} />
-          <meshStandardMaterial color="#e0e0e0" roughness={0.2} />
+        {/* Inner bowl of urinal - concave */}
+        <mesh position={[0, -0.06, 0.07]}>
+          <cylinderGeometry args={[0.55, 0.3, 1.1, 32, 4, false, 0, Math.PI]} />
+          <meshStandardMaterial color="#f8f8f8" roughness={0.05} side={THREE.BackSide} />
         </mesh>
         
-        {/* Two side edges of the urinal */}
-        <mesh position={[-0.5, -0.15, 0.1]} rotation={[0, 0, Math.PI/2]}>
-          <cylinderGeometry args={[0.05, 0.05, 0.8, 8]} />
-          <meshStandardMaterial color="#e0e0e0" roughness={0.2} />
-        </mesh>
-        <mesh position={[0.5, -0.15, 0.1]} rotation={[0, 0, Math.PI/2]}>
-          <cylinderGeometry args={[0.05, 0.05, 0.8, 8]} />
-          <meshStandardMaterial color="#e0e0e0" roughness={0.2} />
+        {/* Bottom curved part (narrower) */}
+        <mesh position={[0, -0.6, 0.22]} rotation={[Math.PI/8, 0, 0]}>
+          <cylinderGeometry args={[0.3, 0.15, 0.3, 32, 1, false, 0, Math.PI]} />
+          <meshStandardMaterial color="#f5f5f5" roughness={0.1} />
         </mesh>
         
-        {/* Bottom curved part of the urinal */}
-        <mesh position={[0, -0.55, 0.25]} rotation={[Math.PI/3, 0, 0]}>
-          <cylinderGeometry args={[0.5, 0.1, 0.3, 32, 1, false, 0, Math.PI]} />
-          <meshStandardMaterial color="#e0e0e0" roughness={0.15} />
-        </mesh>
-        
-        {/* Interior bowl with smooth gradient - white porcelain */}
-        <mesh position={[0, -0.15, 0.12]} rotation={[0, 0, 0]}>
-          <cylinderGeometry args={[0.48, 0.38, 0.78, 32, 1, true, 0, Math.PI]} />
-          <meshStandardMaterial color="#d8d8d8" roughness={0.2} metalness={0.05} side={THREE.BackSide} />
-        </mesh>
-        
-        {/* Yellowish water/liquid in the urinal */}
-        <mesh position={[0, -0.5, 0.3]} rotation={[-Math.PI/6, 0, 0]}>
-          <circleGeometry args={[0.25, 32]} />
-          <meshStandardMaterial color="#f1e9b9" transparent opacity={0.8} />
-        </mesh>
-        
-        {/* Drain at the bottom */}
-        <mesh position={[0, -0.53, 0.32]} rotation={[-Math.PI/6, 0, 0]}>
-          <circleGeometry args={[0.06, 24]} />
+        {/* Bottom drain */}
+        <mesh position={[0, -0.7, 0.27]} rotation={[Math.PI/8, 0, 0]}>
+          <circleGeometry args={[0.1, 24]} />
           <meshStandardMaterial color="#333333" />
         </mesh>
         
-        {/* Flush pipe coming from top */}
-        <mesh position={[0, 0.65, -0.22]} rotation={[0, 0, 0]}>
-          <cylinderGeometry args={[0.03, 0.03, 0.5, 8]} />
-          <meshStandardMaterial color="#c0c0c0" metalness={0.8} />
+        {/* Horizontal support bar (from the reference) */}
+        <mesh position={[0, 0.2, 0.1]} rotation={[0, 0, Math.PI/2]}>
+          <cylinderGeometry args={[0.04, 0.04, 1.4, 8]} />
+          <meshStandardMaterial color="#f5f5f5" roughness={0.1} />
         </mesh>
         
-        {/* Flush valve */}
-        <mesh position={[0, 0.4, -0.22]}>
+        {/* Vertical flush pipe coming from top center */}
+        <mesh position={[0, 0.6, -0.1]} rotation={[0, 0, 0]}>
+          <cylinderGeometry args={[0.03, 0.03, 0.6, 8]} />
+          <meshStandardMaterial color="#c0c0c0" metalness={0.7} />
+        </mesh>
+        
+        {/* Flush handle/valve */}
+        <mesh position={[0, 0.3, -0.1]}>
           <sphereGeometry args={[0.05, 16, 16]} />
-          <meshStandardMaterial color="#c0c0c0" metalness={0.8} />
+          <meshStandardMaterial color="#c0c0c0" metalness={0.7} />
         </mesh>
         
-        {/* Target (cardboard with bullseye) - repositioned for better visibility */}
-        <group position={[0, -0.15, 0.15]} rotation={[-Math.PI/6, 0, 0]}>
+        {/* Slight yellowish water/liquid at bottom */}
+        <mesh position={[0, -0.65, 0.25]} rotation={[Math.PI/8, 0, 0]}>
+          <circleGeometry args={[0.2, 32]} />
+          <meshStandardMaterial color="#f1e9b9" transparent opacity={0.8} />
+        </mesh>
+        
+        {/* Target (cardboard with bullseye) - based on reference image */}
+        <group position={[0, -0.1, 0.2]} rotation={[-Math.PI/5, 0, 0]}>
           {/* Cardboard backing */}
           <mesh>
-            <boxGeometry args={[0.4, 0.4, 0.015]} />
-            <meshStandardMaterial color="#e0c097" />
+            <boxGeometry args={[0.45, 0.45, 0.01]} />
+            <meshStandardMaterial color="#d2a97b" />
           </mesh>
           
-          {/* Bullseye circles */}
-          {[0.18, 0.14, 0.1, 0.06, 0.03].map((radius, idx) => (
-            <mesh key={idx} position={[0, 0, 0.009]}>
-              <ringGeometry args={[radius - 0.015, radius, 32]} />
+          {/* "WINNER" text effect using a second cardboard layer */}
+          <mesh position={[0, 0.13, 0.006]}>
+            <boxGeometry args={[0.35, 0.08, 0.002]} />
+            <meshBasicMaterial color="#222222" />
+          </mesh>
+          
+          {/* Bullseye circles - based on reference image */}
+          {[0.16, 0.12, 0.08, 0.04].map((radius, idx) => (
+            <mesh key={idx} position={[0, 0, 0.006]}>
+              <ringGeometry args={[radius - 0.01, radius, 32]} />
               <meshBasicMaterial color="black" />
             </mesh>
           ))}
           
           {/* Center dot */}
-          <mesh position={[0, 0, 0.009]}>
-            <circleGeometry args={[0.015, 32]} />
+          <mesh position={[0, 0, 0.006]}>
+            <circleGeometry args={[0.01, 32]} />
+            <meshBasicMaterial color="black" />
+          </mesh>
+          
+          {/* Crosshair lines */}
+          <mesh position={[0, 0, 0.006]} rotation={[0, 0, Math.PI/4]}>
+            <boxGeometry args={[0.35, 0.003, 0.001]} />
+            <meshBasicMaterial color="black" />
+          </mesh>
+          <mesh position={[0, 0, 0.006]} rotation={[0, 0, -Math.PI/4]}>
+            <boxGeometry args={[0.35, 0.003, 0.001]} />
             <meshBasicMaterial color="black" />
           </mesh>
         </group>
