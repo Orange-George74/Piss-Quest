@@ -3,20 +3,68 @@ import { useGameState } from '../../lib/stores/useGameState';
 import { usePlayerState } from '../../lib/stores/usePlayerState';
 import { CHARACTER_OPTIONS } from '../../lib/constants';
 import { cn } from '../../lib/utils';
+import { WeaponType } from '../../lib/types';
 
 const CharacterCustomization: React.FC = () => {
   const { setGamePhase } = useGameState();
-  const { skinColor, setSkinColor, streamColor, setStreamColor } = usePlayerState();
+  const { 
+    skinColor, 
+    setSkinColor, 
+    streamColor, 
+    setStreamColor, 
+    weaponType, 
+    setWeaponType 
+  } = usePlayerState();
   
   // Local state for preview
   const [previewSkin, setPreviewSkin] = useState(skinColor);
   const [previewStream, setPreviewStream] = useState(streamColor);
+  const [previewWeapon, setPreviewWeapon] = useState<WeaponType>(weaponType);
+  
+  // Get selected weapon data
+  const selectedWeapon = CHARACTER_OPTIONS.WEAPON_TYPES.find(w => w.id === previewWeapon);
   
   // Handle selection and save
   const handleSave = () => {
     setSkinColor(previewSkin);
     setStreamColor(previewStream);
+    setWeaponType(previewWeapon);
     setGamePhase('menu');
+  };
+  
+  // Render weapon shape based on type
+  const renderWeaponPreview = (type: WeaponType, color: string) => {
+    switch (type) {
+      case 'super_soaker':
+        return (
+          <div className="relative w-full h-full flex items-center justify-center">
+            {/* Base shaft */}
+            <div className="absolute bottom-0 w-[18px] h-[45px] rounded-t-lg" style={{ backgroundColor: color }}></div>
+            {/* Testicle area */}
+            <div className="absolute bottom-0 w-[28px] h-[16px] rounded-full" style={{ backgroundColor: color }}></div>
+          </div>
+        );
+      case 'grenade_launcher':
+        return (
+          <div className="relative w-full h-full flex items-center justify-center">
+            {/* Thicker shaft */}
+            <div className="absolute bottom-0 w-[22px] h-[40px] rounded-t-lg" style={{ backgroundColor: color }}></div>
+            {/* Larger testicles */}
+            <div className="absolute bottom-0 w-[35px] h-[20px] rounded-full" style={{ backgroundColor: color }}></div>
+          </div>
+        );
+      case 'sniper':
+        return (
+          <div className="relative w-full h-full flex items-center justify-center">
+            {/* Thin long shaft */}
+            <div className="absolute bottom-0 w-[14px] h-[55px] rounded-t-lg" style={{ backgroundColor: color }}></div>
+            {/* Small testicles */}
+            <div className="absolute bottom-0 w-[22px] h-[12px] rounded-full" style={{ backgroundColor: color }}></div>
+          </div>
+        );
+      default:
+        return null;
+    }
   };
   
   return (
@@ -24,7 +72,51 @@ const CharacterCustomization: React.FC = () => {
       <div className="max-w-xl w-full p-8 bg-black/50 rounded-lg backdrop-blur-sm">
         <h1 className="text-3xl font-bold mb-6 text-center">Character Customization</h1>
         
-        <div className="mb-8">
+        <div className="mb-6">
+          <h2 className="text-xl font-semibold mb-3">Weapon Type</h2>
+          <div className="grid grid-cols-1 gap-4">
+            {CHARACTER_OPTIONS.WEAPON_TYPES.map((option) => (
+              <button
+                key={option.id}
+                onClick={() => setPreviewWeapon(option.id as WeaponType)}
+                className={cn(
+                  "p-4 rounded-lg transition-all flex items-center gap-4 relative",
+                  previewWeapon === option.id ? "bg-blue-800/80 ring-2 ring-yellow-400" : "bg-black/30 hover:bg-blue-900/50"
+                )}
+              >
+                <div className="w-16 h-16 rounded-lg bg-black/30 flex items-center justify-center">
+                  <div className="w-12 h-12" style={{ position: 'relative' }}>
+                    {renderWeaponPreview(option.id as WeaponType, option.baseColor)}
+                  </div>
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-bold text-lg">{option.name}</h3>
+                  <p className="text-sm text-gray-300">{option.description}</p>
+                  <p className="text-xs mt-1 text-yellow-400">{option.specialAbility}</p>
+                  
+                  <div className="flex gap-3 mt-2">
+                    <div className="text-xs">
+                      Power: {option.stats.power}/10
+                    </div>
+                    <div className="text-xs">
+                      Accuracy: {option.stats.accuracy}/10
+                    </div>
+                    <div className="text-xs">
+                      Capacity: {option.stats.capacity}/10
+                    </div>
+                  </div>
+                </div>
+                {previewWeapon === option.id && (
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2 text-yellow-400">
+                    ✓
+                  </div>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+        
+        <div className="mb-6">
           <h2 className="text-xl font-semibold mb-3">Skin Color</h2>
           <div className="grid grid-cols-4 gap-3">
             {CHARACTER_OPTIONS.SKIN_COLORS.map((option) => (
@@ -43,7 +135,7 @@ const CharacterCustomization: React.FC = () => {
           </div>
         </div>
         
-        <div className="mb-10">
+        <div className="mb-8">
           <h2 className="text-xl font-semibold mb-3">Stream Color</h2>
           <div className="grid grid-cols-4 gap-3">
             {CHARACTER_OPTIONS.STREAM_COLORS.map((option) => (
@@ -80,15 +172,16 @@ const CharacterCustomization: React.FC = () => {
         <div className="mt-8 p-4 bg-black/30 rounded-lg">
           <h3 className="text-lg font-semibold mb-2">Character Preview</h3>
           <div className="flex items-center gap-6">
-            <div className="w-20 h-20 rounded-lg" style={{ backgroundColor: previewSkin }}>
-              <div className="relative w-full h-full flex items-center justify-center">
-                <div 
-                  className="absolute bottom-0 w-4 h-6 rounded-t-full" 
-                  style={{ backgroundColor: previewStream }}
-                ></div>
+            <div className="w-24 h-24 rounded-lg bg-gray-900/50 flex items-center justify-center">
+              {renderWeaponPreview(previewWeapon, previewSkin)}
+              <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2">
+                <div className="w-1 h-6 bg-transparent overflow-hidden">
+                  <div className="w-1 h-3 animate-ping" style={{ backgroundColor: previewStream }}></div>
+                </div>
               </div>
             </div>
-            <div>
+            <div className="flex-1">
+              <p>Weapon: <span className="font-semibold">{selectedWeapon?.name}</span></p>
               <p>Skin: <span className="font-semibold">{CHARACTER_OPTIONS.SKIN_COLORS.find(c => c.color === previewSkin)?.name}</span></p>
               <p>Stream: <span className="font-semibold">{CHARACTER_OPTIONS.STREAM_COLORS.find(c => c.color === previewStream)?.name}</span></p>
             </div>

@@ -28,10 +28,14 @@ export interface GameState {
   resetGame: () => void;
 }
 
+// Weapon type
+export type WeaponType = "super_soaker" | "grenade_launcher" | "sniper";
+
 // Player state interface
 export interface PlayerState {
   skinColor: string;
   streamColor: string;
+  weaponType: WeaponType;
   swayAmount: number;
   swaySpeed: number;
   cameraRotation: THREE.Euler;
@@ -39,6 +43,7 @@ export interface PlayerState {
   // Actions
   setSkinColor: (color: string) => void;
   setStreamColor: (color: string) => void;
+  setWeaponType: (type: WeaponType) => void;
   updateSwayEffect: (delta: number) => void;
   increaseDrunkenness: (delta: number) => void;
   updateCameraRotation: (euler: THREE.Euler) => void;

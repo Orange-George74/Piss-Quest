@@ -59,6 +59,47 @@ export const CHARACTER_OPTIONS = {
     { name: "Dehydrated", color: "#E5BE01" },
     { name: "Healthy", color: "#FFE87C" },
     { name: "Radioactive", color: "#39FF14" },
+  ],
+  WEAPON_TYPES: [
+    { 
+      id: "super_soaker",
+      name: "The Super Soaker",
+      description: "The Classic White Male Penis",
+      baseColor: "#FFD6B0", // Pale pink/beige
+      shape: "average",  // Average length, slightly thicker
+      specialAbility: "Balanced stream with good accuracy",
+      stats: {
+        power: 7,
+        accuracy: 8,
+        capacity: 7
+      }
+    },
+    { 
+      id: "grenade_launcher",
+      name: "The Grenade Launcher", 
+      description: "The Black Male Penis",
+      baseColor: "#5C4033", // Dark brown
+      shape: "large",  // Large, thick, and muscular
+      specialAbility: "High power splash damage",
+      stats: {
+        power: 10,
+        accuracy: 6,
+        capacity: 9
+      }
+    },
+    { 
+      id: "sniper",
+      name: "The Sniper", 
+      description: "The Yellow Slim Penis",
+      baseColor: "#FFEA00", // Bright yellow
+      shape: "slim",  // Very thin and long, like a sniper rifle
+      specialAbility: "Pinpoint accuracy, smaller spread",
+      stats: {
+        power: 6,
+        accuracy: 10,
+        capacity: 5
+      }
+    }
   ]
 };
 

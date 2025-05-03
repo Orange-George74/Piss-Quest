@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import * as THREE from 'three';
-import { PlayerState } from '../types';
+import { PlayerState, WeaponType } from '../types';
 import { CHARACTER_OPTIONS, SWAY_CONSTANTS } from '../constants';
 
 // Create a player state store
@@ -8,6 +8,7 @@ export const usePlayerState = create<PlayerState>((set, get) => ({
   // Default character options
   skinColor: CHARACTER_OPTIONS.SKIN_COLORS[0].color,
   streamColor: CHARACTER_OPTIONS.STREAM_COLORS[0].color,
+  weaponType: "super_soaker" as WeaponType,
   
   // Sway effect parameters
   swayAmount: SWAY_CONSTANTS.BASE_SWAY_AMPLITUDE,
@@ -19,6 +20,7 @@ export const usePlayerState = create<PlayerState>((set, get) => ({
   // Setters for character customization
   setSkinColor: (color: string) => set({ skinColor: color }),
   setStreamColor: (color: string) => set({ streamColor: color }),
+  setWeaponType: (type: WeaponType) => set({ weaponType: type }),
   
   // Update camera rotation for the drunken sway effect
   updateSwayEffect: (delta: number) => {
