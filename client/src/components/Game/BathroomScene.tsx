@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { useLoader } from '@react-three/fiber';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 import { TextureLoader } from 'three/src/loaders/TextureLoader.js';
+import Character from './Character';
 
 // Bathroom scene with urinal, first-person view
 const BathroomScene: React.FC = () => {
@@ -336,6 +337,9 @@ const BathroomScene: React.FC = () => {
         <circleGeometry args={[0.12, 32]} />
         <meshStandardMaterial color="#f1e9b9" transparent opacity={0.4} />
       </mesh>
+      
+      {/* Player character with weapon */}
+      <Character />
     </group>
   );
 };
