@@ -2,6 +2,13 @@ import * as THREE from 'three';
 import { GamePhase } from './constants';
 
 // Game state interface
+export interface HitSplash {
+  position: THREE.Vector2; // Position on target (x, y coordinates)
+  size: number; // Size of the splash
+  timestamp: number; // When the hit occurred
+  color: string; // Color of the splash
+}
+
 export interface GameState {
   gamePhase: GamePhase;
   score: number;
@@ -14,6 +21,7 @@ export interface GameState {
   finalScore: number;
   finalTitle: string;
   finalMessage: string;
+  hitSplashes: HitSplash[]; // Array of hit splashes on the target
   
   // Actions
   startGame: () => void;
@@ -24,6 +32,7 @@ export interface GameState {
   addScore: (points: number) => void;
   spawnBonus: () => void;
   updateBonusTimer: (delta: number) => void;
+  recordHit: (position: THREE.Vector2, weaponType: WeaponType) => void; // Record a hit on the target
   endGame: () => void;
   resetGame: () => void;
 }
@@ -39,6 +48,8 @@ export interface PlayerState {
   swayAmount: number;
   swaySpeed: number;
   cameraRotation: THREE.Euler;
+  crosshairPosition: THREE.Vector2; // Current position of the crosshair (affected by sway)
+  drunkenness: number; // How drunk the player is (0-1)
   
   // Actions
   setSkinColor: (color: string) => void;

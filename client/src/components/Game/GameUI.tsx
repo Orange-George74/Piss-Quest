@@ -294,19 +294,52 @@ const GameUI: React.FC = () => {
         }}></div>
       </div>
       
-      {/* Crosshair (always centered) */}
-      <div style={{
-        position: 'absolute',
-        top: '50%',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
-        width: '10px',
-        height: '10px',
-        borderRadius: '50%',
-        border: '2px solid white',
-        backgroundColor: 'rgba(255, 255, 255, 0.3)',
-        zIndex: 101
-      }} />
+      {/* Dynamic crosshair that follows weapon sway */}
+      <div 
+        id="dynamic-crosshair"
+        style={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: '20px',
+          height: '20px',
+          zIndex: 101,
+          pointerEvents: 'none'
+        }}
+      >
+        {/* Crosshair lines */}
+        <div style={{
+          position: 'absolute',
+          top: '50%',
+          left: '0',
+          width: '100%',
+          height: '2px',
+          backgroundColor: 'white',
+          transform: 'translateY(-50%)'
+        }} />
+        <div style={{
+          position: 'absolute',
+          left: '50%',
+          top: '0',
+          height: '100%',
+          width: '2px',
+          backgroundColor: 'white',
+          transform: 'translateX(-50%)'
+        }} />
+        
+        {/* Center point */}
+        <div style={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: '6px',
+          height: '6px',
+          borderRadius: '50%',
+          backgroundColor: 'red',
+        }} />
+      </div>
       
       {/* Weapon display at bottom of screen - only show during gameplay */}
       {gamePhase === 'playing' && <WeaponDisplay />}

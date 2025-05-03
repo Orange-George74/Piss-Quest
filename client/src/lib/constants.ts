@@ -31,6 +31,7 @@ export const SWAY_CONSTANTS = {
   BASE_SWAY_AMPLITUDE: 0.02,
   MAX_SWAY_AMPLITUDE: 0.15,
   SWAY_PROGRESSION_RATE: 0.05,
+  DRUNKENNESS_RATE: 0.02, // How quickly drunkenness increases per second
 };
 
 // Game phase types
