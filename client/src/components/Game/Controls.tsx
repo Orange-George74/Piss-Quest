@@ -25,12 +25,15 @@ const Controls: React.FC = () => {
     addScore, 
     isRefilling, 
     bonusActive, 
-    bonusPosition 
+    bonusPosition,
+    recordHit
   } = useGameState();
   const { 
-    streamColor, 
+    streamColor,
+    weaponType,
     swayAmount, 
-    swaySpeed, 
+    swaySpeed,
+    crosshairPosition, 
     updateSwayEffect, 
     increaseDrunkenness 
   } = usePlayerState();

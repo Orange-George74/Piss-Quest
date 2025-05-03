@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import * as THREE from 'three';
-import { GameState } from '../types';
+import { GameState, HitSplash, WeaponType } from '../types';
 import { GAME_CONSTANTS, SCORE_TITLES, GamePhase } from '../constants';
 
 export const useGameState = create<GameState>((set, get) => ({
@@ -15,6 +15,7 @@ export const useGameState = create<GameState>((set, get) => ({
   finalScore: 0,
   finalTitle: '',
   finalMessage: '',
+  hitSplashes: [], // Array to store hit splashes on the target
   
   startGame: () => set({
     gamePhase: 'playing',
@@ -22,7 +23,8 @@ export const useGameState = create<GameState>((set, get) => ({
     squirtsLeft: GAME_CONSTANTS.TOTAL_SQUIRTS,
     isRefilling: false,
     refillProgress: 1,
-    bonusActive: false
+    bonusActive: false,
+    hitSplashes: []
   }),
   
   setGamePhase: (phase: GamePhase) => set({ gamePhase: phase }),
@@ -119,6 +121,59 @@ export const useGameState = create<GameState>((set, get) => ({
     console.log(`Game ended with score: ${score}, title: ${scoreTitle.title}`);
   },
   
+  // Record a hit on the target based on the weapon type
+  recordHit: (position: THREE.Vector2, weaponType: WeaponType) => {
+    // Determine splash size based on weapon type
+    let splashSize = 12; // Default medium for super_soaker
+    let splashColor = "#F9F6EE"; // Default stream color (light yellow)
+    
+    // Adjust size based on weapon type
+    if (weaponType === "grenade_launcher") {
+      splashSize = 24; // Large splash for grenade launcher
+      splashColor = "#E5BE01"; // More yellow
+    } else if (weaponType === "sniper") {
+      splashSize = 6; // Small splash for sniper
+      splashColor = "#FFE87C"; // Lighter yellow
+    }
+    
+    // Create a new hit splash
+    const newSplash: HitSplash = {
+      position,
+      size: splashSize,
+      timestamp: Date.now(),
+      color: splashColor
+    };
+    
+    // Calculate score based on distance from center
+    const distanceFromCenter = position.length();
+    let points = 0;
+    
+    if (distanceFromCenter < 0.1) {
+      // Bullseye
+      points = GAME_CONSTANTS.BULLSEYE_SCORE;
+      console.log("BULLSEYE! +", points);
+    } else if (distanceFromCenter < 0.5) {
+      // Regular hit
+      points = GAME_CONSTANTS.REGULAR_HIT_SCORE;
+      console.log("Target hit! +", points);
+    } else {
+      // Missed the target
+      console.log("Missed the target");
+    }
+    
+    // Add score if hit
+    if (points > 0) {
+      get().addScore(points);
+    }
+    
+    // Update the state with the new splash
+    const { hitSplashes } = get();
+    set({ hitSplashes: [...hitSplashes, newSplash] });
+    
+    // Decrement squirt count
+    get().decrementSquirt();
+  },
+  
   resetGame: () => set({
     gamePhase: 'menu',
     score: 0,
@@ -128,6 +183,7 @@ export const useGameState = create<GameState>((set, get) => ({
     bonusActive: false,
     finalScore: 0,
     finalTitle: '',
-    finalMessage: ''
+    finalMessage: '',
+    hitSplashes: [] // Clear hit splashes
   })
 }));

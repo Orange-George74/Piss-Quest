@@ -17,12 +17,18 @@ export const usePlayerState = create<PlayerState>((set, get) => ({
   // Camera rotation (for swaying effect)
   cameraRotation: new THREE.Euler(0, 0, 0, 'YXZ'),
   
+  // Crosshair position (affected by drunk swaying)
+  crosshairPosition: new THREE.Vector2(0, 0),
+  
+  // Drunkenness level (0-1)
+  drunkenness: 0,
+  
   // Setters for character customization
   setSkinColor: (color: string) => set({ skinColor: color }),
   setStreamColor: (color: string) => set({ streamColor: color }),
   setWeaponType: (type: WeaponType) => set({ weaponType: type }),
   
-  // Update camera rotation for the drunken sway effect
+  // Update camera rotation and crosshair position for the drunken sway effect
   updateSwayEffect: (delta: number) => {
     const { swayAmount, swaySpeed } = get();
     const time = performance.now() * 0.001 * swaySpeed;
@@ -39,25 +45,42 @@ export const usePlayerState = create<PlayerState>((set, get) => ({
       'YXZ'
     );
     
-    set({ cameraRotation: newRotation });
+    // Calculate crosshair position (viewport coordinates from -1 to 1)
+    // Use different frequencies for more chaotic movement
+    const crosshairX = Math.sin(time * 0.7) * swayAmount * 100;
+    const crosshairY = Math.cos(time * 0.9) * swayAmount * 100;
+    
+    // Move the DOM element directly
+    const crosshair = document.getElementById('dynamic-crosshair');
+    if (crosshair) {
+      crosshair.style.transform = `translate(calc(-50% + ${crosshairX}px), calc(-50% + ${crosshairY}px))`;
+    }
+    
+    set({ 
+      cameraRotation: newRotation,
+      crosshairPosition: new THREE.Vector2(crosshairX, crosshairY)
+    });
   },
   
   // Increase drunkenness over time
   increaseDrunkenness: (delta: number) => {
-    const { swayAmount, swaySpeed } = get();
+    const { swayAmount, swaySpeed, drunkenness } = get();
     
-    // Gradually increase sway amount and speed
-    const newSwayAmount = Math.min(
-      swayAmount + (SWAY_CONSTANTS.SWAY_PROGRESSION_RATE * delta * 0.5),
-      SWAY_CONSTANTS.MAX_SWAY_AMPLITUDE
+    // Increase drunkenness level (0-1 scale)
+    const newDrunkenness = Math.min(
+      drunkenness + (SWAY_CONSTANTS.DRUNKENNESS_RATE * delta),
+      1.0
     );
     
-    const newSwaySpeed = Math.min(
-      swaySpeed + (SWAY_CONSTANTS.SWAY_PROGRESSION_RATE * delta),
-      SWAY_CONSTANTS.MAX_SWAY_SPEED
-    );
+    // Use drunkenness to calculate sway amount and speed
+    const newSwayAmount = SWAY_CONSTANTS.BASE_SWAY_AMPLITUDE + 
+      (SWAY_CONSTANTS.MAX_SWAY_AMPLITUDE - SWAY_CONSTANTS.BASE_SWAY_AMPLITUDE) * newDrunkenness;
+    
+    const newSwaySpeed = SWAY_CONSTANTS.BASE_SWAY_SPEED + 
+      (SWAY_CONSTANTS.MAX_SWAY_SPEED - SWAY_CONSTANTS.BASE_SWAY_SPEED) * newDrunkenness;
     
     set({
+      drunkenness: newDrunkenness,
       swayAmount: newSwayAmount,
       swaySpeed: newSwaySpeed
     });
