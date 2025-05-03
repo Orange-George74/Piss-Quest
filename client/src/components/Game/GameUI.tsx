@@ -105,10 +105,11 @@ const WeaponDisplay: React.FC = () => {
       {/* Render the specific weapon based on selected type */}
       {renderWeapon()}
       
-      {/* Stream effect when shooting */}
+      {/* Stream effect when shooting - positioned based on weapon type */}
       <div style={{
         position: 'absolute',
-        bottom: '280px',
+        bottom: weaponType === 'sniper' ? '380px' : 
+                weaponType === 'grenade_launcher' ? '320px' : '350px',
         left: '50%',
         transform: 'translateX(-50%)',
         width: '10px',

@@ -32,34 +32,37 @@ const CharacterCustomization: React.FC = () => {
     setGamePhase('menu');
   };
   
-  // Render weapon shape based on type
-  const renderWeaponPreview = (type: WeaponType, color: string) => {
+  // Render weapon images based on type
+  const renderWeaponPreview = (type: WeaponType) => {
     switch (type) {
       case 'super_soaker':
         return (
           <div className="relative w-full h-full flex items-center justify-center">
-            {/* Base shaft */}
-            <div className="absolute bottom-0 w-[18px] h-[45px] rounded-t-lg" style={{ backgroundColor: color }}></div>
-            {/* Testicle area */}
-            <div className="absolute bottom-0 w-[28px] h-[16px] rounded-full" style={{ backgroundColor: color }}></div>
+            <img 
+              src="/images/weapons/super-soaker.png" 
+              alt="Super Soaker"
+              className="h-full object-contain"
+            />
           </div>
         );
       case 'grenade_launcher':
         return (
           <div className="relative w-full h-full flex items-center justify-center">
-            {/* Thicker shaft */}
-            <div className="absolute bottom-0 w-[22px] h-[40px] rounded-t-lg" style={{ backgroundColor: color }}></div>
-            {/* Larger testicles */}
-            <div className="absolute bottom-0 w-[35px] h-[20px] rounded-full" style={{ backgroundColor: color }}></div>
+            <img 
+              src="/images/weapons/grenade-launcher.png" 
+              alt="Grenade Launcher"
+              className="h-full object-contain"
+            />
           </div>
         );
       case 'sniper':
         return (
           <div className="relative w-full h-full flex items-center justify-center">
-            {/* Thin long shaft */}
-            <div className="absolute bottom-0 w-[14px] h-[55px] rounded-t-lg" style={{ backgroundColor: color }}></div>
-            {/* Small testicles */}
-            <div className="absolute bottom-0 w-[22px] h-[12px] rounded-full" style={{ backgroundColor: color }}></div>
+            <img 
+              src="/images/weapons/sniper.png" 
+              alt="Sniper"
+              className="h-full object-contain"
+            />
           </div>
         );
       default:
@@ -86,7 +89,7 @@ const CharacterCustomization: React.FC = () => {
               >
                 <div className="w-16 h-16 rounded-lg bg-black/30 flex items-center justify-center">
                   <div className="w-12 h-12" style={{ position: 'relative' }}>
-                    {renderWeaponPreview(option.id as WeaponType, option.baseColor)}
+                    {renderWeaponPreview(option.id as WeaponType)}
                   </div>
                 </div>
                 <div className="flex-1">
@@ -173,7 +176,7 @@ const CharacterCustomization: React.FC = () => {
           <h3 className="text-lg font-semibold mb-2">Character Preview</h3>
           <div className="flex items-center gap-6">
             <div className="w-24 h-24 rounded-lg bg-gray-900/50 flex items-center justify-center">
-              {renderWeaponPreview(previewWeapon, previewSkin)}
+              {renderWeaponPreview(previewWeapon)}
               <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2">
                 <div className="w-1 h-6 bg-transparent overflow-hidden">
                   <div className="w-1 h-3 animate-ping" style={{ backgroundColor: previewStream }}></div>
