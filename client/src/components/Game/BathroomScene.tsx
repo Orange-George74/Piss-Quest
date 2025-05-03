@@ -298,11 +298,24 @@ const BathroomScene: React.FC = () => {
         </group>
       )}
       
-      {/* Custom darker urinal body for better weapon contrast */}
-      <group position={[0, -0.05, -0.48]}>
+      {/* Add the actual urinal model with darkened bottom part */}
+      <group position={[0, -0.1, -0.48]}>
+        {/* Main urinal body */}
         <mesh>
-          <boxGeometry args={[0.5, 0.6, 0.1]} />
-          <meshStandardMaterial color="#666666" roughness={0.2} /> {/* Much darker gray for better weapon contrast */}
+          <boxGeometry args={[0.6, 0.8, 0.3]} />
+          <meshStandardMaterial color="#e0e0e0" roughness={0.1} />
+        </mesh>
+        
+        {/* Inner cavity (darker at bottom) */}
+        <mesh position={[0, 0, 0.05]}>
+          <boxGeometry args={[0.5, 0.7, 0.3]} />
+          <meshStandardMaterial color="#d0d0d0" side={THREE.BackSide} roughness={0.05} />
+        </mesh>
+        
+        {/* Bottom part - darker for better weapon contrast */}
+        <mesh position={[0, -0.25, 0]}>
+          <boxGeometry args={[0.55, 0.3, 0.5]} />
+          <meshStandardMaterial color="#666666" roughness={0.1} />
         </mesh>
       </group>
       
