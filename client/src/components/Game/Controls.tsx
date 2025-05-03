@@ -245,45 +245,27 @@ const Controls: React.FC = () => {
       recordHit(hitPosition, weaponType);
     }
     
-    // Show a visual score indicator
+    // Show a simple score indicator without funny comments during gameplay
     const scoreIndicator = document.createElement('div');
     scoreIndicator.className = 'score-indicator';
     
-    // Show different message based on hit type with funny comments
+    // Just show points for hits (no comments)
     let message = `+${points}`;
     let color = '#FFD700'; // Default gold
     
     if (hitType === 'miss') {
-      // For misses, show a funny message instead of points
-      const missMessages = [
-        "MISSED! Aim better!",
-        "Oops! All over the floor!",
-        "You're making a mess!",
-        "The janitor hates you!",
-        "Clean up on aisle 3!",
-        "Is that how you do it at home?",
-        "Are you even trying?",
-        "Bathroom fail!"
-      ];
-      // Choose a random funny message
-      message = missMessages[Math.floor(Math.random() * missMessages.length)];
-      color = '#FF0000'; // Red for miss
+      // For misses, just indicate no points
+      message = ""; // No message
+      // No need to show anything for misses
+      scoreIndicator.style.display = 'none';
     } else if (hitType === 'bullseye') {
-      const bullseyeMessages = [
-        `BULLSEYE! +${points}`,
-        `PERFECT! +${points}`,
-        `AMAZING AIM! +${points}`,
-        `SHARPSHOOTER! +${points}`,
-        `DEAD CENTER! +${points}`,
-        `YOU'RE A PRO! +${points}`
-      ];
-      message = bullseyeMessages[Math.floor(Math.random() * bullseyeMessages.length)];
+      message = `+${points}`;
       color = '#FF4500'; // Orange-red for bullseye
     } else if (hitType === 'inner') {
-      message = `NICE! +${points}`;
+      message = `+${points}`;
       color = '#FFA500'; // Orange for inner ring
     } else if (hitType === 'middle') {
-      message = `GOOD! +${points}`;
+      message = `+${points}`;
       color = '#FFCC00'; // Yellow-orange for middle ring
     } else if (hitType === 'outer' || hitType === 'paper') {
       message = `+${points}`;
@@ -318,69 +300,69 @@ const Controls: React.FC = () => {
     
     console.log(`Shot fired! Hit position: ${hitPosition.x.toFixed(2)}, ${hitPosition.y.toFixed(2)}`);
     
-    // Show splash effect on the target where the crosshair is pointing
-    if (targetContainerElement) {
-      // Create a single splash at the exact position where crosshair points
-      const splash = document.createElement('div');
-      splash.className = 'splash';
-      
-      // Size based on weapon type - MUCH larger for better visibility
-      let size = '40px'; // Default medium for super_soaker
-      if (weaponType === 'grenade_launcher') {
-        size = '60px'; // Large splash
-      } else if (weaponType === 'sniper') {
-        size = '25px'; // Small splash
-      }
-      
+    // Always create splashes regardless of where the hit lands
+    // Size based on weapon type - MUCH larger for better visibility
+    let splashSize = '40px'; // Default medium for super_soaker
+    if (weaponType === 'grenade_launcher') {
+      splashSize = '60px'; // Large splash
+    } else if (weaponType === 'sniper') {
+      splashSize = '25px'; // Small splash
+    }
+    
+    // Create a fixed position splash at the exact position where crosshair points
+    const viewportX = ((normalizedX + 1) / 2) * window.innerWidth;
+    const viewportY = ((1 - normalizedY) / 2) * window.innerHeight;
+    
+    // Create splash element for anywhere the player hits
+    const wallSplash = document.createElement('div');
+    wallSplash.className = 'wall-splash'; // Add class for easier cleanup later
+    
+    // Style for wall splash
+    wallSplash.style.position = 'fixed';
+    wallSplash.style.left = `${viewportX}px`;
+    wallSplash.style.top = `${viewportY}px`;
+    wallSplash.style.width = splashSize;
+    wallSplash.style.height = splashSize;
+    wallSplash.style.borderRadius = '50%';
+    wallSplash.style.backgroundColor = '#FFFF00'; // Bright yellow
+    wallSplash.style.transform = 'translate(-50%, -50%)';
+    wallSplash.style.opacity = '0.9';
+    wallSplash.style.zIndex = '50'; // Lower z-index so it appears behind UI elements
+    wallSplash.style.boxShadow = '0 0 10px #FFFF00, 0 0 5px #FFFF00'; // Glow effect
+    wallSplash.style.border = '2px solid #FFD700'; // Gold border
+    
+    // Add to body - splashes stick to any surface
+    document.body.appendChild(wallSplash);
+    
+    // If we hit in the target area, also add a splash to the target container for better visuals
+    if (targetContainerElement && isInsideTarget) {
       // Position within the target (converted from -1,1 to percent)
       const posX = ((normalizedX + 1) / 2) * 100;
       const posY = ((1 - normalizedY) / 2) * 100;
       
-      // Set the splash style - using an extremely bright yellow with strong glow
-      splash.style.position = 'absolute';
-      splash.style.left = `${posX}%`;
-      splash.style.top = `${posY}%`;
-      splash.style.width = size;
-      splash.style.height = size;
-      splash.style.borderRadius = '50%';
-      splash.style.backgroundColor = '#FFFF00'; // Bright yellow for maximum visibility
-      splash.style.transform = 'translate(-50%, -50%)';
-      splash.style.opacity = '1';
-      splash.style.zIndex = '200';
-      splash.style.boxShadow = '0 0 20px #FFFF00, 0 0 10px #FFFF00'; // Very strong glow
-      splash.style.border = '2px solid #FFD700'; // Gold border for better definition
+      // Create splash for target area
+      const targetSplash = document.createElement('div');
+      targetSplash.className = 'target-splash'; // Add class for easier cleanup later
       
-      // Add to DOM - persists until end of game (no removal timeout)
-      targetContainerElement.appendChild(splash);
+      // Style the target splash with enhanced glow
+      targetSplash.style.position = 'absolute';
+      targetSplash.style.left = `${posX}%`;
+      targetSplash.style.top = `${posY}%`;
+      targetSplash.style.width = splashSize;
+      targetSplash.style.height = splashSize;
+      targetSplash.style.borderRadius = '50%';
+      targetSplash.style.backgroundColor = '#FFFF00'; // Bright yellow
+      targetSplash.style.transform = 'translate(-50%, -50%)';
+      targetSplash.style.opacity = '1';
+      targetSplash.style.zIndex = '200';
+      targetSplash.style.boxShadow = '0 0 20px #FFFF00, 0 0 10px #FFFF00'; // Very strong glow
+      targetSplash.style.border = '2px solid #FFD700'; // Gold border
       
-      // If not on the target container, also create a splash on the urinal or wall
-      // where the player is looking - find out with a ray cast
-      if (posX < 0 || posX > 100 || posY < 0 || posY > 100) {
-        // Create a splash element for hitting outside the target
-        const wallSplash = document.createElement('div');
-        // Position it relative to viewport outside the target
-        const viewportX = ((normalizedX + 1) / 2) * window.innerWidth;
-        const viewportY = ((1 - normalizedY) / 2) * window.innerHeight;
-        
-        // Style for wall splash
-        wallSplash.style.position = 'fixed';
-        wallSplash.style.left = `${viewportX}px`;
-        wallSplash.style.top = `${viewportY}px`;
-        wallSplash.style.width = size;
-        wallSplash.style.height = size;
-        wallSplash.style.borderRadius = '50%';
-        wallSplash.style.backgroundColor = '#FFFF00';
-        wallSplash.style.transform = 'translate(-50%, -50%)';
-        wallSplash.style.opacity = '0.9';
-        wallSplash.style.zIndex = '50'; // Lower z-index so it appears behind UI elements
-        wallSplash.style.boxShadow = '0 0 10px #FFFF00';
-        
-        // Add to body
-        document.body.appendChild(wallSplash);
-      }
-      
-      // No removal timeout - splashes stay permanently until game end
+      // Add to target container
+      targetContainerElement.appendChild(targetSplash);
     }
+    
+    // No removal timeout - splashes stay permanently until game end
   };
   
   // Render all active projectiles

@@ -110,12 +110,33 @@ export const useGameState = create<GameState>((set, get) => ({
         (prev.minScore > current.minScore) ? prev : current
       );
     
+    // Clear all splash marks on game end
+    const clearAllSplashes = () => {
+      // Clear wall splashes
+      const wallSplashes = document.querySelectorAll('.wall-splash');
+      wallSplashes.forEach(splash => splash.remove());
+      
+      // Clear target splashes
+      const targetSplashes = document.querySelectorAll('.target-splash');
+      targetSplashes.forEach(splash => splash.remove());
+      
+      // Clear any other splashes (from previous implementations)
+      const allSplashes = document.querySelectorAll('.splash');
+      allSplashes.forEach(splash => splash.remove());
+      
+      console.log(`Cleared ${wallSplashes.length + targetSplashes.length + allSplashes.length} splash elements`);
+    };
+    
+    // Clear all splash elements
+    clearAllSplashes();
+    
     set({
       gamePhase: 'game_over',
       finalScore: score,
       finalTitle: scoreTitle.title,
       finalMessage: scoreTitle.message,
-      squirtsLeft: 0
+      squirtsLeft: 0,
+      hitSplashes: [] // Clear hit splashes array
     });
     
     console.log(`Game ended with score: ${score}, title: ${scoreTitle.title}`);
@@ -152,10 +173,18 @@ export const useGameState = create<GameState>((set, get) => ({
       // Bullseye
       points = GAME_CONSTANTS.BULLSEYE_SCORE;
       console.log("BULLSEYE! +", points);
-    } else if (distanceFromCenter < 0.5) {
-      // Regular hit
-      points = GAME_CONSTANTS.REGULAR_HIT_SCORE;
-      console.log("Target hit! +", points);
+    } else if (distanceFromCenter < 0.2) {
+      // Inner ring hit
+      points = GAME_CONSTANTS.INNER_RING_SCORE;
+      console.log("Inner ring hit! +", points);
+    } else if (distanceFromCenter < 0.4) {
+      // Middle ring hit
+      points = GAME_CONSTANTS.MIDDLE_RING_SCORE;
+      console.log("Middle ring hit! +", points);
+    } else if (distanceFromCenter < 0.6) {
+      // Outer ring hit
+      points = GAME_CONSTANTS.OUTER_RING_SCORE;
+      console.log("Outer ring hit! +", points);
     } else {
       // Missed the target
       console.log("Missed the target");
@@ -174,16 +203,36 @@ export const useGameState = create<GameState>((set, get) => ({
     get().decrementSquirt();
   },
   
-  resetGame: () => set({
-    gamePhase: 'menu',
-    score: 0,
-    squirtsLeft: GAME_CONSTANTS.TOTAL_SQUIRTS,
-    isRefilling: false,
-    refillProgress: 1,
-    bonusActive: false,
-    finalScore: 0,
-    finalTitle: '',
-    finalMessage: '',
-    hitSplashes: [] // Clear hit splashes
-  })
+  resetGame: () => {
+    // Clear all splash marks again when resetting to ensure a clean UI
+    const clearAllSplashes = () => {
+      // Clear wall splashes
+      const wallSplashes = document.querySelectorAll('.wall-splash');
+      wallSplashes.forEach(splash => splash.remove());
+      
+      // Clear target splashes
+      const targetSplashes = document.querySelectorAll('.target-splash');
+      targetSplashes.forEach(splash => splash.remove());
+      
+      // Clear any other splashes (from previous implementations)
+      const allSplashes = document.querySelectorAll('.splash');
+      allSplashes.forEach(splash => splash.remove());
+    };
+    
+    // Clear all splash elements
+    clearAllSplashes();
+    
+    set({
+      gamePhase: 'menu',
+      score: 0,
+      squirtsLeft: GAME_CONSTANTS.TOTAL_SQUIRTS,
+      isRefilling: false,
+      refillProgress: 1,
+      bonusActive: false,
+      finalScore: 0,
+      finalTitle: '',
+      finalMessage: '',
+      hitSplashes: [] // Clear hit splashes array
+    });
+  }
 }));
