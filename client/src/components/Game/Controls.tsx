@@ -76,14 +76,15 @@ const Controls: React.FC = () => {
     if (crosshair) {
       const time = performance.now() * 0.001;
       
-      // Create a more erratic, drunk-like motion with multiple sine waves
-      const fastSway = Math.sin(time * 2.2) * 15;
-      const slowSway = Math.sin(time * 0.7) * 25;
-      const mediumSway = Math.cos(time * 1.5) * 20;
+      // Create an extremely erratic, drunk-like motion with multiple sine waves - much wider range
+      const fastSway = Math.sin(time * 2.2) * 30;
+      const slowSway = Math.sin(time * 0.7) * 50;
+      const mediumSway = Math.cos(time * 1.5) * 40;
       
-      // Apply a multi-frequency random movement
-      const moveX = (fastSway + slowSway + mediumSway) * (swayAmount * 3);
-      const moveY = (Math.cos(time * 2.5) * 15 + Math.sin(time * 0.8) * 30) * (swayAmount * 3);
+      // Apply a multi-frequency random movement with much larger range
+      // Using a multiplier of 6 to make it very extreme and cover much more area
+      const moveX = (fastSway + slowSway + mediumSway) * (swayAmount * 6);
+      const moveY = (Math.cos(time * 2.5) * 35 + Math.sin(time * 0.8) * 60) * (swayAmount * 6);
       
       // Log for debugging
       console.log(`Crosshair sway: x=${moveX.toFixed(1)}, y=${moveY.toFixed(1)}, swayAmount=${swayAmount.toFixed(2)}`);
@@ -201,75 +202,75 @@ const Controls: React.FC = () => {
     // Show splash effect on the target where the crosshair is pointing
     const targetElement = document.querySelector('.target-container');
     if (targetElement) {
+      // Create a unique ID for this splash for potential future reference
+      const splashId = 'splash-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+      
       const splash = document.createElement('div');
       splash.className = 'splash';
+      splash.id = splashId;
       
-      // Size based on weapon type
-      let size = '20px'; // Default medium for super_soaker
+      // Size based on weapon type - MUCH larger for better visibility
+      let size = '30px'; // Default medium for super_soaker
       if (weaponType === 'grenade_launcher') {
-        size = '35px'; // Large splash
+        size = '50px'; // Large splash
       } else if (weaponType === 'sniper') {
-        size = '10px'; // Small splash
+        size = '20px'; // Small splash
       }
       
       // Position within the target (converted from -1,1 to percent)
       const posX = ((normalizedX + 1) / 2) * 100;
       const posY = ((1 - normalizedY) / 2) * 100;
       
-      // Add drips from splash
-      for (let i = 0; i < 4; i++) {
+      // Add drips from splash - more drips for better visibility
+      for (let i = 0; i < 8; i++) {
         const drip = document.createElement('div');
+        drip.className = 'splash-drip';
         
         // Random position around the splash
         const angle = Math.random() * Math.PI * 2;
-        const distance = Math.random() * 15 + 10;
+        const distance = Math.random() * 25 + 15; // Longer drips
         const dripX = posX + Math.cos(angle) * distance;
         const dripY = posY + Math.sin(angle) * distance;
         
-        // Random size
-        const dripSize = Math.random() * 6 + 4;
+        // Random size - larger
+        const dripSize = Math.random() * 15 + 8;
         
-        // Set drip styles
+        // Set drip styles - bright vibrant yellow
         drip.style.position = 'absolute';
         drip.style.left = `${dripX}%`;
         drip.style.top = `${dripY}%`;
         drip.style.width = `${dripSize}px`;
         drip.style.height = `${dripSize}px`;
         drip.style.borderRadius = '50%';
-        drip.style.backgroundColor = streamColor || '#FFD700'; // More yellow for better visibility
+        drip.style.backgroundColor = '#FFFF00'; // Bright yellow for better visibility
         drip.style.transform = 'translate(-50%, -50%)';
-        drip.style.opacity = '0.8';
+        drip.style.opacity = '0.95';
         drip.style.zIndex = '199';
+        drip.style.boxShadow = '0 0 8px rgba(255, 255, 0, 0.8)'; // Add glow
         
         // Add to target
         targetElement.appendChild(drip);
         
-        // Remove after some time
-        setTimeout(() => {
-          drip.remove();
-        }, 10000 + Math.random() * 2000);
+        // No timeout removal - stays until game is over
       }
       
-      // Set the main splash style
+      // Set the main splash style - very bright yellow with glow
       splash.style.position = 'absolute';
       splash.style.left = `${posX}%`;
       splash.style.top = `${posY}%`;
       splash.style.width = size;
       splash.style.height = size;
       splash.style.borderRadius = '50%';
-      splash.style.backgroundColor = streamColor || '#FFD700'; // More yellow for better visibility
+      splash.style.backgroundColor = '#FFFF00'; // Bright yellow for better visibility 
       splash.style.transform = 'translate(-50%, -50%)';
-      splash.style.opacity = '0.95';
+      splash.style.opacity = '1';
       splash.style.zIndex = '200';
-      splash.style.boxShadow = '0 0 5px rgba(255, 255, 0, 0.7)';
+      splash.style.boxShadow = '0 0 15px rgba(255, 255, 0, 0.9), 0 0 5px rgba(255, 255, 0, 1)'; // Stronger glow
       
-      // Add to DOM
+      // Add to DOM - persists until end of game
       targetElement.appendChild(splash);
       
-      // Remove after a while (not needed for persistence)
-      setTimeout(() => {
-        splash.remove();
-      }, 10000);
+      // No removal timeout - splashes stay permanently until game end
     }
   };
   

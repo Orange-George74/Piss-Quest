@@ -24,14 +24,14 @@ export const GAME_CONSTANTS = {
   BULLSEYE_SIZE: 0.1,
 };
 
-// Sway effect constants
+// Sway effect constants - extremely exaggerated for visible drunk effect
 export const SWAY_CONSTANTS = {
-  BASE_SWAY_SPEED: 1.0,
-  MAX_SWAY_SPEED: 5.0,
-  BASE_SWAY_AMPLITUDE: 0.1,
-  MAX_SWAY_AMPLITUDE: 0.5,
-  SWAY_PROGRESSION_RATE: 0.08,
-  DRUNKENNESS_RATE: 0.05, // How quickly drunkenness increases per second
+  BASE_SWAY_SPEED: 1.5,      // Start with faster movement
+  MAX_SWAY_SPEED: 6.0,       // Maximum speed is extreme
+  BASE_SWAY_AMPLITUDE: 0.2,  // Start with significant sway
+  MAX_SWAY_AMPLITUDE: 1.0,   // Maximum amplitude is very large
+  SWAY_PROGRESSION_RATE: 0.1, // Progression rate is faster
+  DRUNKENNESS_RATE: 0.08,    // Drunkenness increases more rapidly
 };
 
 // Game phase types

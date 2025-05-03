@@ -305,55 +305,57 @@ const GameUI: React.FC = () => {
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: '30px',
-          height: '30px',
+          width: '40px',
+          height: '40px',
           zIndex: 101,
           pointerEvents: 'none'
         }}
       >
-        {/* Crosshair outer circle */}
+        {/* Crosshair outer circle - bright neon green for high visibility */}
         <div style={{
           position: 'absolute',
           top: '0',
           left: '0',
           width: '100%',
           height: '100%',
-          border: '2px solid white',
+          border: '3px solid #39FF14', // Neon green
           borderRadius: '50%',
-          boxShadow: '0 0 10px rgba(255, 255, 255, 0.7)'
+          boxShadow: '0 0 15px rgba(57, 255, 20, 0.9)' // Stronger glow
         }} />
         
-        {/* Crosshair lines */}
+        {/* Crosshair lines - double-colored for visibility on any background */}
         <div style={{
           position: 'absolute',
           top: '50%',
           left: '0',
           width: '100%',
-          height: '3px',
-          backgroundColor: 'white',
-          transform: 'translateY(-50%)'
+          height: '4px',
+          background: 'linear-gradient(to right, #ff00ff, #39FF14)', // Magenta to neon green
+          transform: 'translateY(-50%)',
+          boxShadow: '0 0 8px rgba(255, 255, 255, 0.8)'
         }} />
         <div style={{
           position: 'absolute',
           left: '50%',
           top: '0',
           height: '100%',
-          width: '3px',
-          backgroundColor: 'white',
-          transform: 'translateX(-50%)'
+          width: '4px',
+          background: 'linear-gradient(to bottom, #ff00ff, #39FF14)', // Magenta to neon green
+          transform: 'translateX(-50%)',
+          boxShadow: '0 0 8px rgba(255, 255, 255, 0.8)'
         }} />
         
-        {/* Center point */}
+        {/* Center point - bright red with strong glow */}
         <div style={{
           position: 'absolute',
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: '8px',
-          height: '8px',
+          width: '12px',
+          height: '12px',
           borderRadius: '50%',
-          backgroundColor: 'red',
-          boxShadow: '0 0 5px rgba(255, 0, 0, 0.9)'
+          backgroundColor: '#FF0000', // Bright red
+          boxShadow: '0 0 10px #FF0000, 0 0 20px rgba(255, 0, 0, 0.7)' // Strong glow
         }} />
       </div>
       
