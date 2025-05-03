@@ -26,7 +26,8 @@ const Controls: React.FC = () => {
     isRefilling, 
     bonusActive, 
     bonusPosition,
-    recordHit
+    recordHit,
+    gamePhase
   } = useGameState();
   const { 
     streamColor,
@@ -60,10 +61,13 @@ const Controls: React.FC = () => {
     };
   }, [isRefilling]);
   
-  // Update camera and projectiles
+  // Update camera, crosshair, and drunkenness
   useFrame((state, delta) => {
-    // Disabled for now - will add back later:
-    // increaseDrunkenness(delta);
+    // Apply drunkenness effect in playing state
+    if (gamePhase === 'playing') {
+      increaseDrunkenness(delta);
+      updateSwayEffect(delta);
+    }
     
     // Keep camera stable
     camera.rotation.x = 0;
@@ -137,40 +141,77 @@ const Controls: React.FC = () => {
     }
   });
   
-  // Shoot a projectile from player position
+  // Shoot at the target based on current crosshair position
   const shootProjectile = () => {
     if (isRefilling) return;
     
-    // Calculate projectile direction with some randomness from sway
-    const directionZ = -1; // Always shoot forward
-    const swayFactor = swayAmount * 5; // Apply sway effect to shots
+    // Get the crosshair element position
+    const crosshair = document.getElementById('dynamic-crosshair');
+    if (!crosshair) return;
     
-    // Random offset based on drunkenness
-    const randomX = (Math.random() - 0.5) * swayFactor;
-    const randomY = (Math.random() - 0.5) * swayFactor;
+    // Get the crosshair position from the DOM element
+    const crosshairRect = crosshair.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
     
-    // Create velocity vector with randomness
-    const velocity = new THREE.Vector3(
-      randomX, 
-      randomY, 
-      directionZ
-    ).normalize().multiplyScalar(5); // Speed factor
+    // Calculate normalized position (-1 to 1)
+    const normalizedX = ((crosshairRect.left + crosshairRect.width/2) / viewportWidth) * 2 - 1;
+    const normalizedY = -((crosshairRect.top + crosshairRect.height/2) / viewportHeight) * 2 + 1;
     
-    // Create new projectile
-    const newProjectile: Projectile = {
-      id: nanoid(),
-      position: new THREE.Vector3(0, 0.3, 1.1), // Positioned to shoot at the simple urinal
-      velocity: velocity,
-      createdAt: Date.now()
-    };
+    // Create hit position Vector2
+    const hitPosition = new THREE.Vector2(normalizedX, normalizedY);
     
-    // Add to projectiles array
-    setProjectiles(prev => [...prev, newProjectile]);
+    // Play sound based on hit location (distance from center)
+    const distanceFromCenter = hitPosition.length();
+    if (distanceFromCenter < 0.1) {
+      playSuccess(); // Bullseye
+    } else {
+      playHit(); // Regular hit
+    }
     
-    // Decrement squirt count
-    decrementSquirt();
+    // Record the hit using our new function
+    recordHit(hitPosition, weaponType);
     
-    console.log('Shot fired!');
+    console.log(`Shot fired! Hit position: ${hitPosition.x.toFixed(2)}, ${hitPosition.y.toFixed(2)}`);
+    
+    // Show splash effect on the target where the crosshair is pointing
+    const targetElement = document.querySelector('.target-container');
+    if (targetElement) {
+      const splash = document.createElement('div');
+      splash.className = 'splash';
+      
+      // Size based on weapon type
+      let size = '12px'; // Default medium for super_soaker
+      if (weaponType === 'grenade_launcher') {
+        size = '24px'; // Large splash 
+      } else if (weaponType === 'sniper') {
+        size = '6px'; // Small splash
+      }
+      
+      // Position within the target (converted from -1,1 to percent)
+      const posX = ((normalizedX + 1) / 2) * 100;
+      const posY = ((1 - normalizedY) / 2) * 100;
+      
+      // Set the style
+      splash.style.position = 'absolute';
+      splash.style.left = `${posX}%`;
+      splash.style.top = `${posY}%`;
+      splash.style.width = size;
+      splash.style.height = size;
+      splash.style.borderRadius = '50%';
+      splash.style.backgroundColor = streamColor || '#F9F6EE';
+      splash.style.transform = 'translate(-50%, -50%)';
+      splash.style.opacity = '0.9';
+      splash.style.zIndex = '200';
+      
+      // Add to DOM
+      targetElement.appendChild(splash);
+      
+      // Remove after a while (not needed for persistence)
+      setTimeout(() => {
+        splash.remove();
+      }, 10000);
+    }
   };
   
   // Render all active projectiles

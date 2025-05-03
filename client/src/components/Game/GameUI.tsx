@@ -233,23 +233,26 @@ const GameUI: React.FC = () => {
       )}
       
       {/* Bullseye target directly in front of the user */}
-      <div style={{
-        position: 'absolute',
-        top: '50%',
-        left: '50%',
-        transform: 'translate(-50%, -50%) translateY(80px)',
-        width: '250px',
-        height: '250px',
-        borderRadius: '50%',
-        backgroundColor: 'white',
-        boxShadow: '0 0 25px 15px rgba(255,255,255,0.8)',
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'center',
-        zIndex: 100,
-        border: '3px solid black',
-        overflow: 'hidden'
-      }}>
+      <div 
+        className="target-container"
+        style={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: 'translate(-50%, -50%) translateY(80px)',
+          width: '250px',
+          height: '250px',
+          borderRadius: '50%',
+          backgroundColor: 'white',
+          boxShadow: '0 0 25px 15px rgba(255,255,255,0.8)',
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          zIndex: 100,
+          border: '3px solid black',
+          overflow: 'hidden'
+        }}
+      >
         {/* Outer target ring */}
         <div style={{
           position: 'absolute',
