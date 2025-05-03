@@ -38,30 +38,36 @@ const CharacterCustomization: React.FC = () => {
       case 'super_soaker':
         return (
           <div className="relative w-full h-full flex items-center justify-center">
+            {/* Dark background for better contrast */}
+            <div className="absolute inset-0 bg-black/60 rounded-lg"></div>
             <img 
               src="/images/weapons/super-soaker.png" 
               alt="Super Soaker"
-              className="h-full object-contain"
+              className="h-full object-contain relative z-10"
             />
           </div>
         );
       case 'grenade_launcher':
         return (
           <div className="relative w-full h-full flex items-center justify-center">
+            {/* Dark background for better contrast */}
+            <div className="absolute inset-0 bg-black/60 rounded-lg"></div>
             <img 
               src="/images/weapons/grenade-launcher.png" 
               alt="Grenade Launcher"
-              className="h-full object-contain"
+              className="h-full object-contain relative z-10"
             />
           </div>
         );
       case 'sniper':
         return (
           <div className="relative w-full h-full flex items-center justify-center">
+            {/* Dark background for better contrast */}
+            <div className="absolute inset-0 bg-black/60 rounded-lg"></div>
             <img 
               src="/images/weapons/sniper.png" 
               alt="Sniper"
-              className="h-full object-contain"
+              className="h-full object-contain relative z-10"
             />
           </div>
         );

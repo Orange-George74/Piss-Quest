@@ -25,6 +25,16 @@ const WeaponDisplay: React.FC = () => {
             display: 'flex',
             justifyContent: 'center'
           }}>
+            {/* Dark semi-transparent background behind weapon for better contrast */}
+            <div style={{
+              position: 'absolute',
+              bottom: '30px',
+              width: '150px',
+              height: '200px',
+              backgroundColor: 'rgba(0, 0, 0, 0.5)',
+              borderRadius: '15px',
+              zIndex: 9
+            }}></div>
             <img 
               src="/images/weapons/super-soaker.png" 
               alt="Super Soaker Weapon"
@@ -49,6 +59,16 @@ const WeaponDisplay: React.FC = () => {
             display: 'flex',
             justifyContent: 'center'
           }}>
+            {/* Dark semi-transparent background behind weapon for better contrast */}
+            <div style={{
+              position: 'absolute',
+              bottom: '30px',
+              width: '170px',
+              height: '200px',
+              backgroundColor: 'rgba(0, 0, 0, 0.5)',
+              borderRadius: '15px',
+              zIndex: 9
+            }}></div>
             <img 
               src="/images/weapons/grenade-launcher.png" 
               alt="Grenade Launcher Weapon"
@@ -73,6 +93,16 @@ const WeaponDisplay: React.FC = () => {
             display: 'flex',
             justifyContent: 'center'
           }}>
+            {/* Dark semi-transparent background behind weapon for better contrast */}
+            <div style={{
+              position: 'absolute',
+              bottom: '30px',
+              width: '110px',
+              height: '220px',
+              backgroundColor: 'rgba(0, 0, 0, 0.5)',
+              borderRadius: '15px',
+              zIndex: 9
+            }}></div>
             <img 
               src="/images/weapons/sniper.png" 
               alt="Sniper Weapon"
