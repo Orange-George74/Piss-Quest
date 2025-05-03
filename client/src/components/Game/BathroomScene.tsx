@@ -33,12 +33,22 @@ const BathroomScene: React.FC = () => {
       // Apply materials to the model
       urinalModel.traverse((child: any) => {
         if (child instanceof THREE.Mesh) {
-          // Keep most of the urinal white
-          child.material = new THREE.MeshStandardMaterial({ 
-            color: '#ffffff',
-            roughness: 0.2,
-            metalness: 0.1
-          });
+          // Make the bottom part of the urinal darker for better contrast with weapons
+          // Check if this is the lower part of the urinal (using position.y)
+          if (child.position.y < 0) {
+            child.material = new THREE.MeshStandardMaterial({ 
+              color: '#aaaaaa', // Darker gray for the bottom part
+              roughness: 0.2,
+              metalness: 0.1
+            });
+          } else {
+            // Keep the rest of the urinal white
+            child.material = new THREE.MeshStandardMaterial({ 
+              color: '#ffffff',
+              roughness: 0.2,
+              metalness: 0.1
+            });
+          }
           child.castShadow = true;
           child.receiveShadow = true;
         }
@@ -218,16 +228,16 @@ const BathroomScene: React.FC = () => {
       {/* Fallback urinal if model fails to load */}
       {modelError && (
         <group position={[0, 0, -0.5]}>
-          {/* Main urinal body */}
+          {/* Main urinal body - bottom part darker for better contrast with weapons */}
           <mesh position={[0, 0, 0]} castShadow receiveShadow>
             <boxGeometry args={[0.6, 0.7, 0.4]} />
-            <meshStandardMaterial color="#ffffff" roughness={0.1} />
+            <meshStandardMaterial color="#aaaaaa" roughness={0.1} /> {/* Darker gray for better contrast */}
           </mesh>
           
           {/* Curved inner part */}
           <mesh position={[0, 0, 0.1]} rotation={[0.2, 0, 0]}>
             <boxGeometry args={[0.5, 0.65, 0.4]} />
-            <meshStandardMaterial color="#ffffff" roughness={0.1} />
+            <meshStandardMaterial color="#cccccc" roughness={0.1} /> {/* Slightly darker than pure white */}
           </mesh>
           
           {/* Inner cavity */}
@@ -287,6 +297,14 @@ const BathroomScene: React.FC = () => {
           </group>
         </group>
       )}
+      
+      {/* Custom darker urinal body for better weapon contrast */}
+      <group position={[0, -0.05, -0.48]}>
+        <mesh>
+          <boxGeometry args={[0.5, 0.6, 0.1]} />
+          <meshStandardMaterial color="#aaaaaa" roughness={0.2} />
+        </mesh>
+      </group>
       
       {/* ULTRA BRIGHT TARGET at the back of the urinal */}
       <group position={[0, -0.10, -0.50]}>
