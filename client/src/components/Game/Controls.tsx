@@ -140,7 +140,7 @@ const Controls: React.FC = () => {
             } 
             // Regular hit (anywhere on the urinal)
             else {
-              addScore(GAME_CONSTANTS.REGULAR_HIT_SCORE);
+              addScore(GAME_CONSTANTS.OUTER_RING_SCORE); // Using outer ring score
               playHit();
               console.log('Target hit!');
             }
@@ -187,8 +187,8 @@ const Controls: React.FC = () => {
     const hitPosition = new THREE.Vector2(normalizedX, normalizedY);
     
     // Get target element to check if we hit within the target
-    const targetElement = document.querySelector('.target-container');
-    const targetRect = targetElement?.getBoundingClientRect();
+    const targetContainerElement = document.querySelector('.target-container');
+    const targetRect = targetContainerElement?.getBoundingClientRect();
     
     // Determine if we hit inside the target at all
     const isInsideTarget = targetRect && 
@@ -249,13 +249,45 @@ const Controls: React.FC = () => {
     const scoreIndicator = document.createElement('div');
     scoreIndicator.className = 'score-indicator';
     
-    // Show different message based on hit type
+    // Show different message based on hit type with funny comments
     let message = `+${points}`;
     let color = '#FFD700'; // Default gold
     
-    if (hitType === 'bullseye') {
-      message = `BULLSEYE! +${points}`;
+    if (hitType === 'miss') {
+      // For misses, show a funny message instead of points
+      const missMessages = [
+        "MISSED! Aim better!",
+        "Oops! All over the floor!",
+        "You're making a mess!",
+        "The janitor hates you!",
+        "Clean up on aisle 3!",
+        "Is that how you do it at home?",
+        "Are you even trying?",
+        "Bathroom fail!"
+      ];
+      // Choose a random funny message
+      message = missMessages[Math.floor(Math.random() * missMessages.length)];
+      color = '#FF0000'; // Red for miss
+    } else if (hitType === 'bullseye') {
+      const bullseyeMessages = [
+        `BULLSEYE! +${points}`,
+        `PERFECT! +${points}`,
+        `AMAZING AIM! +${points}`,
+        `SHARPSHOOTER! +${points}`,
+        `DEAD CENTER! +${points}`,
+        `YOU'RE A PRO! +${points}`
+      ];
+      message = bullseyeMessages[Math.floor(Math.random() * bullseyeMessages.length)];
       color = '#FF4500'; // Orange-red for bullseye
+    } else if (hitType === 'inner') {
+      message = `NICE! +${points}`;
+      color = '#FFA500'; // Orange for inner ring
+    } else if (hitType === 'middle') {
+      message = `GOOD! +${points}`;
+      color = '#FFCC00'; // Yellow-orange for middle ring
+    } else if (hitType === 'outer' || hitType === 'paper') {
+      message = `+${points}`;
+      color = '#FFFF00'; // Yellow for outer ring
     }
     
     // Style the indicator
@@ -287,8 +319,7 @@ const Controls: React.FC = () => {
     console.log(`Shot fired! Hit position: ${hitPosition.x.toFixed(2)}, ${hitPosition.y.toFixed(2)}`);
     
     // Show splash effect on the target where the crosshair is pointing
-    // Note: We're redefining targetElement here to avoid conflicts with earlier variable
-    if (targetElement) {
+    if (targetContainerElement) {
       // Create a single splash at the exact position where crosshair points
       const splash = document.createElement('div');
       splash.className = 'splash';
@@ -320,7 +351,7 @@ const Controls: React.FC = () => {
       splash.style.border = '2px solid #FFD700'; // Gold border for better definition
       
       // Add to DOM - persists until end of game (no removal timeout)
-      targetElement.appendChild(splash);
+      targetContainerElement.appendChild(splash);
       
       // If not on the target container, also create a splash on the urinal or wall
       // where the player is looking - find out with a ray cast
