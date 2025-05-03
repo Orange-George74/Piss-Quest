@@ -6,6 +6,7 @@ declare global {
       position: THREE.Vector3, 
       weaponType: 'super_soaker' | 'grenade_launcher' | 'sniper'
     ) => void;
+    debugProjectiles?: () => any;
   }
 }
 

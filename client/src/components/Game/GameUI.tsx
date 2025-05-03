@@ -310,6 +310,56 @@ const GameUI: React.FC = () => {
       
       {/* Weapon display at bottom of screen - only show during gameplay */}
       {gamePhase === 'playing' && <WeaponDisplay />}
+      
+      {/* Debug controls */}
+      <div style={{
+        position: 'absolute',
+        top: '10px',
+        left: '10px',
+        backgroundColor: 'rgba(0, 0, 0, 0.7)',
+        padding: '10px',
+        borderRadius: '5px',
+        zIndex: 1000,
+        pointerEvents: 'auto'
+      }}>
+        <button
+          onClick={() => {
+            console.log("Debug: Start Game clicked");
+            useGameState.getState().startGame();
+          }}
+          style={{
+            backgroundColor: '#007BFF',
+            color: 'white',
+            border: 'none',
+            padding: '5px 10px',
+            borderRadius: '3px',
+            cursor: 'pointer',
+            marginRight: '5px'
+          }}
+        >
+          Start Game
+        </button>
+        <button
+          onClick={() => {
+            console.log("Debug: Current projectiles in Controls component");
+            if (typeof window.debugProjectiles === 'function') {
+              window.debugProjectiles();
+            } else {
+              console.log("Debug function not ready yet");
+            }
+          }}
+          style={{
+            backgroundColor: '#28A745',
+            color: 'white',
+            border: 'none',
+            padding: '5px 10px',
+            borderRadius: '3px',
+            cursor: 'pointer'
+          }}
+        >
+          Debug
+        </button>
+      </div>
     </div>
   );
 };

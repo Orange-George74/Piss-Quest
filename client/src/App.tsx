@@ -24,6 +24,19 @@ function App() {
   useEffect(() => {
     console.log("Game phase changed to:", gamePhase);
   }, [gamePhase]);
+  
+  // DEBUG FUNCTION - Directly start the game (for testing only)
+  useEffect(() => {
+    const startGameDirectly = (e: KeyboardEvent) => {
+      if (e.key === 'p') {
+        console.log("DEBUG: Forcing game to 'playing' phase");
+        useGameState.getState().startGame();
+      }
+    };
+    
+    window.addEventListener('keydown', startGameDirectly);
+    return () => window.removeEventListener('keydown', startGameDirectly);
+  }, []);
 
   // Initialize sound effects
   useEffect(() => {

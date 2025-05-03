@@ -62,6 +62,12 @@ const Controls: React.FC = () => {
   
   // Update camera and projectiles
   useFrame((state, delta) => {
+    // Make projectiles available globally for debugging
+    window.debugProjectiles = () => {
+      console.log("Current projectiles:", projectiles);
+      return projectiles;
+    };
+    
     // Apply drunken sway effect to camera
     const time = state.clock.getElapsedTime();
     
