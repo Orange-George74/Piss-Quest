@@ -49,6 +49,7 @@ const Controls: React.FC = () => {
   useEffect(() => {
     const handleMouseDown = () => {
       if (canShoot.current && !isRefilling) {
+        console.log("Mouse clicked - shooting projectile!");
         shootProjectile();
       }
     };
@@ -86,6 +87,7 @@ const Controls: React.FC = () => {
     
     // Update projectiles
     if (projectiles.length > 0) {
+      console.log("Updating projectiles, current count:", projectiles.length);
       setProjectiles(prevProjectiles => {
         return prevProjectiles.map(proj => {
           // Update position based on velocity and delta time
@@ -153,8 +155,11 @@ const Controls: React.FC = () => {
   const shootProjectile = () => {
     if (isRefilling) return;
     
+    console.log("shootProjectile function called!");
+    
     // Get the current weapon type from player state
     const { weaponType } = usePlayerState.getState();
+    console.log("Current weapon type:", weaponType);
     
     // Calculate projectile direction with some randomness from sway
     const directionZ = -1; // Always shoot forward
@@ -192,7 +197,11 @@ const Controls: React.FC = () => {
           
           // Add with slight delay to create machine gun effect
           setTimeout(() => {
-            setProjectiles(prev => [...prev, newProjectile]);
+            console.log("Adding super soaker projectile:", newProjectile);
+            setProjectiles(prev => {
+              console.log("Current projectiles:", prev.length);
+              return [...prev, newProjectile];
+            });
           }, i * 100);
         }
         break;
@@ -215,7 +224,11 @@ const Controls: React.FC = () => {
           size: 0.06 // Much larger
         };
         
-        setProjectiles(prev => [...prev, grenadeProjectile]);
+        console.log("Adding grenade projectile:", grenadeProjectile);
+        setProjectiles(prev => {
+          console.log("Current projectiles before grenade:", prev.length);
+          return [...prev, grenadeProjectile];
+        });
         break;
         
       case 'sniper':
@@ -237,7 +250,11 @@ const Controls: React.FC = () => {
           size: 0.02 // Small but precise
         };
         
-        setProjectiles(prev => [...prev, sniperProjectile]);
+        console.log("Adding sniper projectile:", sniperProjectile);
+        setProjectiles(prev => {
+          console.log("Current projectiles before sniper:", prev.length);
+          return [...prev, sniperProjectile];
+        });
         break;
     }
     
@@ -248,6 +265,13 @@ const Controls: React.FC = () => {
   };
   
   // Render all active projectiles
+  console.log("Rendering projectiles, count:", projectiles.length);
+  
+  // Debug output for the first projectile
+  if (projectiles.length > 0) {
+    console.log("First projectile position:", projectiles[0].position);
+  }
+  
   return (
     <>
       {projectiles.map(projectile => {
