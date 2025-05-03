@@ -198,11 +198,11 @@ const BathroomScene: React.FC = () => {
       {/* Urinal Model positioned at the right height for first-person view */}
       <group 
         ref={urinalRef} 
-        position={[0, 0, -0.5]} 
+        position={[0, 0.25, -0.5]} 
         rotation={[0, Math.PI, 0]}
       />
-      {/* Explicit target right in front */}
-      <group position={[0, -0.05, -0.35]}>
+      {/* Explicit target right in front - raised position */}
+      <group position={[0, 0.2, -0.35]}>
         <mesh position={[0, 0, 0.02]} rotation={[0, 0, 0]}>
           <planeGeometry args={[0.4, 0.4]} />
           <meshBasicMaterial color="#ffffff" side={THREE.DoubleSide} />
@@ -225,9 +225,9 @@ const BathroomScene: React.FC = () => {
         </mesh>
       </group>
       
-      {/* Fallback urinal if model fails to load */}
+      {/* Fallback urinal if model fails to load - raised position */}
       {modelError && (
-        <group position={[0, 0, -0.5]}>
+        <group position={[0, 0.25, -0.5]}>
           {/* Main urinal body - bottom part darker for better contrast with weapons */}
           <mesh position={[0, 0, 0]} castShadow receiveShadow>
             <boxGeometry args={[0.6, 0.7, 0.4]} />
@@ -298,16 +298,16 @@ const BathroomScene: React.FC = () => {
         </group>
       )}
       
-      {/* Custom darker urinal body for better weapon contrast */}
-      <group position={[0, -0.05, -0.48]}>
+      {/* Custom darker urinal body for better weapon contrast - raised position */}
+      <group position={[0, 0.2, -0.48]}>
         <mesh>
           <boxGeometry args={[0.5, 0.6, 0.1]} />
           <meshStandardMaterial color="#aaaaaa" roughness={0.2} />
         </mesh>
       </group>
       
-      {/* ULTRA BRIGHT TARGET at the back of the urinal */}
-      <group position={[0, -0.10, -0.50]}>
+      {/* ULTRA BRIGHT TARGET at the back of the urinal - raised position */}
+      <group position={[0, 0.15, -0.50]}>
         {/* White background with red edges */}
         <mesh>
           <circleGeometry args={[0.2, 32]} />
@@ -339,10 +339,10 @@ const BathroomScene: React.FC = () => {
         </mesh>
       </group>
       
-      {/* SUPER INTENSE spotlight directly on target */}
+      {/* SUPER INTENSE spotlight directly on target - adjusted for new position */}
       <spotLight 
-        position={[0, 0.1, 0]} 
-        target-position={[0, -0.1, -0.5]}
+        position={[0, 0.35, 0]} 
+        target-position={[0, 0.15, -0.5]}
         angle={0.5} 
         penumbra={0} 
         distance={0.8}
@@ -350,8 +350,8 @@ const BathroomScene: React.FC = () => {
         color={"#ffffff"}
       />
       
-      {/* Small puddle at bottom of urinal */}
-      <mesh position={[0, -0.36, -0.45]} rotation={[-Math.PI/2, 0, 0]}>
+      {/* Small puddle at bottom of urinal - adjusted for new position */}
+      <mesh position={[0, -0.1, -0.45]} rotation={[-Math.PI/2, 0, 0]}>
         <circleGeometry args={[0.12, 32]} />
         <meshStandardMaterial color="#f1e9b9" transparent opacity={0.4} />
       </mesh>
