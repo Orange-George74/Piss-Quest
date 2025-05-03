@@ -24,19 +24,6 @@ function App() {
   useEffect(() => {
     console.log("Game phase changed to:", gamePhase);
   }, [gamePhase]);
-  
-  // DEBUG FUNCTION - Directly start the game (for testing only)
-  useEffect(() => {
-    const startGameDirectly = (e: KeyboardEvent) => {
-      if (e.key === 'p') {
-        console.log("DEBUG: Forcing game to 'playing' phase");
-        useGameState.getState().startGame();
-      }
-    };
-    
-    window.addEventListener('keydown', startGameDirectly);
-    return () => window.removeEventListener('keydown', startGameDirectly);
-  }, []);
 
   // Initialize sound effects
   useEffect(() => {
@@ -80,8 +67,8 @@ function App() {
                 <Canvas
                   style={{ background: '#e5e5e5' }}
                   camera={{ 
-                    position: [0, 0.5, 1.5], // Moved back for better visibility of projectiles 
-                    fov: 70, // Wider field of view to see more
+                    position: [0, 0.5, 0.2], // Much closer to the urinal 
+                    fov: 60, // Narrower field of view to focus on urinal
                     near: 0.1,
                     far: 100
                   }}
@@ -90,9 +77,13 @@ function App() {
                   {/* Basic scene with urinal and target */}
                   <BathroomScene />
                   
-                  {/* Always include Controls for debugging - we'll control visibility internally */}
-                  <Controls />
-                  {gamePhase === 'playing' && <GameTimers />}
+                  {/* Handle shooting */}
+                  {gamePhase === 'playing' && (
+                    <>
+                      <Controls />
+                      <GameTimers />
+                    </>
+                  )}
                 </Canvas>
               </div>
               
