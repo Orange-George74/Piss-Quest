@@ -305,19 +305,31 @@ const GameUI: React.FC = () => {
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: '20px',
-          height: '20px',
+          width: '30px',
+          height: '30px',
           zIndex: 101,
           pointerEvents: 'none'
         }}
       >
+        {/* Crosshair outer circle */}
+        <div style={{
+          position: 'absolute',
+          top: '0',
+          left: '0',
+          width: '100%',
+          height: '100%',
+          border: '2px solid white',
+          borderRadius: '50%',
+          boxShadow: '0 0 10px rgba(255, 255, 255, 0.7)'
+        }} />
+        
         {/* Crosshair lines */}
         <div style={{
           position: 'absolute',
           top: '50%',
           left: '0',
           width: '100%',
-          height: '2px',
+          height: '3px',
           backgroundColor: 'white',
           transform: 'translateY(-50%)'
         }} />
@@ -326,7 +338,7 @@ const GameUI: React.FC = () => {
           left: '50%',
           top: '0',
           height: '100%',
-          width: '2px',
+          width: '3px',
           backgroundColor: 'white',
           transform: 'translateX(-50%)'
         }} />
@@ -337,10 +349,11 @@ const GameUI: React.FC = () => {
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: '6px',
-          height: '6px',
+          width: '8px',
+          height: '8px',
           borderRadius: '50%',
           backgroundColor: 'red',
+          boxShadow: '0 0 5px rgba(255, 0, 0, 0.9)'
         }} />
       </div>
       

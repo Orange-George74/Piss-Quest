@@ -63,10 +63,34 @@ const Controls: React.FC = () => {
   
   // Update camera, crosshair, and drunkenness
   useFrame((state, delta) => {
-    // Apply drunkenness effect in playing state
+    // Apply crosshair sway in both menu and playing state
+    updateSwayEffect(delta);
+    
+    // Increase drunkenness only during gameplay
     if (gamePhase === 'playing') {
       increaseDrunkenness(delta);
-      updateSwayEffect(delta);
+    }
+    
+    // Apply crosshair movement directly - much more exaggerated for visibility!
+    const crosshair = document.getElementById('dynamic-crosshair');
+    if (crosshair) {
+      const time = performance.now() * 0.001;
+      
+      // Create a more erratic, drunk-like motion with multiple sine waves
+      const fastSway = Math.sin(time * 2.2) * 15;
+      const slowSway = Math.sin(time * 0.7) * 25;
+      const mediumSway = Math.cos(time * 1.5) * 20;
+      
+      // Apply a multi-frequency random movement
+      const moveX = (fastSway + slowSway + mediumSway) * (swayAmount * 3);
+      const moveY = (Math.cos(time * 2.5) * 15 + Math.sin(time * 0.8) * 30) * (swayAmount * 3);
+      
+      // Log for debugging
+      console.log(`Crosshair sway: x=${moveX.toFixed(1)}, y=${moveY.toFixed(1)}, swayAmount=${swayAmount.toFixed(2)}`);
+      
+      // Apply the movement with a smooth transition
+      crosshair.style.transition = 'transform 0.05s ease-out';
+      crosshair.style.transform = `translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))`;
     }
     
     // Keep camera stable
@@ -181,28 +205,63 @@ const Controls: React.FC = () => {
       splash.className = 'splash';
       
       // Size based on weapon type
-      let size = '12px'; // Default medium for super_soaker
+      let size = '20px'; // Default medium for super_soaker
       if (weaponType === 'grenade_launcher') {
-        size = '24px'; // Large splash 
+        size = '35px'; // Large splash
       } else if (weaponType === 'sniper') {
-        size = '6px'; // Small splash
+        size = '10px'; // Small splash
       }
       
       // Position within the target (converted from -1,1 to percent)
       const posX = ((normalizedX + 1) / 2) * 100;
       const posY = ((1 - normalizedY) / 2) * 100;
       
-      // Set the style
+      // Add drips from splash
+      for (let i = 0; i < 4; i++) {
+        const drip = document.createElement('div');
+        
+        // Random position around the splash
+        const angle = Math.random() * Math.PI * 2;
+        const distance = Math.random() * 15 + 10;
+        const dripX = posX + Math.cos(angle) * distance;
+        const dripY = posY + Math.sin(angle) * distance;
+        
+        // Random size
+        const dripSize = Math.random() * 6 + 4;
+        
+        // Set drip styles
+        drip.style.position = 'absolute';
+        drip.style.left = `${dripX}%`;
+        drip.style.top = `${dripY}%`;
+        drip.style.width = `${dripSize}px`;
+        drip.style.height = `${dripSize}px`;
+        drip.style.borderRadius = '50%';
+        drip.style.backgroundColor = streamColor || '#FFD700'; // More yellow for better visibility
+        drip.style.transform = 'translate(-50%, -50%)';
+        drip.style.opacity = '0.8';
+        drip.style.zIndex = '199';
+        
+        // Add to target
+        targetElement.appendChild(drip);
+        
+        // Remove after some time
+        setTimeout(() => {
+          drip.remove();
+        }, 10000 + Math.random() * 2000);
+      }
+      
+      // Set the main splash style
       splash.style.position = 'absolute';
       splash.style.left = `${posX}%`;
       splash.style.top = `${posY}%`;
       splash.style.width = size;
       splash.style.height = size;
       splash.style.borderRadius = '50%';
-      splash.style.backgroundColor = streamColor || '#F9F6EE';
+      splash.style.backgroundColor = streamColor || '#FFD700'; // More yellow for better visibility
       splash.style.transform = 'translate(-50%, -50%)';
-      splash.style.opacity = '0.9';
+      splash.style.opacity = '0.95';
       splash.style.zIndex = '200';
+      splash.style.boxShadow = '0 0 5px rgba(255, 255, 0, 0.7)';
       
       // Add to DOM
       targetElement.appendChild(splash);
