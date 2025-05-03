@@ -120,6 +120,14 @@ const Controls: React.FC = () => {
               console.log('Target hit!');
             }
             
+            // Create impact effect at hit position
+            if (typeof window.createImpact === 'function') {
+              window.createImpact(
+                new THREE.Vector3(newPos.x, newPos.y, newPos.z - 0.01), // Slightly in front of surface
+                proj.weaponType || 'super_soaker'
+              );
+            }
+            
             // Remove this projectile on any hit
             return { ...proj, remove: true };
           }

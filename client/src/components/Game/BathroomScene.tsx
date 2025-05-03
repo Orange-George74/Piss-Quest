@@ -4,6 +4,7 @@ import { useLoader } from '@react-three/fiber';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 import { TextureLoader } from 'three/src/loaders/TextureLoader.js';
 import Character from './Character';
+import ImpactManager from './ImpactManager';
 
 // Bathroom scene with urinal, first-person view
 const BathroomScene: React.FC = () => {
@@ -352,6 +353,9 @@ const BathroomScene: React.FC = () => {
       
       {/* Player character with weapon */}
       <Character />
+      
+      {/* Impact effect manager for splash effects */}
+      <ImpactManager />
     </group>
   );
 };
