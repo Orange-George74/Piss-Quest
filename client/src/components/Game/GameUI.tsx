@@ -144,22 +144,72 @@ const GameUI: React.FC = () => {
       pointerEvents: 'none',
       fontFamily: 'Inter, sans-serif'
     }}>
-      {/* Score display */}
+      {/* Score display - much more visible */}
       <div style={{
         position: 'absolute',
         top: '20px',
         right: '20px',
-        backgroundColor: 'rgba(0, 0, 0, 0.7)',
+        backgroundColor: 'rgba(0, 0, 0, 0.85)',
         color: 'white',
-        padding: '10px 20px',
+        padding: '15px 25px',
         borderRadius: '10px',
-        fontSize: '24px',
-        fontWeight: 'bold'
+        fontSize: '32px',
+        fontWeight: 'bold',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        boxShadow: '0 0 15px rgba(255, 215, 0, 0.5)', // Gold glow
+        border: '2px solid #FFD700', // Gold border
       }}>
-        {score.toLocaleString()}
+        <div style={{ marginBottom: '5px' }}>SCORE</div>
+        <div style={{ 
+          fontSize: '40px',
+          color: '#FFD700', // Gold color for score
+        }}>
+          {score.toLocaleString()}
+        </div>
       </div>
       
-      {/* Squirts remaining display */}
+      {/* Mobile-friendly SHOOT button - above squirts remaining */}
+      {gamePhase === 'playing' && (
+        <div 
+          id="shoot-button"
+          onClick={() => {
+            // Create and dispatch a mousedown event to trigger shooting
+            const event = new MouseEvent('mousedown', {
+              bubbles: true,
+              cancelable: true,
+              view: window
+            });
+            document.dispatchEvent(event);
+          }}
+          style={{
+            position: 'absolute',
+            bottom: '80px',
+            right: '20px',
+            width: '120px',
+            height: '60px',
+            backgroundColor: '#FF3300',
+            color: 'white',
+            borderRadius: '15px',
+            fontSize: '24px',
+            fontWeight: 'bold',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.5)',
+            cursor: 'pointer',
+            userSelect: 'none',
+            border: '3px solid #FF6600',
+            pointerEvents: 'auto',
+            zIndex: 103
+          }}
+        >
+          SHOOT
+        </div>
+      )}
+
+      {/* Squirts remaining display - enhanced visibility */}
       <div style={{
         position: 'absolute',
         bottom: '20px',
@@ -167,34 +217,40 @@ const GameUI: React.FC = () => {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-end',
-        gap: '5px'
+        gap: '8px'
       }}>
         <div style={{
           color: 'white',
-          backgroundColor: 'rgba(0, 0, 0, 0.7)',
-          padding: '5px 10px',
-          borderRadius: '5px',
-          fontSize: '14px'
+          backgroundColor: 'rgba(0, 0, 0, 0.85)',
+          padding: '8px 12px',
+          borderRadius: '8px',
+          fontSize: '18px',
+          fontWeight: 'bold',
+          border: '1px solid #FFD700',
+          boxShadow: '0 0 10px rgba(0, 0, 0, 0.5)'
         }}>
-          Squirts Left
+          SQUIRTS LEFT: {squirtsLeft}/{GAME_CONSTANTS.TOTAL_SQUIRTS}
         </div>
         <div style={{
           width: '200px',
-          height: '20px',
-          backgroundColor: 'rgba(0, 0, 0, 0.7)',
-          borderRadius: '10px',
-          overflow: 'hidden'
+          height: '25px',
+          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          borderRadius: '12px',
+          overflow: 'hidden',
+          border: '2px solid #444',
+          boxShadow: '0 0 15px rgba(0, 0, 0, 0.5)'
         }}>
           <div style={{
             width: `${(squirtsLeft / GAME_CONSTANTS.TOTAL_SQUIRTS) * 100}%`,
             height: '100%',
-            backgroundColor: '#FFD700',
-            transition: 'width 0.3s ease'
+            background: 'linear-gradient(to right, #FFFF00, #FFD700)',
+            transition: 'width 0.3s ease',
+            boxShadow: 'inset 0 0 10px rgba(255, 255, 0, 0.8)'
           }} />
         </div>
       </div>
       
-      {/* Refill indicator */}
+      {/* Refill indicator - improved visibility */}
       {isRefilling && (
         <div style={{
           position: 'absolute',
@@ -204,30 +260,47 @@ const GameUI: React.FC = () => {
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: '10px'
+          gap: '15px',
+          backgroundColor: 'rgba(0, 0, 0, 0.8)',
+          padding: '20px 30px',
+          borderRadius: '15px',
+          boxShadow: '0 0 25px rgba(0, 0, 0, 0.8)',
+          border: '2px solid #FFD700'
         }}>
           <div style={{
-            color: 'white',
-            backgroundColor: 'rgba(0, 0, 0, 0.7)',
-            padding: '5px 15px',
-            borderRadius: '5px',
-            fontSize: '16px'
+            color: '#FFFFFF',
+            padding: '10px 20px',
+            borderRadius: '8px',
+            fontSize: '28px',
+            fontWeight: 'bold',
+            textShadow: '0 0 10px rgba(255, 255, 255, 0.5)'
           }}>
-            Refilling...
+            REFILLING BLADDER...
           </div>
           <div style={{
-            width: '200px',
-            height: '20px',
-            backgroundColor: 'rgba(0, 0, 0, 0.7)',
-            borderRadius: '10px',
-            overflow: 'hidden'
+            width: '300px',
+            height: '30px',
+            backgroundColor: 'rgba(0, 0, 0, 0.9)',
+            borderRadius: '15px',
+            overflow: 'hidden',
+            border: '2px solid #444',
+            boxShadow: '0 0 10px rgba(0, 255, 255, 0.3)'
           }}>
             <div style={{
               width: `${refillProgress * 100}%`,
               height: '100%',
-              backgroundColor: '#00BFFF',
-              transition: 'width 0.1s ease'
+              background: 'linear-gradient(to right, #00BFFF, #1E90FF)',
+              transition: 'width 0.1s ease',
+              boxShadow: 'inset 0 0 15px rgba(0, 191, 255, 0.8)'
             }} />
+          </div>
+          <div style={{
+            color: '#FFD700',
+            fontSize: '20px',
+            fontWeight: 'bold',
+            marginTop: '5px'
+          }}>
+            {Math.floor(refillProgress * 100)}%
           </div>
         </div>
       )}

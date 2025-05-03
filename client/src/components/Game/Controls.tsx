@@ -186,89 +186,125 @@ const Controls: React.FC = () => {
     // Create hit position Vector2
     const hitPosition = new THREE.Vector2(normalizedX, normalizedY);
     
-    // Play sound based on hit location (distance from center)
+    // Determine hit type based on distance from center
     const distanceFromCenter = hitPosition.length();
+    let hitType = 'regular';
+    let points = GAME_CONSTANTS.REGULAR_HIT_SCORE;
+    
+    // Bullseye hit (center)
     if (distanceFromCenter < 0.1) {
-      playSuccess(); // Bullseye
+      hitType = 'bullseye';
+      points = GAME_CONSTANTS.BULLSEYE_SCORE;
+      playSuccess(); // Bullseye sound
     } else {
-      playHit(); // Regular hit
+      playHit(); // Regular hit sound
     }
     
-    // Record the hit using our new function
+    // Record the hit using our store function
     recordHit(hitPosition, weaponType);
+    
+    // Show a visual score indicator
+    const scoreIndicator = document.createElement('div');
+    scoreIndicator.className = 'score-indicator';
+    
+    // Show different message based on hit type
+    let message = `+${points}`;
+    let color = '#FFD700'; // Default gold
+    
+    if (hitType === 'bullseye') {
+      message = `BULLSEYE! +${points}`;
+      color = '#FF4500'; // Orange-red for bullseye
+    }
+    
+    // Style the indicator
+    scoreIndicator.style.position = 'fixed';
+    scoreIndicator.style.left = '50%'; 
+    scoreIndicator.style.top = '30%';
+    scoreIndicator.style.transform = 'translate(-50%, -50%)';
+    scoreIndicator.style.color = color;
+    scoreIndicator.style.fontSize = '36px';
+    scoreIndicator.style.fontWeight = 'bold';
+    scoreIndicator.style.textShadow = '0 0 10px rgba(0,0,0,0.8)';
+    scoreIndicator.style.zIndex = '1000';
+    scoreIndicator.style.opacity = '1';
+    scoreIndicator.style.transition = 'all 1s ease-out';
+    scoreIndicator.innerText = message;
+    
+    // Add to DOM
+    document.body.appendChild(scoreIndicator);
+    
+    // Animate and remove
+    setTimeout(() => {
+      scoreIndicator.style.opacity = '0';
+      scoreIndicator.style.transform = 'translate(-50%, -100px)';
+      setTimeout(() => {
+        scoreIndicator.remove();
+      }, 1000);
+    }, 500);
     
     console.log(`Shot fired! Hit position: ${hitPosition.x.toFixed(2)}, ${hitPosition.y.toFixed(2)}`);
     
     // Show splash effect on the target where the crosshair is pointing
     const targetElement = document.querySelector('.target-container');
     if (targetElement) {
-      // Create a unique ID for this splash for potential future reference
-      const splashId = 'splash-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
-      
+      // Create a single splash at the exact position where crosshair points
       const splash = document.createElement('div');
       splash.className = 'splash';
-      splash.id = splashId;
       
       // Size based on weapon type - MUCH larger for better visibility
-      let size = '30px'; // Default medium for super_soaker
+      let size = '40px'; // Default medium for super_soaker
       if (weaponType === 'grenade_launcher') {
-        size = '50px'; // Large splash
+        size = '60px'; // Large splash
       } else if (weaponType === 'sniper') {
-        size = '20px'; // Small splash
+        size = '25px'; // Small splash
       }
       
       // Position within the target (converted from -1,1 to percent)
       const posX = ((normalizedX + 1) / 2) * 100;
       const posY = ((1 - normalizedY) / 2) * 100;
       
-      // Add drips from splash - more drips for better visibility
-      for (let i = 0; i < 8; i++) {
-        const drip = document.createElement('div');
-        drip.className = 'splash-drip';
-        
-        // Random position around the splash
-        const angle = Math.random() * Math.PI * 2;
-        const distance = Math.random() * 25 + 15; // Longer drips
-        const dripX = posX + Math.cos(angle) * distance;
-        const dripY = posY + Math.sin(angle) * distance;
-        
-        // Random size - larger
-        const dripSize = Math.random() * 15 + 8;
-        
-        // Set drip styles - bright vibrant yellow
-        drip.style.position = 'absolute';
-        drip.style.left = `${dripX}%`;
-        drip.style.top = `${dripY}%`;
-        drip.style.width = `${dripSize}px`;
-        drip.style.height = `${dripSize}px`;
-        drip.style.borderRadius = '50%';
-        drip.style.backgroundColor = '#FFFF00'; // Bright yellow for better visibility
-        drip.style.transform = 'translate(-50%, -50%)';
-        drip.style.opacity = '0.95';
-        drip.style.zIndex = '199';
-        drip.style.boxShadow = '0 0 8px rgba(255, 255, 0, 0.8)'; // Add glow
-        
-        // Add to target
-        targetElement.appendChild(drip);
-        
-        // No timeout removal - stays until game is over
-      }
-      
-      // Set the main splash style - very bright yellow with glow
+      // Set the splash style - using an extremely bright yellow with strong glow
       splash.style.position = 'absolute';
       splash.style.left = `${posX}%`;
       splash.style.top = `${posY}%`;
       splash.style.width = size;
       splash.style.height = size;
       splash.style.borderRadius = '50%';
-      splash.style.backgroundColor = '#FFFF00'; // Bright yellow for better visibility 
+      splash.style.backgroundColor = '#FFFF00'; // Bright yellow for maximum visibility
       splash.style.transform = 'translate(-50%, -50%)';
       splash.style.opacity = '1';
       splash.style.zIndex = '200';
-      splash.style.boxShadow = '0 0 15px rgba(255, 255, 0, 0.9), 0 0 5px rgba(255, 255, 0, 1)'; // Stronger glow
+      splash.style.boxShadow = '0 0 20px #FFFF00, 0 0 10px #FFFF00'; // Very strong glow
+      splash.style.border = '2px solid #FFD700'; // Gold border for better definition
       
-      // Add to DOM - persists until end of game
+      // Add to DOM - persists until end of game (no removal timeout)
       targetElement.appendChild(splash);
+      
+      // If not on the target container, also create a splash on the urinal or wall
+      // where the player is looking - find out with a ray cast
+      if (posX < 0 || posX > 100 || posY < 0 || posY > 100) {
+        // Create a splash element for hitting outside the target
+        const wallSplash = document.createElement('div');
+        // Position it relative to viewport outside the target
+        const viewportX = ((normalizedX + 1) / 2) * window.innerWidth;
+        const viewportY = ((1 - normalizedY) / 2) * window.innerHeight;
+        
+        // Style for wall splash
+        wallSplash.style.position = 'fixed';
+        wallSplash.style.left = `${viewportX}px`;
+        wallSplash.style.top = `${viewportY}px`;
+        wallSplash.style.width = size;
+        wallSplash.style.height = size;
+        wallSplash.style.borderRadius = '50%';
+        wallSplash.style.backgroundColor = '#FFFF00';
+        wallSplash.style.transform = 'translate(-50%, -50%)';
+        wallSplash.style.opacity = '0.9';
+        wallSplash.style.zIndex = '50'; // Lower z-index so it appears behind UI elements
+        wallSplash.style.boxShadow = '0 0 10px #FFFF00';
+        
+        // Add to body
+        document.body.appendChild(wallSplash);
+      }
       
       // No removal timeout - splashes stay permanently until game end
     }

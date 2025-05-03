@@ -9,12 +9,12 @@ export const CONTROLS = [
 
 // Game constants
 export const GAME_CONSTANTS = {
-  TOTAL_SQUIRTS: 10,
+  TOTAL_SQUIRTS: 5, // Reduced to just 5 squirts per game for simplicity
   REFILL_TIME: 5, // seconds
   MAX_SCORE: 1000,
-  BULLSEYE_SCORE: 100,
-  REGULAR_HIT_SCORE: 50,
-  BONUS_SCORE: 150,
+  BULLSEYE_SCORE: 200, // Doubled for clarity
+  REGULAR_HIT_SCORE: 100, // Doubled for clarity
+  BONUS_SCORE: 300, // Doubled for clarity
   BONUS_SPAWN_CHANCE: 0.3, // 30% chance per refill
   BONUS_DURATION: 3, // seconds
   PROJECTILE_SPEED: 0.5,
