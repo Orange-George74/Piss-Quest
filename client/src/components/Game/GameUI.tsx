@@ -31,8 +31,8 @@ const WeaponDisplay: React.FC = () => {
               style={{
                 position: 'absolute',
                 bottom: '-20px',
-                width: '100px',
-                height: '160px',
+                width: '120px',
+                height: '192px',
                 objectFit: 'contain',
                 zIndex: 10
               }}
@@ -55,8 +55,8 @@ const WeaponDisplay: React.FC = () => {
               style={{
                 position: 'absolute',
                 bottom: '-20px',
-                width: '120px',
-                height: '160px',
+                width: '144px',
+                height: '192px',
                 objectFit: 'contain',
                 zIndex: 10
               }}
@@ -79,8 +79,8 @@ const WeaponDisplay: React.FC = () => {
               style={{
                 position: 'absolute',
                 bottom: '-20px',
-                width: '70px',
-                height: '180px',
+                width: '84px',
+                height: '216px',
                 objectFit: 'contain',
                 zIndex: 10
               }}
@@ -98,7 +98,7 @@ const WeaponDisplay: React.FC = () => {
       left: '50%',
       transform: 'translateX(-50%)',
       width: '400px',
-      height: '140px', // Reduced height to stay at bottom
+      height: '168px', // Increased height by 20% to match the bigger weapons
       zIndex: 102,
       pointerEvents: 'none'
     }}>
@@ -108,8 +108,8 @@ const WeaponDisplay: React.FC = () => {
       {/* Stream effect when shooting - positioned based on weapon type */}
       <div style={{
         position: 'absolute',
-        bottom: weaponType === 'sniper' ? '160px' : 
-                weaponType === 'grenade_launcher' ? '140px' : '140px',
+        bottom: weaponType === 'sniper' ? '192px' : 
+                weaponType === 'grenade_launcher' ? '168px' : '168px',
         left: '50%',
         transform: 'translateX(-50%)',
         width: '8px',

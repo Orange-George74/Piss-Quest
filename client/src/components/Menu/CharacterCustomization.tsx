@@ -87,8 +87,8 @@ const CharacterCustomization: React.FC = () => {
                   previewWeapon === option.id ? "bg-blue-800/80 ring-2 ring-yellow-400" : "bg-black/30 hover:bg-blue-900/50"
                 )}
               >
-                <div className="w-16 h-16 rounded-lg bg-black/30 flex items-center justify-center">
-                  <div className="w-12 h-12" style={{ position: 'relative' }}>
+                <div className="w-20 h-20 rounded-lg bg-black/30 flex items-center justify-center">
+                  <div className="w-16 h-16" style={{ position: 'relative' }}>
                     {renderWeaponPreview(option.id as WeaponType)}
                   </div>
                 </div>
@@ -176,7 +176,7 @@ const CharacterCustomization: React.FC = () => {
           <h3 className="text-lg font-semibold mb-2">Character Preview</h3>
           <div className="flex items-center gap-6">
             <div className="w-24 h-24 rounded-lg bg-gray-900/50 flex items-center justify-center">
-              <div style={{ height: "80px", width: "80px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ height: "96px", width: "96px", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {renderWeaponPreview(previewWeapon)}
               </div>
               <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2">
