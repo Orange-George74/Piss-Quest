@@ -13,10 +13,8 @@ const WeaponDisplay: React.FC = () => {
     return CHARACTER_OPTIONS.WEAPON_TYPES.find(w => w.id === weaponType);
   }, [weaponType]);
   
-  // Render different weapon shapes based on type
+  // Render different weapon images based on type
   const renderWeapon = () => {
-    const baseColor = skinColor;
-    
     switch(weaponType) {
       case 'super_soaker':
         return (
@@ -27,36 +25,18 @@ const WeaponDisplay: React.FC = () => {
             display: 'flex',
             justifyContent: 'center'
           }}>
-            {/* Base shaft */}
-            <div style={{
-              position: 'absolute',
-              bottom: '40px',
-              width: '70px',
-              height: '180px',
-              borderRadius: '35px 35px 0 0',
-              backgroundColor: baseColor,
-              zIndex: 10
-            }}></div>
-            {/* Head */}
-            <div style={{
-              position: 'absolute',
-              bottom: '220px',
-              width: '80px',
-              height: '80px',
-              borderRadius: '50%',
-              backgroundColor: baseColor,
-              zIndex: 10
-            }}></div>
-            {/* Testicles */}
-            <div style={{
-              position: 'absolute',
-              bottom: '0',
-              width: '120px',
-              height: '60px',
-              borderRadius: '60px 60px 40px 40px',
-              backgroundColor: baseColor,
-              zIndex: 10
-            }}></div>
+            <img 
+              src="/images/weapons/super-soaker.png" 
+              alt="Super Soaker Weapon"
+              style={{
+                position: 'absolute',
+                bottom: '0',
+                width: '170px',
+                height: '350px',
+                objectFit: 'contain',
+                zIndex: 10
+              }}
+            />
           </div>
         );
       
@@ -69,36 +49,18 @@ const WeaponDisplay: React.FC = () => {
             display: 'flex',
             justifyContent: 'center'
           }}>
-            {/* Thicker shaft */}
-            <div style={{
-              position: 'absolute',
-              bottom: '50px',
-              width: '90px',
-              height: '170px',
-              borderRadius: '45px 45px 0 0',
-              backgroundColor: baseColor,
-              zIndex: 10
-            }}></div>
-            {/* Larger head */}
-            <div style={{
-              position: 'absolute',
-              bottom: '220px',
-              width: '100px',
-              height: '100px',
-              borderRadius: '50%',
-              backgroundColor: baseColor,
-              zIndex: 10
-            }}></div>
-            {/* Larger testicles */}
-            <div style={{
-              position: 'absolute',
-              bottom: '0',
-              width: '150px',
-              height: '80px',
-              borderRadius: '75px 75px 50px 50px',
-              backgroundColor: baseColor,
-              zIndex: 10
-            }}></div>
+            <img 
+              src="/images/weapons/grenade-launcher.png" 
+              alt="Grenade Launcher Weapon"
+              style={{
+                position: 'absolute',
+                bottom: '0',
+                width: '200px',
+                height: '350px',
+                objectFit: 'contain',
+                zIndex: 10
+              }}
+            />
           </div>
         );
         
@@ -111,36 +73,18 @@ const WeaponDisplay: React.FC = () => {
             display: 'flex',
             justifyContent: 'center'
           }}>
-            {/* Thinner, longer shaft */}
-            <div style={{
-              position: 'absolute',
-              bottom: '30px',
-              width: '50px',
-              height: '220px',
-              borderRadius: '25px 25px 0 0',
-              backgroundColor: baseColor,
-              zIndex: 10
-            }}></div>
-            {/* Smaller head */}
-            <div style={{
-              position: 'absolute',
-              bottom: '250px',
-              width: '60px',
-              height: '60px',
-              borderRadius: '50%',
-              backgroundColor: baseColor,
-              zIndex: 10
-            }}></div>
-            {/* Smaller testicles */}
-            <div style={{
-              position: 'absolute',
-              bottom: '0',
-              width: '90px',
-              height: '45px',
-              borderRadius: '45px 45px 30px 30px',
-              backgroundColor: baseColor,
-              zIndex: 10
-            }}></div>
+            <img 
+              src="/images/weapons/sniper.png" 
+              alt="Sniper Weapon"
+              style={{
+                position: 'absolute',
+                bottom: '0',
+                width: '120px',
+                height: '380px',
+                objectFit: 'contain',
+                zIndex: 10
+              }}
+            />
           </div>
         );
     }
@@ -158,32 +102,6 @@ const WeaponDisplay: React.FC = () => {
       zIndex: 102,
       pointerEvents: 'none'
     }}>
-      {/* Left hand */}
-      <div style={{
-        position: 'absolute',
-        bottom: '100px',
-        left: '100px',
-        width: '70px',
-        height: '120px',
-        backgroundColor: '#FFD6B0',
-        borderRadius: '20px',
-        transform: 'rotate(15deg)',
-        zIndex: 11
-      }}></div>
-      
-      {/* Right hand */}
-      <div style={{
-        position: 'absolute',
-        bottom: '100px',
-        right: '100px',
-        width: '70px',
-        height: '120px',
-        backgroundColor: '#FFD6B0',
-        borderRadius: '20px',
-        transform: 'rotate(-15deg)',
-        zIndex: 11
-      }}></div>
-      
       {/* Render the specific weapon based on selected type */}
       {renderWeapon()}
       
