@@ -191,14 +191,14 @@ const Controls: React.FC = () => {
             directionZ
           ).normalize().multiplyScalar(5 + Math.random() * 2); // Varied speed
           
-          // Small projectile
+          // Small projectile - increase size for better visibility
           const newProjectile: Projectile = {
             id: nanoid(),
             position: new THREE.Vector3(0, 0.3, 1.1),
             velocity: velocity,
             createdAt: Date.now() + (i * 100), // Stagger creation times
             weaponType: 'super_soaker',
-            size: 0.02 // Small droplets
+            size: 0.05 // Increased size for better visibility
           };
           
           // Add with slight delay to create machine gun effect
@@ -220,14 +220,14 @@ const Controls: React.FC = () => {
           directionZ
         ).normalize().multiplyScalar(4); // Slower
         
-        // Large projectile
+        // Large projectile - increase size for better visibility
         const grenadeProjectile: Projectile = {
           id: nanoid(),
           position: new THREE.Vector3(0, 0.3, 1.1),
           velocity: grenadeVelocity,
           createdAt: Date.now(),
           weaponType: 'grenade_launcher',
-          size: 0.06 // Much larger
+          size: 0.15 // Made much larger for better visibility
         };
         
         console.log("Adding grenade projectile:", grenadeProjectile);
@@ -246,14 +246,14 @@ const Controls: React.FC = () => {
           directionZ
         ).normalize().multiplyScalar(7); // Faster
         
-        // Small, precise projectile
+        // Small, precise projectile - increase size for better visibility
         const sniperProjectile: Projectile = {
           id: nanoid(),
           position: new THREE.Vector3(0, 0.3, 1.1),
           velocity: sniperVelocity,
           createdAt: Date.now(),
           weaponType: 'sniper',
-          size: 0.02 // Small but precise
+          size: 0.07 // Increased size for better visibility
         };
         
         console.log("Adding sniper projectile:", sniperProjectile);
@@ -280,6 +280,15 @@ const Controls: React.FC = () => {
   
   return (
     <>
+      {/* Add a debug light specifically to light up projectiles */}
+      <pointLight position={[0, 0.5, 0]} intensity={5} color="#ffffff" />
+      
+      {/* Always render a debug sphere to confirm Controls component is rendering */}
+      <mesh position={[0, 0, -0.5]} visible={projectiles.length === 0}>
+        <sphereGeometry args={[0.05, 16, 16]} />
+        <meshStandardMaterial color="red" emissive="red" emissiveIntensity={0.5} />
+      </mesh>
+      
       {projectiles.map(projectile => {
         // Determine projectile size based on weapon type
         const size = projectile.size || 0.03;
@@ -300,9 +309,9 @@ const Controls: React.FC = () => {
             <mesh castShadow>
               <cylinderGeometry args={[size * 0.5, size * 0.5, size * 4, 8]} />
               <meshStandardMaterial 
-                color={streamColor || "#F9F6EE"}
-                emissive={streamColor || "#F9F6EE"}
-                emissiveIntensity={0.3}
+                color={streamColor || "#FFFFFF"}
+                emissive={streamColor || "#FFFFFF"}
+                emissiveIntensity={1.0}
               />
             </mesh>
           </group>
@@ -315,9 +324,9 @@ const Controls: React.FC = () => {
           >
             <sphereGeometry args={[size, segments, segments]} />
             <meshStandardMaterial 
-              color={streamColor || "#F9F6EE"}
-              emissive={streamColor || "#F9F6EE"}
-              emissiveIntensity={projectile.weaponType === 'grenade_launcher' ? 0.4 : 0.2}
+              color={streamColor || "#FFFFFF"} 
+              emissive={streamColor || "#FFFFFF"}
+              emissiveIntensity={1.0}
             />
           </mesh>
         );

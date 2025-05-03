@@ -80,8 +80,8 @@ function App() {
                 <Canvas
                   style={{ background: '#e5e5e5' }}
                   camera={{ 
-                    position: [0, 0.5, 0.2], // Much closer to the urinal 
-                    fov: 60, // Narrower field of view to focus on urinal
+                    position: [0, 0.5, 1.5], // Moved back for better visibility of projectiles 
+                    fov: 70, // Wider field of view to see more
                     near: 0.1,
                     far: 100
                   }}
@@ -90,13 +90,9 @@ function App() {
                   {/* Basic scene with urinal and target */}
                   <BathroomScene />
                   
-                  {/* Handle shooting */}
-                  {gamePhase === 'playing' && (
-                    <>
-                      <Controls />
-                      <GameTimers />
-                    </>
-                  )}
+                  {/* Always include Controls for debugging - we'll control visibility internally */}
+                  <Controls />
+                  {gamePhase === 'playing' && <GameTimers />}
                 </Canvas>
               </div>
               
