@@ -12,9 +12,12 @@ export const GAME_CONSTANTS = {
   TOTAL_SQUIRTS: 5, // Reduced to just 5 squirts per game for simplicity
   REFILL_TIME: 5, // seconds
   MAX_SCORE: 1000,
-  BULLSEYE_SCORE: 200, // Doubled for clarity
-  REGULAR_HIT_SCORE: 100, // Doubled for clarity
-  BONUS_SCORE: 300, // Doubled for clarity
+  BULLSEYE_SCORE: 100, // Bullseye center score
+  INNER_RING_SCORE: 75, // Inner ring score
+  MIDDLE_RING_SCORE: 50, // Middle ring score
+  OUTER_RING_SCORE: 25, // Outer ring score
+  MISS_SCORE: 0, // Miss score (outside target)
+  BONUS_SCORE: 200, // Bonus score
   BONUS_SPAWN_CHANCE: 0.3, // 30% chance per refill
   BONUS_DURATION: 3, // seconds
   PROJECTILE_SPEED: 0.5,
@@ -22,6 +25,12 @@ export const GAME_CONSTANTS = {
   PROJECTILE_COLOR: new THREE.Color(0xF9F6EE),
   TARGET_SIZE: 0.3,
   BULLSEYE_SIZE: 0.1,
+  // Special sizes for different weapons
+  WEAPON_SPLASH_SIZES: {
+    super_soaker: 40, // Medium
+    grenade_launcher: 60, // Large
+    sniper: 25, // Small
+  }
 };
 
 // Sway effect constants - extremely exaggerated for visible drunk effect

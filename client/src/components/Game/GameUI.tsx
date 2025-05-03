@@ -170,7 +170,7 @@ const GameUI: React.FC = () => {
         </div>
       </div>
       
-      {/* Mobile-friendly SHOOT button - above squirts remaining */}
+      {/* Mobile-friendly SHOOT button - centered and higher */}
       {gamePhase === 'playing' && (
         <div 
           id="shoot-button"
@@ -185,7 +185,7 @@ const GameUI: React.FC = () => {
           }}
           style={{
             position: 'absolute',
-            bottom: '80px',
+            bottom: '150px',
             right: '20px',
             width: '120px',
             height: '60px',

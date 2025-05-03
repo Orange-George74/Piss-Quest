@@ -45,15 +45,34 @@ export const usePlayerState = create<PlayerState>((set, get) => ({
       'YXZ'
     );
     
-    // Calculate crosshair position (viewport coordinates from -1 to 1)
-    // Use different frequencies for more chaotic movement
-    const crosshairX = Math.sin(time * 0.7) * swayAmount * 100;
-    const crosshairY = Math.cos(time * 0.9) * swayAmount * 100;
+    // Calculate raw crosshair position with chaotic movement
+    // Using higher multiplier for more dramatic movement
+    const rawCrosshairX = Math.sin(time * 0.7) * swayAmount * 250; 
+    const rawCrosshairY = Math.cos(time * 0.9) * swayAmount * 250;
+    
+    // Find the target element to limit movement to its vicinity
+    const targetElement = document.querySelector('.target-container');
+    let maxX = 300; // Default max distance in pixels
+    let maxY = 300;
+    
+    // If we have the target element, use its size to determine boundaries
+    if (targetElement instanceof HTMLElement) {
+      const rect = targetElement.getBoundingClientRect();
+      // Set max offsets to 2x the target width/height
+      maxX = rect.width * 1.2;
+      maxY = rect.height * 1.2;
+    }
+    
+    // Constrain the crosshair movement to reasonable bounds
+    const crosshairX = Math.max(-maxX, Math.min(maxX, rawCrosshairX));
+    const crosshairY = Math.max(-maxY, Math.min(maxY, rawCrosshairY));
     
     // Move the DOM element directly
     const crosshair = document.getElementById('dynamic-crosshair');
     if (crosshair) {
       crosshair.style.transform = `translate(calc(-50% + ${crosshairX}px), calc(-50% + ${crosshairY}px))`;
+      // Debug the position
+      console.log(`Crosshair sway: x=${(window.innerWidth/2 + crosshairX).toFixed(1)}, y=${(window.innerHeight/2 + crosshairY).toFixed(1)}, swayAmount=${swayAmount.toFixed(2)}`);
     }
     
     set({ 

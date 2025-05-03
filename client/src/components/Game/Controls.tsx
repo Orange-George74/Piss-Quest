@@ -186,22 +186,64 @@ const Controls: React.FC = () => {
     // Create hit position Vector2
     const hitPosition = new THREE.Vector2(normalizedX, normalizedY);
     
+    // Get target element to check if we hit within the target
+    const targetElement = document.querySelector('.target-container');
+    const targetRect = targetElement?.getBoundingClientRect();
+    
+    // Determine if we hit inside the target at all
+    const isInsideTarget = targetRect && 
+      crosshairRect.left + crosshairRect.width/2 >= targetRect.left &&
+      crosshairRect.left + crosshairRect.width/2 <= targetRect.right &&
+      crosshairRect.top + crosshairRect.height/2 >= targetRect.top &&
+      crosshairRect.top + crosshairRect.height/2 <= targetRect.bottom;
+    
     // Determine hit type based on distance from center
     const distanceFromCenter = hitPosition.length();
-    let hitType = 'regular';
-    let points = GAME_CONSTANTS.REGULAR_HIT_SCORE;
+    let hitType = 'miss';
+    let points = GAME_CONSTANTS.MISS_SCORE; // Default to 0 for a miss
     
-    // Bullseye hit (center)
-    if (distanceFromCenter < 0.1) {
-      hitType = 'bullseye';
-      points = GAME_CONSTANTS.BULLSEYE_SCORE;
-      playSuccess(); // Bullseye sound
+    // Only score points if we hit inside the target
+    if (isInsideTarget) {
+      // Bullseye hit (center red circle)
+      if (distanceFromCenter < 0.1) {
+        hitType = 'bullseye';
+        points = GAME_CONSTANTS.BULLSEYE_SCORE;
+        playSuccess(); // Bullseye sound
+      } 
+      // Inner ring hit
+      else if (distanceFromCenter < 0.2) {
+        hitType = 'inner';
+        points = GAME_CONSTANTS.INNER_RING_SCORE;
+        playHit(); // Regular hit sound
+      }
+      // Middle ring hit
+      else if (distanceFromCenter < 0.4) {
+        hitType = 'middle';
+        points = GAME_CONSTANTS.MIDDLE_RING_SCORE;
+        playHit(); // Regular hit sound
+      }
+      // Outer ring hit
+      else if (distanceFromCenter < 0.6) {
+        hitType = 'outer';
+        points = GAME_CONSTANTS.OUTER_RING_SCORE;
+        playHit(); // Regular hit sound
+      }
+      // Still inside target but outside the rings
+      else {
+        hitType = 'paper';
+        points = GAME_CONSTANTS.OUTER_RING_SCORE; // Same as outer ring
+        playHit(); // Regular hit sound
+      }
     } else {
-      playHit(); // Regular hit sound
+      // Miss - no points, but still make a splash
+      console.log("Missed the target");
+      playHit(); // Regular hit sound but at lower volume
     }
     
-    // Record the hit using our store function
-    recordHit(hitPosition, weaponType);
+    // Record the hit using our store function (only if we scored points)
+    if (points > 0) {
+      recordHit(hitPosition, weaponType);
+    }
     
     // Show a visual score indicator
     const scoreIndicator = document.createElement('div');
@@ -245,7 +287,7 @@ const Controls: React.FC = () => {
     console.log(`Shot fired! Hit position: ${hitPosition.x.toFixed(2)}, ${hitPosition.y.toFixed(2)}`);
     
     // Show splash effect on the target where the crosshair is pointing
-    const targetElement = document.querySelector('.target-container');
+    // Note: We're redefining targetElement here to avoid conflicts with earlier variable
     if (targetElement) {
       // Create a single splash at the exact position where crosshair points
       const splash = document.createElement('div');
