@@ -43,27 +43,27 @@ const Character: React.FC = () => {
     switch(weaponType) {
       case 'super_soaker':
         return (
-          <group position={[0, 0, 0]}>
+          <group position={[0, 0, 0.3]}>
             {/* Base shaft - average length, slightly thicker */}
             <mesh position={[0, 0, 0.01]} castShadow>
-              <cylinderGeometry args={[0.024, 0.022, 0.16, 8]} />
+              <cylinderGeometry args={[0.04, 0.038, 0.25, 16]} />
               <meshStandardMaterial color={baseColor} />
             </mesh>
             
             {/* Head of the equipment */}
-            <mesh position={[0, 0, 0.095]} castShadow>
-              <sphereGeometry args={[0.028, 16, 16]} />
+            <mesh position={[0, 0, 0.14]} castShadow>
+              <sphereGeometry args={[0.045, 16, 16]} />
               <meshStandardMaterial color={baseColor} />
             </mesh>
             
             {/* Testicle area */}
-            <group position={[0, 0, -0.07]}>
-              <mesh position={[-0.025, 0, 0]} castShadow>
-                <sphereGeometry args={[0.025, 16, 16]} />
+            <group position={[0, 0, -0.12]}>
+              <mesh position={[-0.045, 0, 0]} castShadow>
+                <sphereGeometry args={[0.045, 16, 16]} />
                 <meshStandardMaterial color={baseColor} />
               </mesh>
-              <mesh position={[0.025, 0, 0]} castShadow>
-                <sphereGeometry args={[0.025, 16, 16]} />
+              <mesh position={[0.045, 0, 0]} castShadow>
+                <sphereGeometry args={[0.045, 16, 16]} />
                 <meshStandardMaterial color={baseColor} />
               </mesh>
             </group>
@@ -72,27 +72,27 @@ const Character: React.FC = () => {
         
       case 'grenade_launcher':
         return (
-          <group position={[0, 0, 0]}>
+          <group position={[0, 0, 0.3]}>
             {/* Thicker, muscular shaft */}
             <mesh position={[0, 0, 0.01]} castShadow>
-              <cylinderGeometry args={[0.028, 0.028, 0.16, 10]} />
+              <cylinderGeometry args={[0.05, 0.05, 0.25, 16]} />
               <meshStandardMaterial color={baseColor} />
             </mesh>
             
             {/* Larger head */}
-            <mesh position={[0, 0, 0.095]} castShadow>
-              <sphereGeometry args={[0.035, 16, 16]} />
+            <mesh position={[0, 0, 0.14]} castShadow>
+              <sphereGeometry args={[0.055, 16, 16]} />
               <meshStandardMaterial color={baseColor} />
             </mesh>
             
             {/* Larger testicle area */}
-            <group position={[0, 0, -0.07]}>
-              <mesh position={[-0.03, 0, 0]} castShadow>
-                <sphereGeometry args={[0.032, 16, 16]} />
+            <group position={[0, 0, -0.12]}>
+              <mesh position={[-0.055, 0, 0]} castShadow>
+                <sphereGeometry args={[0.055, 16, 16]} />
                 <meshStandardMaterial color={baseColor} />
               </mesh>
-              <mesh position={[0.03, 0, 0]} castShadow>
-                <sphereGeometry args={[0.032, 16, 16]} />
+              <mesh position={[0.055, 0, 0]} castShadow>
+                <sphereGeometry args={[0.055, 16, 16]} />
                 <meshStandardMaterial color={baseColor} />
               </mesh>
             </group>
@@ -101,27 +101,27 @@ const Character: React.FC = () => {
         
       case 'sniper':
         return (
-          <group position={[0, 0, 0]}>
+          <group position={[0, 0, 0.35]}>
             {/* Thin, long shaft */}
             <mesh position={[0, 0, 0.02]} castShadow>
-              <cylinderGeometry args={[0.018, 0.016, 0.2, 8]} />
+              <cylinderGeometry args={[0.03, 0.028, 0.32, 16]} />
               <meshStandardMaterial color={baseColor} />
             </mesh>
             
             {/* Smaller head */}
-            <mesh position={[0, 0, 0.115]} castShadow>
-              <sphereGeometry args={[0.022, 16, 16]} />
+            <mesh position={[0, 0, 0.2]} castShadow>
+              <sphereGeometry args={[0.035, 16, 16]} />
               <meshStandardMaterial color={baseColor} />
             </mesh>
             
             {/* Smaller testicle area */}
-            <group position={[0, 0, -0.07]}>
-              <mesh position={[-0.02, 0, 0]} castShadow>
-                <sphereGeometry args={[0.02, 16, 16]} />
+            <group position={[0, 0, -0.15]}>
+              <mesh position={[-0.035, 0, 0]} castShadow>
+                <sphereGeometry args={[0.035, 16, 16]} />
                 <meshStandardMaterial color={baseColor} />
               </mesh>
-              <mesh position={[0.02, 0, 0]} castShadow>
-                <sphereGeometry args={[0.02, 16, 16]} />
+              <mesh position={[0.035, 0, 0]} castShadow>
+                <sphereGeometry args={[0.035, 16, 16]} />
                 <meshStandardMaterial color={baseColor} />
               </mesh>
             </group>
@@ -132,24 +132,24 @@ const Character: React.FC = () => {
   
   return (
     <group ref={playerModelRef}>
-      {/* Both hands holding the "equipment" */}
+      {/* Both hands holding the "equipment" - positioned at bottom of screen */}
       <group 
-        position={[0, -0.5, -0.4]} // Lower in the view
-        rotation={[0.5, 0, 0]} // Tilted down to point at urinal
+        position={[0, -0.65, 0]} // Lower in the view, closer to camera
+        rotation={[0.7, 0, 0]} // More tilted down to point at urinal
       >
         {/* Left hand */}
         <group 
           ref={leftHandRef}
-          position={[-0.09, 0, 0]}
-          rotation={[0, 0.2, 0]}
+          position={[-0.12, 0, 0.2]}
+          rotation={[0.3, 0.2, 0]}
         >
           <mesh castShadow>
-            <boxGeometry args={[0.04, 0.08, 0.04]} />
+            <boxGeometry args={[0.06, 0.12, 0.06]} />
             <meshStandardMaterial color="#FFD6B0" /> {/* Universal hand color */}
           </mesh>
           {/* Thumb */}
-          <mesh position={[-0.025, 0, 0.02]} rotation={[0, 0, 0.3]} castShadow>
-            <boxGeometry args={[0.02, 0.05, 0.02]} />
+          <mesh position={[-0.035, 0, 0.03]} rotation={[0, 0, 0.3]} castShadow>
+            <boxGeometry args={[0.03, 0.07, 0.03]} />
             <meshStandardMaterial color="#FFD6B0" />
           </mesh>
         </group>
@@ -157,16 +157,16 @@ const Character: React.FC = () => {
         {/* Right hand */}
         <group 
           ref={rightHandRef}
-          position={[0.09, 0, 0]}
-          rotation={[0, -0.2, 0]}
+          position={[0.12, 0, 0.2]}
+          rotation={[0.3, -0.2, 0]}
         >
           <mesh castShadow>
-            <boxGeometry args={[0.04, 0.08, 0.04]} />
+            <boxGeometry args={[0.06, 0.12, 0.06]} />
             <meshStandardMaterial color="#FFD6B0" /> {/* Universal hand color */}
           </mesh>
           {/* Thumb */}
-          <mesh position={[0.025, 0, 0.02]} rotation={[0, 0, -0.3]} castShadow>
-            <boxGeometry args={[0.02, 0.05, 0.02]} />
+          <mesh position={[0.035, 0, 0.03]} rotation={[0, 0, -0.3]} castShadow>
+            <boxGeometry args={[0.03, 0.07, 0.03]} />
             <meshStandardMaterial color="#FFD6B0" />
           </mesh>
         </group>
