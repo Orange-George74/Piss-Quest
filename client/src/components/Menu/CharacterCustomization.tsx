@@ -176,7 +176,9 @@ const CharacterCustomization: React.FC = () => {
           <h3 className="text-lg font-semibold mb-2">Character Preview</h3>
           <div className="flex items-center gap-6">
             <div className="w-24 h-24 rounded-lg bg-gray-900/50 flex items-center justify-center">
-              {renderWeaponPreview(previewWeapon)}
+              <div style={{ height: "80px", width: "80px", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                {renderWeaponPreview(previewWeapon)}
+              </div>
               <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2">
                 <div className="w-1 h-6 bg-transparent overflow-hidden">
                   <div className="w-1 h-3 animate-ping" style={{ backgroundColor: previewStream }}></div>

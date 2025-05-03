@@ -13,7 +13,7 @@ const WeaponDisplay: React.FC = () => {
     return CHARACTER_OPTIONS.WEAPON_TYPES.find(w => w.id === weaponType);
   }, [weaponType]);
   
-  // Render different weapon images based on type
+  // Render different weapon images based on type - smaller sizes to stay at bottom
   const renderWeapon = () => {
     switch(weaponType) {
       case 'super_soaker':
@@ -30,9 +30,9 @@ const WeaponDisplay: React.FC = () => {
               alt="Super Soaker Weapon"
               style={{
                 position: 'absolute',
-                bottom: '0',
-                width: '170px',
-                height: '350px',
+                bottom: '-20px',
+                width: '100px',
+                height: '160px',
                 objectFit: 'contain',
                 zIndex: 10
               }}
@@ -54,9 +54,9 @@ const WeaponDisplay: React.FC = () => {
               alt="Grenade Launcher Weapon"
               style={{
                 position: 'absolute',
-                bottom: '0',
-                width: '200px',
-                height: '350px',
+                bottom: '-20px',
+                width: '120px',
+                height: '160px',
                 objectFit: 'contain',
                 zIndex: 10
               }}
@@ -78,9 +78,9 @@ const WeaponDisplay: React.FC = () => {
               alt="Sniper Weapon"
               style={{
                 position: 'absolute',
-                bottom: '0',
-                width: '120px',
-                height: '380px',
+                bottom: '-20px',
+                width: '70px',
+                height: '180px',
                 objectFit: 'contain',
                 zIndex: 10
               }}
@@ -90,15 +90,15 @@ const WeaponDisplay: React.FC = () => {
     }
   };
   
-  // Render hands holding the weapon
+  // Weapon container at the very bottom of the screen
   return (
     <div style={{
-      position: 'absolute',
+      position: 'fixed', // Change to fixed to ensure it stays at bottom
       bottom: '0',
       left: '50%',
       transform: 'translateX(-50%)',
       width: '400px',
-      height: '350px',
+      height: '140px', // Reduced height to stay at bottom
       zIndex: 102,
       pointerEvents: 'none'
     }}>
@@ -108,14 +108,14 @@ const WeaponDisplay: React.FC = () => {
       {/* Stream effect when shooting - positioned based on weapon type */}
       <div style={{
         position: 'absolute',
-        bottom: weaponType === 'sniper' ? '380px' : 
-                weaponType === 'grenade_launcher' ? '320px' : '350px',
+        bottom: weaponType === 'sniper' ? '160px' : 
+                weaponType === 'grenade_launcher' ? '140px' : '140px',
         left: '50%',
         transform: 'translateX(-50%)',
-        width: '10px',
-        height: '100px',
+        width: '8px',
+        height: '80px',
         backgroundColor: streamColor,
-        borderRadius: '5px',
+        borderRadius: '4px',
         opacity: 0.8,
         display: 'none' // Will be shown when shooting
       }}></div>
