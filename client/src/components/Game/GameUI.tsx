@@ -34,7 +34,9 @@ const WeaponDisplay: React.FC = () => {
                 width: '120px',
                 height: '192px',
                 objectFit: 'contain',
-                zIndex: 10
+                zIndex: 10,
+                filter: 'drop-shadow(0 0 8px rgba(0,0,0,0.7))',
+                transform: 'translateY(-20px)' // Move it up a bit
               }}
             />
           </div>
@@ -58,7 +60,9 @@ const WeaponDisplay: React.FC = () => {
                 width: '144px',
                 height: '192px',
                 objectFit: 'contain',
-                zIndex: 10
+                zIndex: 10,
+                filter: 'drop-shadow(0 0 8px rgba(0,0,0,0.7))',
+                transform: 'translateY(-20px)' // Move it up a bit
               }}
             />
           </div>
@@ -82,7 +86,9 @@ const WeaponDisplay: React.FC = () => {
                 width: '84px',
                 height: '216px',
                 objectFit: 'contain',
-                zIndex: 10
+                zIndex: 10,
+                filter: 'drop-shadow(0 0 8px rgba(0,0,0,0.7))',
+                transform: 'translateY(-20px)' // Move it up a bit
               }}
             />
           </div>
@@ -108,8 +114,8 @@ const WeaponDisplay: React.FC = () => {
       {/* Stream effect when shooting - positioned based on weapon type */}
       <div style={{
         position: 'absolute',
-        bottom: weaponType === 'sniper' ? '192px' : 
-                weaponType === 'grenade_launcher' ? '168px' : '168px',
+        bottom: weaponType === 'sniper' ? '212px' : 
+                weaponType === 'grenade_launcher' ? '188px' : '188px',
         left: '50%',
         transform: 'translateX(-50%)',
         width: '8px',
