@@ -123,17 +123,38 @@ const Controls: React.FC = () => {
               Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.65, 2) + Math.pow(newPos.z + 1.32, 2)
             );
             
-            // Bullseye hit (center white dot)
-            if (distFromCenter < 0.05) {
+            console.log(`Physics hit distance from center: ${distFromCenter.toFixed(3)}`);
+            
+            // Bullseye hit (center red dot) - making this smaller (0.04) for more precision
+            if (distFromCenter < 0.04) {
               addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
               playSuccess();
-              console.log('Bullseye hit!');
+              console.log('BULLSEYE HIT! Distance:', distFromCenter.toFixed(3));
             } 
-            // Regular hit (anywhere on the urinal)
-            else {
-              addScore(GAME_CONSTANTS.OUTER_RING_SCORE); // Using outer ring score
+            // Inner ring hit - better precision
+            else if (distFromCenter < 0.08) {
+              addScore(GAME_CONSTANTS.INNER_RING_SCORE);
               playHit();
-              console.log('Target hit!');
+              console.log('Inner ring hit! Distance:', distFromCenter.toFixed(3));
+            }
+            // Middle ring hit
+            else if (distFromCenter < 0.15) {
+              addScore(GAME_CONSTANTS.MIDDLE_RING_SCORE);
+              playHit();
+              console.log('Middle ring hit! Distance:', distFromCenter.toFixed(3));
+            }
+            // Outer ring hit
+            else if (distFromCenter < 0.25) {
+              addScore(GAME_CONSTANTS.OUTER_RING_SCORE);
+              playHit();
+              console.log('Outer ring hit! Distance:', distFromCenter.toFixed(3));
+            }
+            // Regular hit (anywhere else on the urinal)
+            else {
+              // Half points for hitting the urinal but outside main rings
+              addScore(GAME_CONSTANTS.OUTER_RING_SCORE / 2);
+              playHit();
+              console.log('Edge hit! Distance:', distFromCenter.toFixed(3));
             }
             
             // Remove this projectile on any hit
@@ -193,37 +214,45 @@ const Controls: React.FC = () => {
     let hitType = 'miss';
     let points = GAME_CONSTANTS.MISS_SCORE; // Default to 0 for a miss
     
+    // Log the distance for debugging
+    console.log(`Distance from center: ${distanceFromCenter.toFixed(3)}`);
+    
     // Only score points if we hit inside the target
     if (isInsideTarget) {
-      // Bullseye hit (center red circle)
-      if (distanceFromCenter < 0.1) {
+      // Bullseye hit (center red circle) - making this smaller for more accurate scoring
+      if (distanceFromCenter < 0.08) {
         hitType = 'bullseye';
         points = GAME_CONSTANTS.BULLSEYE_SCORE;
         playSuccess(); // Bullseye sound
+        console.log("BULLSEYE! Distance:", distanceFromCenter.toFixed(3));
       } 
-      // Inner ring hit
-      else if (distanceFromCenter < 0.2) {
+      // Inner ring hit - smaller radius for more precision
+      else if (distanceFromCenter < 0.16) {
         hitType = 'inner';
         points = GAME_CONSTANTS.INNER_RING_SCORE;
         playHit(); // Regular hit sound
+        console.log("Inner ring hit! Distance:", distanceFromCenter.toFixed(3));
       }
-      // Middle ring hit
-      else if (distanceFromCenter < 0.4) {
+      // Middle ring hit - adjusted for better accuracy
+      else if (distanceFromCenter < 0.28) {
         hitType = 'middle';
         points = GAME_CONSTANTS.MIDDLE_RING_SCORE;
         playHit(); // Regular hit sound
+        console.log("Middle ring hit! Distance:", distanceFromCenter.toFixed(3));
       }
-      // Outer ring hit
-      else if (distanceFromCenter < 0.6) {
+      // Outer ring hit - adjusted for better accuracy
+      else if (distanceFromCenter < 0.4) {
         hitType = 'outer';
         points = GAME_CONSTANTS.OUTER_RING_SCORE;
         playHit(); // Regular hit sound
+        console.log("Outer ring hit! Distance:", distanceFromCenter.toFixed(3));
       }
       // Still inside target but outside the rings
       else {
         hitType = 'paper';
-        points = GAME_CONSTANTS.OUTER_RING_SCORE; // Same as outer ring
+        points = GAME_CONSTANTS.OUTER_RING_SCORE / 2; // Half points for hitting outside rings but on paper
         playHit(); // Regular hit sound
+        console.log("Paper hit! Distance:", distanceFromCenter.toFixed(3));
       }
     } else {
       // Miss - no points, but still make a splash
@@ -258,15 +287,21 @@ const Controls: React.FC = () => {
     } else if (hitType === 'bullseye') {
       message = `+${points}`;
       color = '#FF4500'; // Orange-red for bullseye
+      // Add a special indicator for bullseye
+      scoreIndicator.style.filter = 'drop-shadow(0 0 10px gold)';
     } else if (hitType === 'inner') {
       message = `+${points}`;
       color = '#FFA500'; // Orange for inner ring
     } else if (hitType === 'middle') {
       message = `+${points}`;
       color = '#FFCC00'; // Yellow-orange for middle ring
-    } else if (hitType === 'outer' || hitType === 'paper') {
+    } else if (hitType === 'outer') {
       message = `+${points}`;
       color = '#FFFF00'; // Yellow for outer ring
+    } else if (hitType === 'paper') {
+      // Paper hit is worth half the outer ring points
+      message = `+${points}`;
+      color = '#CCCC00'; // Darker yellow for paper/edge hits
     }
     
     // Style the indicator - with improved color scheme and visibility
