@@ -20,6 +20,7 @@ export const useGameState = create<GameState>((set, get) => ({
   startGame: () => set({
     gamePhase: 'playing',
     score: 0,
+    finalScore: 0, // Reset final score too
     squirtsLeft: GAME_CONSTANTS.TOTAL_SQUIRTS,
     isRefilling: false,
     refillProgress: 1,
@@ -101,7 +102,9 @@ export const useGameState = create<GameState>((set, get) => ({
   },
   
   endGame: () => {
-    const { score } = get();
+    // Get the CURRENT score to ensure it's accurate
+    const currentState = get();
+    const score = currentState.score;
     
     // Find the appropriate title based on score
     const scoreTitle = SCORE_TITLES
@@ -130,9 +133,11 @@ export const useGameState = create<GameState>((set, get) => ({
     // Clear all splash elements
     clearAllSplashes();
     
+    // Important: Set both score and finalScore to the same value
     set({
       gamePhase: 'game_over',
-      finalScore: score,
+      score: score, // Ensure current score is maintained
+      finalScore: score, // Set final score to current score
       finalTitle: scoreTitle.title,
       finalMessage: scoreTitle.message,
       squirtsLeft: 0,
