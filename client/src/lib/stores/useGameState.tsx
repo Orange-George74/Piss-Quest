@@ -63,11 +63,34 @@ export const useGameState = create<GameState>((set, get) => ({
   },
   
   endGame: () => {
+    // Get the current score from the SCORE display element for accuracy
+    let displayScore = 0;
+    const scoreDisplay = document.querySelector('.score-value');
+    
+    // If we can get the displayed score from the UI, use it for consistency
+    if (scoreDisplay && scoreDisplay.textContent) {
+      try {
+        // Parse the displayed score - just get the number from the score value element
+        const scoreText = scoreDisplay.textContent.trim().replace(/,/g, ''); // Remove commas if any
+        console.log('Found display score text:', scoreText);
+        if (scoreText) {
+          displayScore = parseInt(scoreText, 10);
+          console.log('Parsed display score:', displayScore);
+        }
+      } catch (e) {
+        console.error('Error parsing score from UI:', e);
+      }
+    }
+    
+    // Get the state score as fallback
     const { score } = get();
     
-    // Find the appropriate title based on score
+    // Use the display score if it's valid, otherwise use the state score
+    const finalScoreValue = displayScore > 0 ? displayScore : score;
+    
+    // Find the appropriate title based on final score
     const scoreTitle = SCORE_TITLES
-      .filter(t => t.minScore <= score)
+      .filter(t => t.minScore <= finalScoreValue)
       .reduce((prev, current) => 
         (prev.minScore > current.minScore) ? prev : current
       );
@@ -92,16 +115,18 @@ export const useGameState = create<GameState>((set, get) => ({
     // Clear all splash elements
     clearAllSplashes();
     
+    // Make sure we update the state score to match what was displayed
     set({
+      score: finalScoreValue, // Ensure state score matches display score
       gamePhase: 'game_over',
-      finalScore: score,
+      finalScore: finalScoreValue, // Use the display score for final score
       finalTitle: scoreTitle.title,
       finalMessage: scoreTitle.message,
       squirtsLeft: 0,
       hitSplashes: [] // Clear hit splashes array
     });
     
-    console.log(`Game ended with score: ${score}, title: ${scoreTitle.title}`);
+    console.log(`Game ended with score: ${finalScoreValue}, title: ${scoreTitle.title}`);
   },
   
   // Record a hit on the target based on the weapon type

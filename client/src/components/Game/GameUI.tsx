@@ -145,27 +145,33 @@ const GameUI: React.FC = () => {
       fontFamily: 'Inter, sans-serif'
     }}>
       {/* Score display - much more visible */}
-      <div style={{
-        position: 'absolute',
-        top: '20px',
-        right: '20px',
-        backgroundColor: 'rgba(0, 0, 0, 0.85)',
-        color: 'white',
-        padding: '15px 25px',
-        borderRadius: '10px',
-        fontSize: '32px',
-        fontWeight: 'bold',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        boxShadow: '0 0 15px rgba(255, 215, 0, 0.5)', // Gold glow
-        border: '2px solid #FFD700', // Gold border
-      }}>
+      <div 
+        className="score-display"
+        style={{
+          position: 'absolute',
+          top: '20px',
+          right: '20px',
+          backgroundColor: 'rgba(0, 0, 0, 0.85)',
+          color: 'white',
+          padding: '15px 25px',
+          borderRadius: '10px',
+          fontSize: '32px',
+          fontWeight: 'bold',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          boxShadow: '0 0 15px rgba(255, 215, 0, 0.5)', // Gold glow
+          border: '2px solid #FFD700', // Gold border
+        }}
+      >
         <div style={{ marginBottom: '5px' }}>SCORE</div>
-        <div style={{ 
-          fontSize: '40px',
-          color: '#FFD700', // Gold color for score
-        }}>
+        <div 
+          className="score-value"
+          style={{ 
+            fontSize: '40px',
+            color: '#FFD700', // Gold color for score
+          }}
+        >
           {score.toLocaleString()}
         </div>
       </div>
