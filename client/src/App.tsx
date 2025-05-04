@@ -130,16 +130,12 @@ function App() {
     const hitSfx = new Audio("/sounds/hit.mp3");
     hitSfx.volume = 0.5;
     
-    const missSfx = new Audio("/sounds/miss.mp3");
-    missSfx.volume = 0.5;
-    
     const successSfx = new Audio("/sounds/success.mp3");
     successSfx.volume = 0.7;
     
     // Set the sounds in the store
     setBackgroundMusic(bgMusic);
     setHitSound(hitSfx);
-    setMissSound(missSfx);
     setSuccessSound(successSfx);
     
     // Show canvas once everything is loaded
