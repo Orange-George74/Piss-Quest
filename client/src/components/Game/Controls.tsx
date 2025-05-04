@@ -269,7 +269,68 @@ const Controls: React.FC = () => {
             console.log('BONUS TARGET HIT! +200 points');
             // Record the hit with the bonus location
             recordHit(new THREE.Vector2(bonusPosition.x, bonusPosition.y), weaponType);
-            // Exit early
+            
+            // Add special score display for bonus
+            const bonusScoreIndicator = document.createElement('div');
+            bonusScoreIndicator.style.position = 'fixed';
+            bonusScoreIndicator.style.left = '50%'; 
+            bonusScoreIndicator.style.top = '30%';
+            bonusScoreIndicator.style.transform = 'translate(-50%, -50%)';
+            bonusScoreIndicator.style.color = '#FFD700'; // Gold color for bonus
+            bonusScoreIndicator.style.fontSize = '60px'; // Extra large for bonus
+            bonusScoreIndicator.style.fontWeight = 'bold';
+            bonusScoreIndicator.style.textShadow = '3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000'; // Black outline
+            bonusScoreIndicator.style.zIndex = '1000';
+            bonusScoreIndicator.style.opacity = '1';
+            bonusScoreIndicator.style.transition = 'all 0.9s ease-out';
+            bonusScoreIndicator.style.padding = '10px 20px'; // Add padding for better visibility
+            bonusScoreIndicator.style.backgroundColor = 'rgba(0,0,0,0.7)'; // Darker semi-transparent background
+            bonusScoreIndicator.style.borderRadius = '15px'; // Rounded corners
+            bonusScoreIndicator.style.border = '3px solid #FFA500'; // Orange border
+            bonusScoreIndicator.innerText = `BONUS! +${points}`;
+            
+            // Add to DOM
+            document.body.appendChild(bonusScoreIndicator);
+            
+            // Animate and remove
+            setTimeout(() => {
+              bonusScoreIndicator.style.opacity = '0';
+              bonusScoreIndicator.style.transform = 'translate(-50%, -150px) scale(1.2)';
+              setTimeout(() => {
+                bonusScoreIndicator.remove();
+              }, 1000);
+            }, 800);
+            
+            // Add points and decrement squirt
+            addScore(points);
+            decrementSquirt();
+            
+            // Create a splash at the bonus location
+            // Convert normalized bonus position to viewport coordinates
+            const viewportX = ((bonusPosition.x + 1) / 2) * targetRect.width + targetCenterX;
+            const viewportY = ((bonusPosition.y + 1) / 2) * targetRect.height + targetCenterY;
+            
+            // Create a special gold splash for bonus hits
+            const splash = document.createElement('div');
+            splash.className = 'splash bonus-splash';
+            
+            // Style for the bonus splash
+            splash.style.position = 'fixed';
+            splash.style.left = `${viewportX}px`;
+            splash.style.top = `${viewportY}px`;
+            splash.style.width = '60px'; // Larger splash for bonus
+            splash.style.height = '60px';
+            splash.style.borderRadius = '50%';
+            splash.style.backgroundColor = '#FFD700'; // Gold color for bonus
+            splash.style.transform = 'translate(-50%, -50%)';
+            splash.style.opacity = '1';
+            splash.style.zIndex = '200';
+            splash.style.boxShadow = '0 0 30px #FFD700, 0 0 15px #FFA500'; // Strong gold glow
+            splash.style.border = '2px solid #FFA500'; // Orange border
+            
+            // Add to body
+            document.body.appendChild(splash);
+            
             return;
           }
         }
