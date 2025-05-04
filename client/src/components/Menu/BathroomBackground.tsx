@@ -18,6 +18,13 @@ const BathroomScene: React.FC = () => {
     useLoader(TextureLoader, '/images/graffiti/5.png'),
     useLoader(TextureLoader, '/images/graffiti/6.png'),
   ];
+  
+  // Load beer bottle textures
+  const beerTextures = [
+    useLoader(TextureLoader, '/images/props/beer-1.png'),
+    useLoader(TextureLoader, '/images/props/beer-2.png'),
+    useLoader(TextureLoader, '/images/props/beer-3.png'),
+  ];
 
   return (
     <group>
@@ -154,6 +161,38 @@ const BathroomScene: React.FC = () => {
             <meshBasicMaterial color="#ffffff" />
           </mesh>
         ))}
+        
+        {/* Beer bottles - showing the "after a few beers" theme */}
+        
+        {/* Standing beer bottle */}
+        <mesh position={[-1.1, -0.45, -0.2]} rotation={[0, 0.2, 0]}>
+          <planeGeometry args={[0.25, 0.5]} />
+          <meshBasicMaterial 
+            map={beerTextures[0]} 
+            transparent={true}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+        
+        {/* Fallen over beer bottle */}
+        <mesh position={[-0.7, -0.5, -0.5]} rotation={[0, -0.3, Math.PI/2]}>
+          <planeGeometry args={[0.25, 0.5]} />
+          <meshBasicMaterial 
+            map={beerTextures[1]} 
+            transparent={true}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+        
+        {/* Spilled beer bottle */}
+        <mesh position={[1.2, -0.48, -0.35]} rotation={[0, 0.5, Math.PI/2 + 0.2]}>
+          <planeGeometry args={[0.35, 0.6]} />
+          <meshBasicMaterial 
+            map={beerTextures[2]} 
+            transparent={true}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
       </group>
     </group>
   );
