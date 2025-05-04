@@ -5,6 +5,8 @@ import { CHARACTER_OPTIONS } from '../../lib/constants';
 import { cn } from '../../lib/utils';
 import { WeaponType } from '../../lib/types';
 import BathroomBackground from './BathroomBackground';
+import LoginPanel from '../Auth/LoginPanel';
+import { useBedrockPassport } from "@bedrock_org/passport";
 
 const MainMenu: React.FC = () => {
   const { setGamePhase } = useGameState();
@@ -14,9 +16,11 @@ const MainMenu: React.FC = () => {
     weaponType, 
     setWeaponType 
   } = usePlayerState();
+  const { isLoggedIn, user } = useBedrockPassport();
   
   const [hoverStart, setHoverStart] = useState(false);
   const [selectedWeaponType, setSelectedWeaponType] = useState<WeaponType>(weaponType);
+  const [showLoginPanel, setShowLoginPanel] = useState(false);
   
   // Handle play button click
   const handlePlay = () => {
@@ -101,6 +105,34 @@ const MainMenu: React.FC = () => {
     <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
       {/* Bathroom background from the game */}
       <BathroomBackground />
+      
+      {/* Login button in top right corner */}
+      <div className="absolute top-4 right-4 z-20">
+        <button 
+          onClick={() => setShowLoginPanel(true)}
+          className="px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-black font-bold rounded-lg flex items-center transition-colors"
+        >
+          {isLoggedIn ? (
+            <>
+              <div className="mr-2 w-6 h-6 rounded-full bg-white overflow-hidden">
+                {(user as any)?.picture ? (
+                  <img src={(user as any).picture} alt={user?.name || ''} className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-gray-200 text-black font-bold">
+                    {user?.name?.[0]?.toUpperCase() || '?'}
+                  </div>
+                )}
+              </div>
+              My Profile
+            </>
+          ) : (
+            'Sign In'
+          )}
+        </button>
+      </div>
+      
+      {/* Login panel (shown/hidden based on state) */}
+      {showLoginPanel && <LoginPanel onClose={() => setShowLoginPanel(false)} />}
       
       <div className="max-w-4xl w-full p-8 bg-black/70 rounded-lg text-center backdrop-blur-sm border-2 border-yellow-500 z-10">
         {/* Title with funky font style for comedic effect */}
