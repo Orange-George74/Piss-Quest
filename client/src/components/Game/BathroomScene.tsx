@@ -248,8 +248,8 @@ const BathroomScene: React.FC = () => {
         </mesh>
         
         {/* New Graffiti - Man image - left of the smiley graffiti */}
-        <mesh position={[-0.8, 0.5, -0.77]} rotation={[0, 0, 0]}>
-          <planeGeometry args={[0.35, 0.35]} />
+        <mesh position={[-1.1, 0.4, -0.77]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.5, 0.5]} />
           <meshBasicMaterial 
             map={manGraffiti} 
             transparent={true} 
@@ -260,7 +260,7 @@ const BathroomScene: React.FC = () => {
         </mesh>
         
         {/* New Graffiti - Toilet image - right of the "INTERN WAS HERE" graffiti */}
-        <mesh position={[0.8, 0.35, -0.77]} rotation={[0, 0, 0]}>
+        <mesh position={[1, 0.35, -0.77]} rotation={[0, 0, 0]}>
           <planeGeometry args={[0.35, 0.5]} />
           <meshBasicMaterial 
             map={toiletGraffiti} 
