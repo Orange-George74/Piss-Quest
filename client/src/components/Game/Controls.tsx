@@ -123,38 +123,38 @@ const Controls: React.FC = () => {
               Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.65, 2) + Math.pow(newPos.z + 1.32, 2)
             );
             
-            console.log(`Physics hit distance from center: ${distFromCenter.toFixed(3)}`);
+            console.log(`Hit distance from center: ${distFromCenter.toFixed(3)}`);
             
-            // Bullseye hit (center red dot) - making this smaller (0.04) for more precision
-            if (distFromCenter < 0.04) {
+            // Simple scoring system with 5 levels: 100, 75, 50, 25, 10
+            // Bullseye hit (100 points)
+            if (distFromCenter < 0.05) {
               addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
               playSuccess();
-              console.log('BULLSEYE HIT! Distance:', distFromCenter.toFixed(3));
+              console.log('BULLSEYE HIT! +100 points');
             } 
-            // Inner ring hit - better precision
-            else if (distFromCenter < 0.08) {
+            // Inner ring hit (75 points)
+            else if (distFromCenter < 0.10) {
               addScore(GAME_CONSTANTS.INNER_RING_SCORE);
               playHit();
-              console.log('Inner ring hit! Distance:', distFromCenter.toFixed(3));
+              console.log('Inner ring hit! +75 points');
             }
-            // Middle ring hit
+            // Middle ring hit (50 points)
             else if (distFromCenter < 0.15) {
               addScore(GAME_CONSTANTS.MIDDLE_RING_SCORE);
               playHit();
-              console.log('Middle ring hit! Distance:', distFromCenter.toFixed(3));
+              console.log('Middle ring hit! +50 points');
             }
-            // Outer ring hit
+            // Outer ring hit (25 points)
             else if (distFromCenter < 0.25) {
               addScore(GAME_CONSTANTS.OUTER_RING_SCORE);
               playHit();
-              console.log('Outer ring hit! Distance:', distFromCenter.toFixed(3));
+              console.log('Outer ring hit! +25 points');
             }
-            // Regular hit (anywhere else on the urinal)
+            // Paper hit (anywhere else on the urinal - 10 points)
             else {
-              // Half points for hitting the urinal but outside main rings
-              addScore(GAME_CONSTANTS.OUTER_RING_SCORE / 2);
+              addScore(GAME_CONSTANTS.PAPER_SCORE);
               playHit();
-              console.log('Edge hit! Distance:', distFromCenter.toFixed(3));
+              console.log('Paper hit! +10 points');
             }
             
             // Remove this projectile on any hit
@@ -219,40 +219,41 @@ const Controls: React.FC = () => {
     
     // Only score points if we hit inside the target
     if (isInsideTarget) {
-      // Bullseye hit (center red circle) - making this smaller for more accurate scoring
+      // Simple scoring system with 5 levels: 100, 75, 50, 25, 10
+      // Bullseye hit (100 points)
       if (distanceFromCenter < 0.08) {
         hitType = 'bullseye';
         points = GAME_CONSTANTS.BULLSEYE_SCORE;
         playSuccess(); // Bullseye sound
-        console.log("BULLSEYE! Distance:", distanceFromCenter.toFixed(3));
+        console.log("BULLSEYE! +100 points");
       } 
-      // Inner ring hit - smaller radius for more precision
+      // Inner ring hit (75 points)
       else if (distanceFromCenter < 0.16) {
         hitType = 'inner';
         points = GAME_CONSTANTS.INNER_RING_SCORE;
         playHit(); // Regular hit sound
-        console.log("Inner ring hit! Distance:", distanceFromCenter.toFixed(3));
+        console.log("Inner ring hit! +75 points");
       }
-      // Middle ring hit - adjusted for better accuracy
+      // Middle ring hit (50 points)
       else if (distanceFromCenter < 0.28) {
         hitType = 'middle';
         points = GAME_CONSTANTS.MIDDLE_RING_SCORE;
         playHit(); // Regular hit sound
-        console.log("Middle ring hit! Distance:", distanceFromCenter.toFixed(3));
+        console.log("Middle ring hit! +50 points");
       }
-      // Outer ring hit - adjusted for better accuracy
+      // Outer ring hit (25 points)
       else if (distanceFromCenter < 0.4) {
         hitType = 'outer';
         points = GAME_CONSTANTS.OUTER_RING_SCORE;
         playHit(); // Regular hit sound
-        console.log("Outer ring hit! Distance:", distanceFromCenter.toFixed(3));
+        console.log("Outer ring hit! +25 points");
       }
-      // Still inside target but outside the rings
+      // Paper hit (anywhere on the target but outside rings - 10 points)
       else {
         hitType = 'paper';
-        points = GAME_CONSTANTS.OUTER_RING_SCORE / 2; // Half points for hitting outside rings but on paper
+        points = GAME_CONSTANTS.PAPER_SCORE; // Now using the fixed 10 points
         playHit(); // Regular hit sound
-        console.log("Paper hit! Distance:", distanceFromCenter.toFixed(3));
+        console.log("Paper hit! +10 points");
       }
     } else {
       // Miss - no points, but still make a splash

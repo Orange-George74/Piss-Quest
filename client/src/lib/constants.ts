@@ -7,15 +7,16 @@ export const CONTROLS = [
   { name: 'menu', keys: ['Escape'] },
 ];
 
-// Game constants
+// Game constants - simplified scoring
 export const GAME_CONSTANTS = {
-  TOTAL_SQUIRTS: 7, // Increased to 7 squirts per game as requested
+  TOTAL_SQUIRTS: 7, // 7 squirts per game
   REFILL_TIME: 5, // seconds
   MAX_SCORE: 700, // Maximum possible score (7 squirts × 100 points per bullseye)
   BULLSEYE_SCORE: 100, // Bullseye center score
   INNER_RING_SCORE: 75, // Inner ring score
   MIDDLE_RING_SCORE: 50, // Middle ring score
   OUTER_RING_SCORE: 25, // Outer ring score
+  PAPER_SCORE: 10, // Paper score (outside rings but on paper)
   MISS_SCORE: 0, // Miss score (outside target)
   PROJECTILE_SPEED: 0.5,
   PROJECTILE_SIZE: 0.03,

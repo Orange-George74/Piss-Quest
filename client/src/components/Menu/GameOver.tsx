@@ -98,20 +98,13 @@ const GameOver: React.FC = () => {
             className="mt-10 flex flex-col items-center gap-3"
           >
             <button
-              onClick={startGame}
+              onClick={resetGame}
               className={cn(
                 "w-full py-3 px-6 text-xl font-bold rounded-lg",
                 "bg-yellow-500 hover:bg-yellow-400 text-black"
               )}
             >
-              Try Again
-            </button>
-            
-            <button
-              onClick={resetGame}
-              className="py-2 px-4 rounded-lg hover:bg-white/10"
-            >
-              Return to Menu
+              BACK TO TOOL SELECTION
             </button>
           </motion.div>
         )}
