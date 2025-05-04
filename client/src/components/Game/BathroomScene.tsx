@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useMemo } from 'react';
 import * as THREE from 'three';
 import { useLoader } from '@react-three/fiber';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
@@ -24,6 +24,16 @@ const BathroomScene: React.FC = () => {
   
   // Load target texture
   const targetTexture = useLoader(TextureLoader, '/textures/target.svg');
+  
+  // Load graffiti textures
+  const graffitiTextures = [
+    useLoader(TextureLoader, '/images/graffiti/1.png'),
+    useLoader(TextureLoader, '/images/graffiti/2.png'),
+    useLoader(TextureLoader, '/images/graffiti/3.png'),
+    useLoader(TextureLoader, '/images/graffiti/4.png'),
+    useLoader(TextureLoader, '/images/graffiti/5.png'),
+    useLoader(TextureLoader, '/images/graffiti/6.png'),
+  ];
   
   // Set up the urinal model when it loads
   useEffect(() => {
@@ -159,6 +169,74 @@ const BathroomScene: React.FC = () => {
         <mesh position={[1.5, 0.8, 0]} rotation={[0, -Math.PI/2, 0]} receiveShadow>
           <planeGeometry args={[3, 2.5]} />
           <meshStandardMaterial color="#3a8eb9" />
+        </mesh>
+        
+        {/* Graffiti on walls - strategically placed to look natural but not dominate */}
+        
+        {/* Graffiti 1 - "INTERN WAS HERE" orange splash on back wall */}
+        <mesh position={[-0.9, 1.1, -0.79]} rotation={[0, 0, -0.05]}>
+          <planeGeometry args={[0.4, 0.25]} />
+          <meshBasicMaterial 
+            map={graffitiTextures[0]} 
+            transparent={true} 
+            depthWrite={false}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+        
+        {/* Graffiti 2 - "MACHINE GUN ZOEY" on left wall */}
+        <mesh position={[-1.49, 0.4, -0.7]} rotation={[0, Math.PI/2, 0]}>
+          <planeGeometry args={[0.5, 0.2]} />
+          <meshBasicMaterial 
+            map={graffitiTextures[1]} 
+            transparent={true} 
+            depthWrite={false}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+        
+        {/* Graffiti 3 - "WTF AM I DOING..." on right wall */}
+        <mesh position={[1.49, 0.6, 0.6]} rotation={[0, -Math.PI/2, 0.1]}>
+          <planeGeometry args={[0.45, 0.25]} />
+          <meshBasicMaterial 
+            map={graffitiTextures[2]} 
+            transparent={true} 
+            depthWrite={false}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+        
+        {/* Graffiti 4 - "Smile" on back wall */}
+        <mesh position={[0.8, 0.6, -0.79]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.3, 0.3]} />
+          <meshBasicMaterial 
+            map={graffitiTextures[3]} 
+            transparent={true} 
+            depthWrite={false}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+        
+        {/* Graffiti 5 - "G74" on back wall */}
+        <mesh position={[0.4, 1.5, -0.79]} rotation={[0, 0, 0.1]}>
+          <planeGeometry args={[0.3, 0.2]} />
+          <meshBasicMaterial 
+            map={graffitiTextures[4]} 
+            transparent={true} 
+            depthWrite={false}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+        
+        {/* Graffiti 6 - "MY HARDEST HIT" on left wall - less prominent placement */}
+        <mesh position={[-1.49, 1.2, 0.5]} rotation={[0, Math.PI/2, -0.05]}>
+          <planeGeometry args={[0.35, 0.25]} />
+          <meshBasicMaterial 
+            map={graffitiTextures[5]} 
+            transparent={true} 
+            depthWrite={false}
+            side={THREE.DoubleSide}
+          />
         </mesh>
         
         {/* Tile grout lines - horizontal on back wall */}
