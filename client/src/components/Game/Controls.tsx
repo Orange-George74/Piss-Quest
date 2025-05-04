@@ -220,35 +220,40 @@ const Controls: React.FC = () => {
     
     // Only score points if we hit inside the target
     if (isInsideTarget) {
-      // Bullseye hit (center red circle)
-      if (distanceFromCenter < 0.1) {
+      // Bullseye hit (center red circle) - smaller area for bullseye (10%)
+      if (distanceFromCenter < 0.2) {
         hitType = 'bullseye';
         points = GAME_CONSTANTS.BULLSEYE_SCORE;
         playSuccess(); // Bullseye sound
+        console.log(`BULLSEYE! Distance: ${distanceFromCenter.toFixed(2)}, Score: ${points}`);
       } 
-      // Inner ring hit
-      else if (distanceFromCenter < 0.2) {
+      // Inner ring hit (20%-40% from center)
+      else if (distanceFromCenter < 0.4) {
         hitType = 'inner';
         points = GAME_CONSTANTS.INNER_RING_SCORE;
         playHit(); // Regular hit sound
+        console.log(`Inner ring hit! Distance: ${distanceFromCenter.toFixed(2)}, Score: ${points}`);
       }
-      // Middle ring hit
-      else if (distanceFromCenter < 0.4) {
+      // Middle ring hit (40%-70% from center)
+      else if (distanceFromCenter < 0.7) {
         hitType = 'middle';
         points = GAME_CONSTANTS.MIDDLE_RING_SCORE;
         playHit(); // Regular hit sound
+        console.log(`Middle ring hit! Distance: ${distanceFromCenter.toFixed(2)}, Score: ${points}`);
       }
-      // Outer ring hit
-      else if (distanceFromCenter < 0.6) {
+      // Outer ring hit (70%-90% from center)
+      else if (distanceFromCenter < 0.9) {
         hitType = 'outer';
         points = GAME_CONSTANTS.OUTER_RING_SCORE;
         playHit(); // Regular hit sound
+        console.log(`Outer ring hit! Distance: ${distanceFromCenter.toFixed(2)}, Score: ${points}`);
       }
-      // Still inside target but outside the rings
+      // Still inside target but in the very edge
       else {
         hitType = 'paper';
         points = GAME_CONSTANTS.OUTER_RING_SCORE; // Same as outer ring
         playHit(); // Regular hit sound
+        console.log(`Edge hit! Distance: ${distanceFromCenter.toFixed(2)}, Score: ${points}`);
       }
     } else {
       // Miss - no points, but still make a splash
