@@ -36,7 +36,7 @@ const Controls: React.FC = () => {
     updateSwayEffect, 
     increaseDrunkenness 
   } = usePlayerState();
-  const { playHit, playSuccess } = useAudio();
+  const { playHit, playSuccess, playMiss } = useAudio();
   
   // Track projectiles
   const [projectiles, setProjectiles] = useState<Projectile[]>([]);
@@ -148,6 +148,11 @@ const Controls: React.FC = () => {
           // Remove if out of bounds or too old
           if (newPos.z < -4 || newPos.y < -1 || newPos.y > 3 || Math.abs(newPos.x) > 3 || 
               Date.now() - proj.createdAt > 5000) {
+            // Play miss sound when projectile goes out of bounds
+            if (Date.now() - proj.createdAt > 500 && Date.now() - proj.createdAt < 600) {
+              // Only play the sound once when the projectile is a certain age
+              playMiss();
+            }
             return { ...proj, remove: true };
           }
           
@@ -263,7 +268,7 @@ const Controls: React.FC = () => {
     } else {
       // Miss - no points, but still make a splash
       console.log("Missed the target");
-      playHit(); // Regular hit sound but at lower volume
+      playMiss(); // Play the miss sound effect
     }
     
     // Always decrement squirts when shooting, regardless of hitting the target or not

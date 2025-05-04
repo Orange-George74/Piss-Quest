@@ -6,25 +6,21 @@ const SoundManager: React.FC = () => {
   const { backgroundMusic, toggleMute, isMuted } = useAudio();
   const { gamePhase } = useGameState();
   
-  // Start or stop background music based on game phase
+  // Start background music as soon as the component mounts (app loads)
   useEffect(() => {
     if (!backgroundMusic) return;
     
-    if (gamePhase === 'playing') {
-      // Only play if not muted
-      if (!isMuted) {
-        backgroundMusic.play().catch(err => {
-          console.log("Could not play background music:", err);
-        });
-      }
-    } else {
-      backgroundMusic.pause();
+    // Play background music immediately if not muted
+    if (!isMuted) {
+      backgroundMusic.play().catch(err => {
+        console.log("Could not play background music:", err);
+      });
     }
     
     return () => {
       backgroundMusic.pause();
     };
-  }, [gamePhase, backgroundMusic, isMuted]);
+  }, [backgroundMusic, isMuted]);
   
   // Add keyboard shortcut for muting (M key)
   useEffect(() => {
@@ -40,7 +36,7 @@ const SoundManager: React.FC = () => {
     };
   }, [toggleMute]);
   
-  // Render mute/unmute button
+  // Render mute/unmute button with improved styling
   return (
     <button
       onClick={toggleMute}
@@ -59,6 +55,16 @@ const SoundManager: React.FC = () => {
         justifyContent: 'center',
         cursor: 'pointer',
         zIndex: 1000,
+        transition: 'background-color 0.2s, transform 0.2s',
+        boxShadow: '0 2px 4px rgba(0,0,0,0.3)',
+      }}
+      onMouseOver={(e) => {
+        e.currentTarget.style.backgroundColor = 'rgba(30, 30, 30, 0.8)';
+        e.currentTarget.style.transform = 'scale(1.05)';
+      }}
+      onMouseOut={(e) => {
+        e.currentTarget.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
+        e.currentTarget.style.transform = 'scale(1)';
       }}
     >
       {isMuted ? '🔇' : '🔊'}

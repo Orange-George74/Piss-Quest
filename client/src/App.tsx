@@ -113,7 +113,7 @@ const SceneContainer = ({ children }: { children: React.ReactNode }) => {
 function App() {
   const { gamePhase } = useGameState();
   const [showCanvas, setShowCanvas] = useState(false);
-  const { setBackgroundMusic, setHitSound, setSuccessSound } = useAudio();
+  const { setBackgroundMusic, setHitSound, setSuccessSound, setMissSound } = useAudio();
   
   // Log game phase changes for debugging
   useEffect(() => {
@@ -123,9 +123,10 @@ function App() {
   // Initialize sound effects
   useEffect(() => {
     // Create audio elements
-    const bgMusic = new Audio("/sounds/background.mp3");
+    // Use the new uploaded toilet sound.mp4 for background music
+    const bgMusic = new Audio("/sounds/background-music.mp4");
     bgMusic.loop = true;
-    bgMusic.volume = 0.3;
+    bgMusic.volume = 0.4;
     
     const hitSfx = new Audio("/sounds/hit.mp3");
     hitSfx.volume = 0.5;
@@ -133,10 +134,21 @@ function App() {
     const successSfx = new Audio("/sounds/success.mp3");
     successSfx.volume = 0.7;
     
+    // Use hit sound for miss with lower volume
+    const missSfx = new Audio("/sounds/hit.mp3");
+    missSfx.volume = 0.2;
+    
     // Set the sounds in the store
     setBackgroundMusic(bgMusic);
     setHitSound(hitSfx);
     setSuccessSound(successSfx);
+    setMissSound(missSfx);
+    
+    // Attempt to play background music (this may be blocked by browsers until user interaction)
+    bgMusic.play().catch(err => {
+      console.log("Background music auto-play blocked:", err);
+      console.log("Music will play on first user interaction");
+    });
     
     // Show canvas once everything is loaded
     setShowCanvas(true);
@@ -145,8 +157,9 @@ function App() {
       bgMusic.pause();
       hitSfx.pause();
       successSfx.pause();
+      missSfx.pause();
     };
-  }, [setBackgroundMusic, setHitSound, setSuccessSound]);
+  }, [setBackgroundMusic, setHitSound, setSuccessSound, setMissSound]);
 
   return (
     <div style={{ width: '100vw', height: '100vh', position: 'relative', overflow: 'hidden' }}>
