@@ -63,30 +63,22 @@ export const useGameState = create<GameState>((set, get) => ({
   },
   
   endGame: () => {
-    // Get the current score from the SCORE display element for accuracy
-    let displayScore = 0;
-    const scoreDisplay = document.querySelector('.score-value');
-    
-    // If we can get the displayed score from the UI, use it for consistency
-    if (scoreDisplay && scoreDisplay.textContent) {
-      try {
-        // Parse the displayed score - just get the number from the score value element
-        const scoreText = scoreDisplay.textContent.trim().replace(/,/g, ''); // Remove commas if any
-        console.log('Found display score text:', scoreText);
-        if (scoreText) {
-          displayScore = parseInt(scoreText, 10);
-          console.log('Parsed display score:', displayScore);
-        }
-      } catch (e) {
-        console.error('Error parsing score from UI:', e);
-      }
-    }
-    
-    // Get the state score as fallback
+    // SIMPLIFIED APPROACH: Just use the state score directly
+    // This approach is more reliable than trying to extract the score from the DOM
     const { score } = get();
     
-    // Use the display score if it's valid, otherwise use the state score
-    const finalScoreValue = displayScore > 0 ? displayScore : score;
+    // For logging purposes only
+    try {
+      const scoreDisplay = document.querySelector('.score-value');
+      if (scoreDisplay && scoreDisplay.textContent) {
+        console.log('UI Score Display shows:', scoreDisplay.textContent.trim());
+      }
+    } catch (e) {
+      // Ignore errors in logging
+    }
+    
+    // Just use the state score directly for consistency
+    const finalScoreValue = score;
     
     // Find the appropriate title based on final score
     const scoreTitle = SCORE_TITLES
