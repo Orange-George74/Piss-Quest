@@ -8,28 +8,40 @@ import { WeaponType } from '../../lib/types';
 const CharacterCustomization: React.FC = () => {
   const { setGamePhase } = useGameState();
   const { 
-    skinColor, 
     setSkinColor, 
-    streamColor, 
     setStreamColor, 
     weaponType, 
     setWeaponType 
   } = usePlayerState();
   
-  // Local state for preview
-  const [previewSkin, setPreviewSkin] = useState(skinColor);
-  const [previewStream, setPreviewStream] = useState(streamColor);
-  const [previewWeapon, setPreviewWeapon] = useState<WeaponType>(weaponType);
+  // Local state for selected weapon
+  const [selectedWeaponType, setSelectedWeaponType] = useState<WeaponType>(weaponType);
   
   // Get selected weapon data
-  const selectedWeapon = CHARACTER_OPTIONS.WEAPON_TYPES.find(w => w.id === previewWeapon);
+  const selectedWeapon = CHARACTER_OPTIONS.WEAPON_TYPES.find(w => w.id === selectedWeaponType);
   
-  // Handle selection and save
-  const handleSave = () => {
-    setSkinColor(previewSkin);
-    setStreamColor(previewStream);
-    setWeaponType(previewWeapon);
-    setGamePhase('menu');
+  // Handle selection and start game
+  const handleSelectAndStart = () => {
+    // Save the weapon selection
+    setWeaponType(selectedWeaponType);
+    
+    // Set default skin and stream colors based on weapon
+    const weapon = CHARACTER_OPTIONS.WEAPON_TYPES.find(w => w.id === selectedWeaponType);
+    if (weapon) {
+      setSkinColor(weapon.baseColor);
+      
+      // Set stream color based on weapon type
+      if (selectedWeaponType === 'super_soaker') {
+        setStreamColor('#F9F6EE'); // White/normal
+      } else if (selectedWeaponType === 'grenade_launcher') {
+        setStreamColor('#FFE87C'); // Healthy yellow
+      } else if (selectedWeaponType === 'sniper') {
+        setStreamColor('#E5BE01'); // Dehydrated yellow
+      }
+    }
+    
+    // Start the game
+    setGamePhase('playing');
   };
   
   // Render weapon images based on type
@@ -40,7 +52,7 @@ const CharacterCustomization: React.FC = () => {
           <div className="relative w-full h-full flex items-center justify-center">
             <img 
               src="/images/weapons/super-soaker.png" 
-              alt="Super Soaker"
+              alt="The Super Soaker"
               className="h-full object-contain"
             />
           </div>
@@ -50,7 +62,7 @@ const CharacterCustomization: React.FC = () => {
           <div className="relative w-full h-full flex items-center justify-center">
             <img 
               src="/images/weapons/grenade-launcher.png" 
-              alt="Grenade Launcher"
+              alt="The Grenade Launcher"
               className="h-full object-contain"
             />
           </div>
@@ -60,7 +72,7 @@ const CharacterCustomization: React.FC = () => {
           <div className="relative w-full h-full flex items-center justify-center">
             <img 
               src="/images/weapons/sniper.png" 
-              alt="Sniper"
+              alt="The Sniper"
               className="h-full object-contain"
             />
           </div>
@@ -71,126 +83,109 @@ const CharacterCustomization: React.FC = () => {
   };
   
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-blue-900 to-blue-700 text-white">
-      <div className="max-w-xl w-full p-8 bg-black/50 rounded-lg backdrop-blur-sm">
-        <h1 className="text-3xl font-bold mb-6 text-center">Character Customization</h1>
+    <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-blue-900 to-blue-950 text-white">
+      <div className="w-full max-w-4xl p-8 bg-black/80 text-center">
+        {/* Title styled similar to the reference */}
+        <h1 
+          className="text-4xl font-extrabold mb-8 text-center text-yellow-300"
+          style={{
+            textShadow: "0 0 10px rgba(255,255,0,0.5)",
+            letterSpacing: "2px"
+          }}
+        >
+          SELECT YOUR TOOL
+        </h1>
         
-        <div className="mb-6">
-          <h2 className="text-xl font-semibold mb-3">Weapon Type</h2>
-          <div className="grid grid-cols-1 gap-4">
-            {CHARACTER_OPTIONS.WEAPON_TYPES.map((option) => (
-              <button
-                key={option.id}
-                onClick={() => setPreviewWeapon(option.id as WeaponType)}
-                className={cn(
-                  "p-4 rounded-lg transition-all flex items-center gap-4 relative",
-                  previewWeapon === option.id ? "bg-blue-800/80 ring-2 ring-yellow-400" : "bg-black/30 hover:bg-blue-900/50"
-                )}
+        {/* Weapon selection grid similar to reference */}
+        <div className="grid grid-cols-3 gap-4 mt-4">
+          {CHARACTER_OPTIONS.WEAPON_TYPES.map((weapon) => (
+            <button
+              key={weapon.id}
+              onClick={() => setSelectedWeaponType(weapon.id as WeaponType)}
+              className={cn(
+                "flex flex-col items-center justify-center p-4 rounded-lg transition-all transform",
+                selectedWeaponType === weapon.id 
+                  ? "bg-black ring-2 ring-yellow-400 scale-105" 
+                  : "bg-black/60 hover:bg-black/80"
+              )}
+              style={{
+                border: selectedWeaponType === weapon.id ? '2px solid #FFD700' : '1px solid #444',
+                boxShadow: selectedWeaponType === weapon.id ? '0 0 15px rgba(255,215,0,0.5)' : 'none',
+              }}
+            >
+              {/* Image container */}
+              <div 
+                className="w-36 h-36 mb-4 flex items-center justify-center bg-black/40 rounded-lg"
+                style={{
+                  overflow: 'hidden',
+                }}
               >
-                <div className="w-20 h-20 rounded-lg bg-black/30 flex items-center justify-center">
-                  <div className="w-16 h-16" style={{ position: 'relative' }}>
-                    {renderWeaponPreview(option.id as WeaponType)}
+                <div className="w-28 h-28 relative">
+                  {renderWeaponPreview(weapon.id as WeaponType)}
+                </div>
+              </div>
+              
+              {/* Weapon name styled like the reference */}
+              <div className="text-xl font-bold text-center" style={{ color: selectedWeaponType === weapon.id ? '#FFD700' : 'white' }}>
+                {weapon.name}
+              </div>
+              
+              {/* Team or feature line */}
+              <div className="text-sm text-center mt-1 text-gray-400">
+                {weapon.description}
+              </div>
+              
+              {/* Weapon stats visualized as bars */}
+              <div className="w-full mt-4">
+                <div className="flex items-center mb-1">
+                  <span className="text-xs w-20 text-left">Power:</span>
+                  <div className="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+                    <div 
+                      className="h-full bg-red-500" 
+                      style={{ width: `${weapon.stats.power * 10}%` }}
+                    ></div>
                   </div>
                 </div>
-                <div className="flex-1">
-                  <h3 className="font-bold text-lg">{option.name}</h3>
-                  <p className="text-sm text-gray-300">{option.description}</p>
-                  <p className="text-xs mt-1 text-yellow-400">{option.specialAbility}</p>
-                  
-                  <div className="flex gap-3 mt-2">
-                    <div className="text-xs">
-                      Power: {option.stats.power}/10
-                    </div>
-                    <div className="text-xs">
-                      Accuracy: {option.stats.accuracy}/10
-                    </div>
-                    <div className="text-xs">
-                      Capacity: {option.stats.capacity}/10
-                    </div>
+                <div className="flex items-center mb-1">
+                  <span className="text-xs w-20 text-left">Accuracy:</span>
+                  <div className="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+                    <div 
+                      className="h-full bg-blue-500" 
+                      style={{ width: `${weapon.stats.accuracy * 10}%` }}
+                    ></div>
                   </div>
                 </div>
-                {previewWeapon === option.id && (
-                  <div className="absolute right-3 top-1/2 -translate-y-1/2 text-yellow-400">
-                    ✓
+                <div className="flex items-center">
+                  <span className="text-xs w-20 text-left">Capacity:</span>
+                  <div className="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+                    <div 
+                      className="h-full bg-green-500" 
+                      style={{ width: `${weapon.stats.capacity * 10}%` }}
+                    ></div>
                   </div>
-                )}
-              </button>
-            ))}
-          </div>
+                </div>
+              </div>
+            </button>
+          ))}
         </div>
         
-        <div className="mb-6">
-          <h2 className="text-xl font-semibold mb-3">Skin Color</h2>
-          <div className="grid grid-cols-4 gap-3">
-            {CHARACTER_OPTIONS.SKIN_COLORS.map((option) => (
-              <button
-                key={option.name}
-                onClick={() => setPreviewSkin(option.color)}
-                className={cn(
-                  "h-16 rounded-lg transition-all",
-                  previewSkin === option.color ? "ring-4 ring-yellow-400" : ""
-                )}
-                style={{ backgroundColor: option.color }}
-              >
-                <span className="sr-only">{option.name}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-        
-        <div className="mb-8">
-          <h2 className="text-xl font-semibold mb-3">Stream Color</h2>
-          <div className="grid grid-cols-4 gap-3">
-            {CHARACTER_OPTIONS.STREAM_COLORS.map((option) => (
-              <button
-                key={option.name}
-                onClick={() => setPreviewStream(option.color)}
-                className={cn(
-                  "h-16 rounded-lg transition-all flex items-center justify-center",
-                  previewStream === option.color ? "ring-4 ring-yellow-400" : ""
-                )}
-                style={{ backgroundColor: option.color }}
-              >
-                <span className="text-sm font-medium text-black">{option.name}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-        
-        <div className="flex justify-center gap-4">
+        {/* Bottom buttons */}
+        <div className="flex justify-center gap-6 mt-8">
           <button
             onClick={() => setGamePhase('menu')}
-            className="py-3 px-6 bg-gray-600 hover:bg-gray-500 rounded-lg font-bold"
+            className="py-3 px-8 bg-gray-700 hover:bg-gray-600 rounded-lg font-bold transition-all"
           >
-            Cancel
+            BACK
           </button>
           <button
-            onClick={handleSave}
-            className="py-3 px-8 bg-green-600 hover:bg-green-500 rounded-lg font-bold"
+            onClick={handleSelectAndStart}
+            className="py-3 px-8 bg-yellow-600 hover:bg-yellow-500 text-black rounded-lg font-bold transition-all"
+            style={{
+              boxShadow: "0 0 10px rgba(255,165,0,0.5)"
+            }}
           >
-            Save Changes
+            START GAME
           </button>
-        </div>
-        
-        <div className="mt-8 p-4 bg-black/30 rounded-lg">
-          <h3 className="text-lg font-semibold mb-2">Character Preview</h3>
-          <div className="flex items-center gap-6">
-            <div className="w-24 h-24 rounded-lg bg-gray-900/50 flex items-center justify-center">
-              <div style={{ height: "96px", width: "96px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                {renderWeaponPreview(previewWeapon)}
-              </div>
-              <div className="absolute bottom-1 left-1/2 transform -translate-x-1/2">
-                <div className="w-1 h-6 bg-transparent overflow-hidden">
-                  <div className="w-1 h-3 animate-ping" style={{ backgroundColor: previewStream }}></div>
-                </div>
-              </div>
-            </div>
-            <div className="flex-1">
-              <p>Weapon: <span className="font-semibold">{selectedWeapon?.name}</span></p>
-              <p>Skin: <span className="font-semibold">{CHARACTER_OPTIONS.SKIN_COLORS.find(c => c.color === previewSkin)?.name}</span></p>
-              <p>Stream: <span className="font-semibold">{CHARACTER_OPTIONS.STREAM_COLORS.find(c => c.color === previewStream)?.name}</span></p>
-            </div>
-          </div>
         </div>
       </div>
     </div>

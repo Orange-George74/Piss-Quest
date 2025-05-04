@@ -5,13 +5,26 @@ import { cn } from '../../lib/utils';
 const MainMenu: React.FC = () => {
   const { setGamePhase } = useGameState();
   const [hoverStart, setHoverStart] = useState(false);
-  const [hoverCustomize, setHoverCustomize] = useState(false);
+  const [hoverSelect, setHoverSelect] = useState(false);
   
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-blue-900 to-blue-700 text-white">
-      <div className="max-w-md w-full p-8 bg-black/50 rounded-lg text-center backdrop-blur-sm">
-        <h1 className="text-5xl font-bold mb-2 text-yellow-300">Piss-our Challenge</h1>
-        <p className="mb-10 text-lg italic">Can you aim when you're swaying?</p>
+      <div className="max-w-md w-full p-8 bg-black/60 rounded-lg text-center backdrop-blur-sm border-2 border-yellow-500">
+        {/* Title with funky font style for comedic effect */}
+        <h1 className="text-6xl font-extrabold mb-2 text-yellow-300" 
+            style={{
+              fontFamily: "'Comic Sans MS', cursive, sans-serif", 
+              textShadow: "3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000",
+              transform: "rotate(-1deg)",
+              letterSpacing: "2px"
+            }}>
+          PISS QUEST
+        </h1>
+        
+        {/* Updated tagline */}
+        <p className="mb-10 text-xl italic text-yellow-100" style={{fontWeight: "bold"}}>
+          Can You Hit the Target After a Few Beers?
+        </p>
         
         <div className="space-y-4">
           <button
@@ -19,44 +32,32 @@ const MainMenu: React.FC = () => {
             onMouseEnter={() => setHoverStart(true)}
             onMouseLeave={() => setHoverStart(false)}
             className={cn(
-              "w-full py-3 px-6 text-xl font-bold rounded-lg transition-all",
+              "w-full py-4 px-6 text-2xl font-bold rounded-lg transition-all",
               "bg-yellow-500 hover:bg-yellow-400 text-black"
             )}
             style={{
               transform: hoverStart ? 'scale(1.05)' : 'scale(1)',
+              boxShadow: "0 0 10px rgba(255,215,0,0.5)"
             }}
           >
-            Start Game
+            START GAME
           </button>
           
           <button
             onClick={() => setGamePhase('character_selection')}
-            onMouseEnter={() => setHoverCustomize(true)}
-            onMouseLeave={() => setHoverCustomize(false)}
+            onMouseEnter={() => setHoverSelect(true)}
+            onMouseLeave={() => setHoverSelect(false)}
             className={cn(
-              "w-full py-3 px-6 text-xl font-bold rounded-lg transition-all",
+              "w-full py-4 px-6 text-2xl font-bold rounded-lg transition-all",
               "bg-blue-500 hover:bg-blue-400 text-white"
             )}
             style={{
-              transform: hoverCustomize ? 'scale(1.05)' : 'scale(1)',
+              transform: hoverSelect ? 'scale(1.05)' : 'scale(1)',
+              boxShadow: "0 0 10px rgba(0,191,255,0.5)"
             }}
           >
-            Customize Character
+            SELECT YOUR TOOL
           </button>
-        </div>
-        
-        <div className="mt-12 text-sm">
-          <h2 className="text-lg font-bold mb-2">How to Play</h2>
-          <ul className="text-left list-disc pl-5 space-y-1">
-            <li>Aim with your mouse</li>
-            <li>Shoot with SPACE or left mouse click</li>
-            <li>Hit the target to score points</li>
-            <li>Bullseye hits score double points</li>
-            <li>Watch for bonus targets!</li>
-            <li>Hitting is harder as you get drunker</li>
-            <li>Press M to mute/unmute sounds</li>
-            <li>Press ESC to return to menu</li>
-          </ul>
         </div>
       </div>
     </div>

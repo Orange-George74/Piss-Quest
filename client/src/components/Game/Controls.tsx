@@ -278,21 +278,23 @@ const Controls: React.FC = () => {
       color = '#FFFF00'; // Yellow for outer ring
     }
     
-    // Style the indicator - with 20% larger font and enhanced visibility
+    // Style the indicator - with improved color scheme and visibility
     scoreIndicator.style.position = 'fixed';
     scoreIndicator.style.left = '50%'; 
     scoreIndicator.style.top = '30%';
     scoreIndicator.style.transform = 'translate(-50%, -50%)';
-    scoreIndicator.style.color = color;
+    // Red color with black outline for more dramatic effect and action feel
+    scoreIndicator.style.color = '#FF0000'; // Bright red regardless of hit type
     scoreIndicator.style.fontSize = '43px'; // 20% larger than original 36px
     scoreIndicator.style.fontWeight = 'bold';
-    scoreIndicator.style.textShadow = '0 0 15px rgba(0,0,0,1), 0 0 5px #FFFFFF'; // Enhanced text shadow for better visibility
+    scoreIndicator.style.textShadow = '3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000'; // Black outline
     scoreIndicator.style.zIndex = '1000';
     scoreIndicator.style.opacity = '1';
-    scoreIndicator.style.transition = 'all 1s ease-out';
+    scoreIndicator.style.transition = 'all 0.7s ease-out';
     scoreIndicator.style.padding = '5px 15px'; // Add padding for better visibility
-    scoreIndicator.style.backgroundColor = 'rgba(0,0,0,0.3)'; // Semi-transparent background
+    scoreIndicator.style.backgroundColor = 'rgba(0,0,0,0.5)'; // Darker semi-transparent background
     scoreIndicator.style.borderRadius = '10px'; // Rounded corners
+    scoreIndicator.style.border = '2px solid black'; // Black border for more contrast
     scoreIndicator.innerText = message;
     
     // Add to DOM
