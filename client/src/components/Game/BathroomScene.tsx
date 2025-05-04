@@ -22,8 +22,8 @@ const BathroomScene: React.FC = () => {
     }
   );
   
-  // Load target texture
-  const targetTexture = useLoader(TextureLoader, '/textures/target.svg');
+  // Removed the non-existent target texture
+  // const targetTexture = useLoader(TextureLoader, '/textures/target.svg');
   
   // Load graffiti textures
   const graffitiTextures = [
