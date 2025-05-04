@@ -129,29 +129,35 @@ const Controls: React.FC = () => {
             // Simple scoring system with 5 levels: 100, 75, 50, 25, 10
             // Matches the same distances as the other hit detection system
             
-            // RED CENTER ZONE (100 points)
-            if (distFromCenter < 0.06) {
+            // RED CENTER ZONE (includes bullseye and red area) - 100 points
+            if (distFromCenter < 0.03) {
               addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
               playSuccess();
               console.log('RED CENTER ZONE HIT! +100 points');
             } 
-            // FIRST BLACK ROUND LINE NEXT TO RED ZONE (75 points)
-            else if (distFromCenter < 0.08) {
+            // YELLOW RING - FIRST BLACK LINE (75 points)
+            else if (distFromCenter < 0.06) {
               addScore(GAME_CONSTANTS.INNER_RING_SCORE);
               playHit();
               console.log('First black line hit! +75 points');
             }
-            // SECOND BLACK ROUND LINE OUTSIDE RED ZONE (50 points)
-            else if (distFromCenter < 0.15) {
+            // BLUE RING - SECOND BLACK LINE (50 points)
+            else if (distFromCenter < 0.11) {
               addScore(GAME_CONSTANTS.MIDDLE_RING_SCORE);
               playHit();
               console.log('Second black line hit! +50 points');
             }
-            // BETWEEN SECOND AND THIRD BLACK LINE (25 points)
-            else if (distFromCenter < 0.18) {
+            // BETWEEN BLUE AND RED OUTER RING (25 points)
+            else if (distFromCenter < 0.15) {
               addScore(GAME_CONSTANTS.OUTER_RING_SCORE);
               playHit();
               console.log('Between 2nd and 3rd line hit! +25 points');
+            }
+            // RED OUTER RING (10 points)
+            else if (distFromCenter < 0.18) {
+              addScore(GAME_CONSTANTS.PAPER_SCORE);
+              playHit();
+              console.log('Outside third black line! +10 points');
             }
             // Paper hit (anywhere else on the urinal - 10 points)
             else {
@@ -226,32 +232,39 @@ const Controls: React.FC = () => {
       // Distance is relative to center in the normalized coordinate system
       
       // RED CENTER ZONE (100 points)
-      if (distanceFromCenter < 0.06) {
+      if (distanceFromCenter < 0.03) {
         hitType = 'bullseye';
         points = GAME_CONSTANTS.BULLSEYE_SCORE;
         playSuccess(); // Bullseye sound
         console.log("RED CENTER ZONE HIT! +100 points");
       } 
-      // FIRST BLACK ROUND LINE NEXT TO RED ZONE (75 points)
-      else if (distanceFromCenter < 0.08) {
+      // YELLOW RING - FIRST BLACK LINE (75 points)
+      else if (distanceFromCenter < 0.06) {
         hitType = 'inner';
         points = GAME_CONSTANTS.INNER_RING_SCORE;
         playHit(); // Regular hit sound
         console.log("First black line hit! +75 points");
       }
-      // SECOND BLACK ROUND LINE OUTSIDE RED ZONE (50 points)
-      else if (distanceFromCenter < 0.15) {
+      // BLUE RING - SECOND BLACK LINE (50 points)
+      else if (distanceFromCenter < 0.11) {
         hitType = 'middle';
         points = GAME_CONSTANTS.MIDDLE_RING_SCORE;
         playHit(); // Regular hit sound
         console.log("Second black line hit! +50 points");
       }
-      // BETWEEN SECOND AND THIRD BLACK LINE (25 points)
-      else if (distanceFromCenter < 0.18) {
+      // BETWEEN BLUE AND RED OUTER RING (25 points)
+      else if (distanceFromCenter < 0.15) {
         hitType = 'outer';
         points = GAME_CONSTANTS.OUTER_RING_SCORE;
         playHit(); // Regular hit sound
         console.log("Between 2nd and 3rd line hit! +25 points");
+      }
+      // RED OUTER RING (10 points)
+      else if (distanceFromCenter < 0.18) {
+        hitType = 'paper';
+        points = GAME_CONSTANTS.PAPER_SCORE;
+        playHit(); // Regular hit sound
+        console.log("Outside third black line! +10 points");
       }
       // Paper hit (anywhere on the target but outside rings - 10 points)
       else {
