@@ -11,15 +11,12 @@ export const CONTROLS = [
 export const GAME_CONSTANTS = {
   TOTAL_SQUIRTS: 7, // Increased to 7 squirts per game as requested
   REFILL_TIME: 5, // seconds
-  MAX_SCORE: 1000,
+  MAX_SCORE: 700, // Maximum possible score (7 squirts × 100 points per bullseye)
   BULLSEYE_SCORE: 100, // Bullseye center score
   INNER_RING_SCORE: 75, // Inner ring score
   MIDDLE_RING_SCORE: 50, // Middle ring score
   OUTER_RING_SCORE: 25, // Outer ring score
   MISS_SCORE: 0, // Miss score (outside target)
-  BONUS_SCORE: 200, // Bonus score
-  BONUS_SPAWN_CHANCE: 0.3, // 30% chance per refill
-  BONUS_DURATION: 3, // seconds
   PROJECTILE_SPEED: 0.5,
   PROJECTILE_SIZE: 0.03,
   PROJECTILE_COLOR: new THREE.Color(0xF9F6EE),

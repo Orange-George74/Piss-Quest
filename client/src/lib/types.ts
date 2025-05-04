@@ -15,9 +15,6 @@ export interface GameState {
   squirtsLeft: number;
   isRefilling: boolean;
   refillProgress: number;
-  bonusActive: boolean;
-  bonusPosition: THREE.Vector2;
-  bonusTimer: number;
   finalScore: number;
   finalTitle: string;
   finalMessage: string;
@@ -30,8 +27,6 @@ export interface GameState {
   startRefill: () => void;
   updateRefill: (delta: number) => void;
   addScore: (points: number) => void;
-  spawnBonus: () => void;
-  updateBonusTimer: (delta: number) => void;
   recordHit: (position: THREE.Vector2, weaponType: WeaponType) => void; // Record a hit on the target
   endGame: () => void;
   resetGame: () => void;

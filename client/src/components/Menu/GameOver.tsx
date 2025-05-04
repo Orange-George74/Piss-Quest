@@ -28,9 +28,8 @@ const GameOver: React.FC = () => {
   const { finalScore, finalTitle, finalMessage, resetGame, startGame } = useGameState();
   const [showRestart, setShowRestart] = useState(false);
   
-  // Calculate score percentage with 1000 as max score
-  const maxPossibleScore = 1000; // Maximum possible score for a perfect game (rather than using GAME_CONSTANTS.MAX_SCORE)
-  const scorePercentage = Math.min(100, (finalScore / maxPossibleScore) * 100);
+  // Calculate score percentage based on MAX_SCORE of 700
+  const scorePercentage = Math.min(100, (finalScore / GAME_CONSTANTS.MAX_SCORE) * 100);
   
   // Show restart button after a delay and hide target
   useEffect(() => {

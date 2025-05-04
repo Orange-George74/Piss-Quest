@@ -55,11 +55,6 @@ export const useGameState = create<GameState>((set, get) => ({
       if (newProgress >= 1) {
         // When refill is complete
         set({ isRefilling: false, refillProgress: 1 });
-        
-        // Chance to spawn a bonus
-        if (Math.random() < GAME_CONSTANTS.BONUS_SPAWN_CHANCE) {
-          get().spawnBonus();
-        }
       } else {
         set({ refillProgress: newProgress });
       }
@@ -69,35 +64,6 @@ export const useGameState = create<GameState>((set, get) => ({
   addScore: (points: number) => {
     const { score } = get();
     set({ score: score + points });
-  },
-  
-  spawnBonus: () => {
-    // Random position for bonus within the target area (normalized -0.8 to 0.8)
-    const x = (Math.random() * 1.6 - 0.8) * 0.8;
-    const y = (Math.random() * 1.6 - 0.8) * 0.8;
-    
-    set({
-      bonusActive: true,
-      bonusPosition: new THREE.Vector2(x, y),
-      bonusTimer: GAME_CONSTANTS.BONUS_DURATION
-    });
-    
-    console.log("Bonus spawned at", x, y);
-  },
-  
-  updateBonusTimer: (delta: number) => {
-    const { bonusActive, bonusTimer } = get();
-    
-    if (bonusActive) {
-      const newTimer = bonusTimer - delta;
-      
-      if (newTimer <= 0) {
-        set({ bonusActive: false, bonusTimer: 0 });
-        console.log("Bonus expired");
-      } else {
-        set({ bonusTimer: newTimer });
-      }
-    }
   },
   
   endGame: () => {
