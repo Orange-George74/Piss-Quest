@@ -98,8 +98,11 @@ const MainMenu: React.FC = () => {
   };
   
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-blue-900 to-blue-950 text-white">
-      <div className="max-w-4xl w-full p-8 bg-black/70 rounded-lg text-center backdrop-blur-sm border-2 border-yellow-500">
+    <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
+      {/* Bathroom background from the game */}
+      <BathroomBackground />
+      
+      <div className="max-w-4xl w-full p-8 bg-black/70 rounded-lg text-center backdrop-blur-sm border-2 border-yellow-500 z-10">
         {/* Title with funky font style for comedic effect */}
         <h1 className="text-6xl font-extrabold mb-2 text-yellow-300" 
             style={{

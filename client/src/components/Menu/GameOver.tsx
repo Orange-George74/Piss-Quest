@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useGameState } from '../../lib/stores/useGameState';
 import { GAME_CONSTANTS } from '../../lib/constants';
 import { cn } from '../../lib/utils';
+import BathroomBackground from './BathroomBackground';
 
 // Hide the target container when game over is shown
 const hideTargetContainer = () => {
@@ -48,12 +49,15 @@ const GameOver: React.FC = () => {
   }, []);
   
   return (
-    <div className="absolute inset-0 flex items-center justify-center bg-black/70 text-white z-50">
+    <div className="absolute inset-0 flex items-center justify-center text-white z-50">
+      {/* Bathroom background from the game */}
+      <BathroomBackground />
+      
       <motion.div 
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.5 }}
-        className="max-w-lg w-full p-8 bg-gradient-to-b from-blue-900 to-blue-800 rounded-lg text-center"
+        className="max-w-lg w-full p-8 bg-black/90 backdrop-blur-sm rounded-lg text-center z-10"
       >
         <h1 className="text-4xl font-bold mb-2">Game Over!</h1>
         
