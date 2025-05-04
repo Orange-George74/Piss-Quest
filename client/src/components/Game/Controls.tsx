@@ -244,6 +244,13 @@ const Controls: React.FC = () => {
     // This ensures the player has limited shots even if they miss the target
     decrementSquirt();
     
+    // Add points to score if we hit the target
+    if (isInsideTarget && points > 0) {
+      // Add points to the score
+      addScore(points);
+      console.log(`Added ${points} points to score for a ${hitType} hit`);
+    }
+    
     // Show a simple score indicator without funny comments during gameplay
     const scoreIndicator = document.createElement('div');
     scoreIndicator.className = 'score-indicator';
@@ -271,18 +278,21 @@ const Controls: React.FC = () => {
       color = '#FFFF00'; // Yellow for outer ring
     }
     
-    // Style the indicator
+    // Style the indicator - with 20% larger font and enhanced visibility
     scoreIndicator.style.position = 'fixed';
     scoreIndicator.style.left = '50%'; 
     scoreIndicator.style.top = '30%';
     scoreIndicator.style.transform = 'translate(-50%, -50%)';
     scoreIndicator.style.color = color;
-    scoreIndicator.style.fontSize = '36px';
+    scoreIndicator.style.fontSize = '43px'; // 20% larger than original 36px
     scoreIndicator.style.fontWeight = 'bold';
-    scoreIndicator.style.textShadow = '0 0 10px rgba(0,0,0,0.8)';
+    scoreIndicator.style.textShadow = '0 0 15px rgba(0,0,0,1), 0 0 5px #FFFFFF'; // Enhanced text shadow for better visibility
     scoreIndicator.style.zIndex = '1000';
     scoreIndicator.style.opacity = '1';
     scoreIndicator.style.transition = 'all 1s ease-out';
+    scoreIndicator.style.padding = '5px 15px'; // Add padding for better visibility
+    scoreIndicator.style.backgroundColor = 'rgba(0,0,0,0.3)'; // Semi-transparent background
+    scoreIndicator.style.borderRadius = '10px'; // Rounded corners
     scoreIndicator.innerText = message;
     
     // Add to DOM
