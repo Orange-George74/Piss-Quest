@@ -28,7 +28,7 @@ const GameOver: React.FC = () => {
   const { finalScore, finalTitle, finalMessage, resetGame, startGame } = useGameState();
   const [showRestart, setShowRestart] = useState(false);
   
-  // Ensure the displayed score is always the correct final score
+  // Calculate score percentage
   const scorePercentage = Math.min(100, (finalScore / GAME_CONSTANTS.MAX_SCORE) * 100);
   
   // Show restart button after a delay and hide target

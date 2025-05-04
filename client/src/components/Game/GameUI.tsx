@@ -250,11 +250,11 @@ const GameUI: React.FC = () => {
         </div>
       </div>
       
-      {/* Refill indicator - moved higher to not overlap with target */}
+      {/* Refill indicator - improved visibility */}
       {isRefilling && (
         <div style={{
           position: 'absolute',
-          top: '30%', // Moved up from 50% to 30%
+          top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
           display: 'flex',
@@ -265,8 +265,7 @@ const GameUI: React.FC = () => {
           padding: '20px 30px',
           borderRadius: '15px',
           boxShadow: '0 0 25px rgba(0, 0, 0, 0.8)',
-          border: '2px solid #FFD700',
-          zIndex: '500' // Added higher z-index to ensure visibility
+          border: '2px solid #FFD700'
         }}>
           <div style={{
             color: '#FFFFFF',
