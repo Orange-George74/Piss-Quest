@@ -164,9 +164,36 @@ const BathroomScene: React.FC = () => {
         
         {/* Beer bottles - showing the "after a few beers" theme */}
         
-        {/* Standing beer bottle */}
+        {/* Standing beer bottles - row of bottles */}
         <mesh position={[-1.1, -0.45, -0.2]} rotation={[0, 0.2, 0]}>
-          <planeGeometry args={[0.25, 0.5]} />
+          <planeGeometry args={[0.125, 0.25]} />
+          <meshBasicMaterial 
+            map={beerTextures[0]} 
+            transparent={true}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+        
+        <mesh position={[-0.8, -0.45, -0.25]} rotation={[0, 0.1, 0]}>
+          <planeGeometry args={[0.125, 0.25]} />
+          <meshBasicMaterial 
+            map={beerTextures[0]} 
+            transparent={true}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+        
+        <mesh position={[-0.5, -0.45, -0.3]} rotation={[0, -0.1, 0]}>
+          <planeGeometry args={[0.125, 0.25]} />
+          <meshBasicMaterial 
+            map={beerTextures[0]} 
+            transparent={true}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+        
+        <mesh position={[-0.2, -0.45, -0.28]} rotation={[0, 0.15, 0]}>
+          <planeGeometry args={[0.125, 0.25]} />
           <meshBasicMaterial 
             map={beerTextures[0]} 
             transparent={true}
@@ -176,7 +203,7 @@ const BathroomScene: React.FC = () => {
         
         {/* Fallen over beer bottle */}
         <mesh position={[-0.7, -0.5, -0.5]} rotation={[0, -0.3, Math.PI/2]}>
-          <planeGeometry args={[0.25, 0.5]} />
+          <planeGeometry args={[0.125, 0.25]} />
           <meshBasicMaterial 
             map={beerTextures[1]} 
             transparent={true}
@@ -186,7 +213,7 @@ const BathroomScene: React.FC = () => {
         
         {/* Spilled beer bottle */}
         <mesh position={[1.2, -0.48, -0.35]} rotation={[0, 0.5, Math.PI/2 + 0.2]}>
-          <planeGeometry args={[0.35, 0.6]} />
+          <planeGeometry args={[0.15, 0.3]} />
           <meshBasicMaterial 
             map={beerTextures[2]} 
             transparent={true}
