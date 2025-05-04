@@ -57,10 +57,27 @@ const MainMenu: React.FC = () => {
       case 'grenade_launcher':
         return (
           <div className="relative w-full h-full flex items-center justify-center">
+            <div 
+              style={{
+                position: 'absolute',
+                top: '0',
+                left: '0',
+                width: '100%',
+                height: '100%',
+                background: 'radial-gradient(circle, rgba(100,100,100,0.3) 0%, rgba(0,0,0,0) 70%)',
+                filter: 'blur(5px)',
+                transform: 'scale(1.2)',
+                zIndex: 0
+              }}
+            />
             <img 
               src="/images/weapons/grenade-launcher.png" 
               alt="The Grenade Launcher"
-              className="h-full object-contain"
+              className="h-full object-contain relative z-10"
+              style={{
+                filter: 'drop-shadow(0 0 5px rgba(255,255,255,0.5))',
+                transform: 'perspective(500px) rotateY(15deg)',
+              }}
             />
           </div>
         );
@@ -124,13 +141,23 @@ const MainMenu: React.FC = () => {
               style={{
                 border: selectedWeaponType === weapon.id ? '2px solid #FFD700' : '1px solid #444',
                 boxShadow: selectedWeaponType === weapon.id ? '0 0 15px rgba(255,215,0,0.5)' : 'none',
+                // Special background for the grenade launcher to make it more visible
+                background: weapon.id === 'grenade_launcher' 
+                  ? 'linear-gradient(145deg, rgba(25,25,25,1) 0%, rgba(0,0,0,1) 100%)' 
+                  : '',
               }}
             >
               {/* Image container */}
               <div 
-                className="w-24 h-24 mb-2 flex items-center justify-center bg-black/40 rounded-lg"
+                className="w-24 h-24 mb-2 flex items-center justify-center rounded-lg"
                 style={{
                   overflow: 'hidden',
+                  background: weapon.id === 'grenade_launcher' 
+                    ? 'radial-gradient(circle, rgba(40,40,40,1) 0%, rgba(0,0,0,1) 100%)' 
+                    : 'rgba(0,0,0,0.4)',
+                  boxShadow: weapon.id === 'grenade_launcher'
+                    ? 'inset 0 0 10px rgba(100,100,100,0.5)'
+                    : 'none'
                 }}
               >
                 <div className="w-20 h-20 relative">
@@ -139,36 +166,96 @@ const MainMenu: React.FC = () => {
               </div>
               
               {/* Weapon name styled like the reference */}
-              <div className="text-lg font-bold text-center" style={{ color: selectedWeaponType === weapon.id ? '#FFD700' : 'white' }}>
+              <div 
+                className="text-lg font-bold text-center" 
+                style={{ 
+                  color: selectedWeaponType === weapon.id ? '#FFD700' : 'white',
+                  textShadow: weapon.id === 'grenade_launcher' ? '0 0 8px rgba(255,255,255,0.5)' : 'none'
+                }}
+              >
                 {weapon.name}
               </div>
               
               {/* Weapon stats visualized as bars */}
               <div className="w-full mt-2">
                 <div className="flex items-center mb-1">
-                  <span className="text-xs w-16 text-left">Power:</span>
-                  <div className="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+                  <span 
+                    className="text-xs w-16 text-left"
+                    style={{
+                      color: weapon.id === 'grenade_launcher' ? '#FFF' : '',
+                      fontWeight: weapon.id === 'grenade_launcher' ? 'bold' : ''
+                    }}
+                  >
+                    Power:
+                  </span>
+                  <div 
+                    className="flex-1 h-2 rounded-full overflow-hidden"
+                    style={{
+                      background: weapon.id === 'grenade_launcher' 
+                        ? 'rgba(50,50,50,0.8)' 
+                        : 'rgba(55,65,81,1)' // gray-800
+                    }}
+                  >
                     <div 
                       className="h-full bg-red-500" 
-                      style={{ width: `${weapon.stats.power * 10}%` }}
+                      style={{ 
+                        width: `${weapon.stats.power * 10}%`,
+                        boxShadow: weapon.id === 'grenade_launcher' ? '0 0 5px rgba(255,0,0,0.8)' : 'none'
+                      }}
                     ></div>
                   </div>
                 </div>
                 <div className="flex items-center mb-1">
-                  <span className="text-xs w-16 text-left">Accuracy:</span>
-                  <div className="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+                  <span 
+                    className="text-xs w-16 text-left"
+                    style={{
+                      color: weapon.id === 'grenade_launcher' ? '#FFF' : '',
+                      fontWeight: weapon.id === 'grenade_launcher' ? 'bold' : ''
+                    }}
+                  >
+                    Accuracy:
+                  </span>
+                  <div 
+                    className="flex-1 h-2 rounded-full overflow-hidden"
+                    style={{
+                      background: weapon.id === 'grenade_launcher' 
+                        ? 'rgba(50,50,50,0.8)' 
+                        : 'rgba(55,65,81,1)' // gray-800
+                    }}
+                  >
                     <div 
                       className="h-full bg-blue-500" 
-                      style={{ width: `${weapon.stats.accuracy * 10}%` }}
+                      style={{ 
+                        width: `${weapon.stats.accuracy * 10}%`,
+                        boxShadow: weapon.id === 'grenade_launcher' ? '0 0 5px rgba(0,0,255,0.8)' : 'none'
+                      }}
                     ></div>
                   </div>
                 </div>
                 <div className="flex items-center">
-                  <span className="text-xs w-16 text-left">Capacity:</span>
-                  <div className="flex-1 bg-gray-800 h-2 rounded-full overflow-hidden">
+                  <span 
+                    className="text-xs w-16 text-left"
+                    style={{
+                      color: weapon.id === 'grenade_launcher' ? '#FFF' : '',
+                      fontWeight: weapon.id === 'grenade_launcher' ? 'bold' : ''
+                    }}
+                  >
+                    Capacity:
+                  </span>
+                  <div 
+                    className="flex-1 h-2 rounded-full overflow-hidden"
+                    style={{
+                      background: weapon.id === 'grenade_launcher' 
+                        ? 'rgba(50,50,50,0.8)' 
+                        : 'rgba(55,65,81,1)' // gray-800
+                    }}
+                  >
                     <div 
                       className="h-full bg-green-500" 
-                      style={{ width: `${weapon.stats.capacity * 10}%` }}
+                      style={{ 
+                        width: `${weapon.stats.capacity * 10}%`,
+                        boxShadow: weapon.id === 'grenade_launcher' ? '0 0 5px rgba(0,255,0,0.8)' : 'none'
+                      }}
                     ></div>
                   </div>
                 </div>
