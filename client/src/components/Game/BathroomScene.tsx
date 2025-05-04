@@ -184,9 +184,9 @@ const BathroomScene: React.FC = () => {
           />
         </mesh>
         
-        {/* Graffiti 2 - "MACHINE GUN ZOEY" - moved to right side of screen for visibility */}
-        <mesh position={[0.7, 0.1, -0.78]} rotation={[0, 0, 0]}>
-          <planeGeometry args={[0.25, 0.12]} /> {/* Larger size for visibility */}
+        {/* Graffiti 2 - "MACHINE GUN ZOEY" - moved higher between SCORE window and 4.png */}
+        <mesh position={[0.8, 0.6, -0.78]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.25, 0.12]} />
           <meshBasicMaterial 
             map={graffitiTextures[1]} 
             transparent={true} 
@@ -195,9 +195,9 @@ const BathroomScene: React.FC = () => {
           />
         </mesh>
         
-        {/* Graffiti 3 - "WTF AM I DOING..." - repositioned to top of screen */}
-        <mesh position={[0, 0.5, -0.78]} rotation={[0, 0, 0]}>
-          <planeGeometry args={[0.28, 0.16]} /> {/* Larger size for visibility */}
+        {/* Graffiti 3 - "WTF AM I DOING..." - same height as SCORE window but above urinal */}
+        <mesh position={[0, 0.2, -0.78]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.28, 0.16]} />
           <meshBasicMaterial 
             map={graffitiTextures[2]} 
             transparent={true} 
@@ -206,9 +206,9 @@ const BathroomScene: React.FC = () => {
           />
         </mesh>
         
-        {/* Graffiti 4 - "Smile" - keeping in position but double size as requested */}
+        {/* Graffiti 4 - "Smile" - 20% larger as requested */}
         <mesh position={[0.5, 0.4, -0.78]} rotation={[0, 0, 0]}>
-          <planeGeometry args={[0.24, 0.24]} /> {/* Double size as requested */}
+          <planeGeometry args={[0.288, 0.288]} /> {/* Increased by 20% from 0.24 */}
           <meshBasicMaterial 
             map={graffitiTextures[3]} 
             transparent={true} 
@@ -228,9 +228,9 @@ const BathroomScene: React.FC = () => {
           />
         </mesh>
         
-        {/* Graffiti 6 - "MY HARDEST HIT" - moved to bottom right, more visible */}
-        <mesh position={[0.5, -0.35, -0.78]} rotation={[0, 0, 0]}>
-          <planeGeometry args={[0.24, 0.16]} /> {/* Larger size for visibility */}
+        {/* Graffiti 6 - "MY HARDEST HIT" - moved to top left corner as requested */}
+        <mesh position={[-0.7, 0.6, -0.78]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.24, 0.16]} />
           <meshBasicMaterial 
             map={graffitiTextures[5]} 
             transparent={true} 
