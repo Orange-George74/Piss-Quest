@@ -191,7 +191,7 @@ const GameUI: React.FC = () => {
           }}
           style={{
             position: 'absolute',
-            bottom: '150px',
+            bottom: '60px',
             right: '20px',
             width: '120px',
             height: '60px',
