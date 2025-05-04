@@ -1,9 +1,8 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useGameState } from '../../lib/stores/useGameState';
 import { usePlayerState } from '../../lib/stores/usePlayerState';
 import { GAME_CONSTANTS, CHARACTER_OPTIONS } from '../../lib/constants';
 import { WeaponType } from '../../lib/types';
-import * as THREE from 'three';
 
 // Component for rendering the 2D weapon display
 const WeaponDisplay: React.FC = () => {
@@ -132,8 +131,7 @@ const WeaponDisplay: React.FC = () => {
 
 const GameUI: React.FC = () => {
   const { 
-    score, squirtsLeft, refillProgress, isRefilling, gamePhase,
-    bonusActive, bonusPosition, bonusTimer
+    score, squirtsLeft, refillProgress, isRefilling, gamePhase
   } = useGameState();
   
   return (
@@ -371,46 +369,6 @@ const GameUI: React.FC = () => {
           height: '3px',
           backgroundColor: 'black'
         }}></div>
-        
-        {/* Bonus target that appears occasionally */}
-        {bonusActive && (
-          <div
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              width: '40px',
-              height: '40px',
-              borderRadius: '50%',
-              backgroundColor: 'rgba(255, 215, 0, 0.8)', // Semi-transparent gold
-              border: '2px solid #FFA500', // Orange border
-              boxShadow: '0 0 20px 10px rgba(255, 215, 0, 0.7), inset 0 0 15px rgba(255, 255, 255, 0.8)',
-              animation: 'pulse 0.7s infinite alternate', // Pulsing animation
-              zIndex: 102, // Above other target elements
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              // Add CSS variables for the animation transform
-              '--x': `${bonusPosition.x * 125}px`,
-              '--y': `${bonusPosition.y * 125}px`,
-              transform: 'translate(var(--x), var(--y))',
-              // Add visual indication of timer
-              backgroundImage: `conic-gradient(transparent ${(1 - bonusTimer/GAME_CONSTANTS.BONUS_DURATION) * 360}deg, rgba(255, 255, 255, 0.3) 0)`,
-            } as React.CSSProperties}
-          >
-            <div
-              style={{
-                fontSize: '16px',
-                fontWeight: 'bold',
-                color: 'white',
-                textShadow: '0 0 5px black, 0 0 10px black',
-                transform: 'rotate(-10deg)',
-              }}
-            >
-              +200
-            </div>
-          </div>
-        )}
       </div>
       
       {/* Dynamic crosshair that follows weapon sway */}

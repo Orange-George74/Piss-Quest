@@ -125,57 +125,24 @@ const Controls: React.FC = () => {
               Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.65, 2) + Math.pow(newPos.z + 1.32, 2)
             );
             
-            // Convert the position to normalized target coordinates (between -1 and 1)
-            const targetX = (newPos.x) / 0.3; // TARGET_SIZE is 0.3
-            const targetY = (newPos.y - 0.65) / 0.3;
-            const distanceFromCenter = Math.sqrt(targetX * targetX + targetY * targetY);
-            
-            // Record hit position for splash effect (normalized -1 to 1 coordinates)
-            recordHit(new THREE.Vector2(targetX, targetY), weaponType);
-            
-            // Bonus hit detection - check if active bonus was hit
-            if (bonusActive) {
-              // Convert 3D world coordinates to match the 2D bonus position
-              const bonusDistX = Math.abs(targetX - bonusPosition.x);
-              const bonusDistY = Math.abs(targetY - bonusPosition.y);
-              const bonusHit = bonusDistX < 0.3 && bonusDistY < 0.3;
-              
-              if (bonusHit) {
-                addScore(GAME_CONSTANTS.BONUS_SCORE);
-                playSuccess();
-                console.log('Bonus target hit! +200 points');
-                return { ...proj, remove: true };
-              }
-            }
-            
-            // Bullseye hit (center red dot)
-            if (distanceFromCenter < 0.2) {
+            // Bullseye hit (center white dot)
+            if (distFromCenter < 0.05) {
               addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
               playSuccess();
-              console.log('Bullseye hit! +100 points');
+              console.log('Bullseye hit!');
             } 
-            // Inner ring hit
-            else if (distanceFromCenter < 0.4) {
-              addScore(GAME_CONSTANTS.INNER_RING_SCORE);
-              playHit();
-              console.log('Inner ring hit! +75 points');
-            }
-            // Middle ring hit
-            else if (distanceFromCenter < 0.6) {
-              addScore(GAME_CONSTANTS.MIDDLE_RING_SCORE);
-              playHit();
-              console.log('Middle ring hit! +50 points');
-            }
-            // Outer ring hit
-            else if (distanceFromCenter < 0.9) {
-              addScore(GAME_CONSTANTS.OUTER_RING_SCORE);
-              playHit();
-              console.log('Outer ring hit! +25 points');
-            }
-            // Miss (still hit the urinal)
+            // Bonus hit
+            else if (bonusActive && Math.abs(newPos.x - bonusPosition.x) < 0.1 && 
+                     Math.abs(newPos.y - bonusPosition.y) < 0.1) {
+              addScore(GAME_CONSTANTS.BONUS_SCORE);
+              playSuccess();
+              console.log('Bonus target hit!');
+            } 
+            // Regular hit (anywhere on the urinal)
             else {
+              addScore(GAME_CONSTANTS.OUTER_RING_SCORE); // Using outer ring score
               playHit();
-              console.log('Miss! +0 points');
+              console.log('Target hit!');
             }
             
             // Remove this projectile on any hit
@@ -237,105 +204,6 @@ const Controls: React.FC = () => {
     
     // Only score points if we hit inside the target
     if (isInsideTarget) {
-      // Check for bonus target hit first
-      if (bonusActive) {
-        // Get the crosshair position in normalized coordinates
-        const targetContainer = document.querySelector('.target-container');
-        if (targetContainer) {
-          const targetRect = targetContainer.getBoundingClientRect();
-          
-          // Calculate relative position within the target (0,0 is center)
-          const targetCenterX = targetRect.left + targetRect.width / 2;
-          const targetCenterY = targetRect.top + targetRect.height / 2;
-          
-          // Calculate click position relative to target center
-          const clickX = crosshairRect.left + crosshairRect.width / 2 - targetCenterX;
-          const clickY = crosshairRect.top + crosshairRect.height / 2 - targetCenterY;
-          
-          // Normalize to -1 to 1 range
-          const normalizedClickX = clickX / (targetRect.width / 2);
-          const normalizedClickY = clickY / (targetRect.height / 2);
-          
-          // Get bonus target position (which is in normalized -0.8 to 0.8 range)
-          // Calculate distance to bonus target
-          const bonusDistX = Math.abs(normalizedClickX - bonusPosition.x);
-          const bonusDistY = Math.abs(normalizedClickY - bonusPosition.y);
-          
-          // Check if hit is within bonus target radius (0.3 is the detection radius)
-          if (bonusDistX < 0.3 && bonusDistY < 0.3) {
-            hitType = 'bonus';
-            points = GAME_CONSTANTS.BONUS_SCORE; // 200 points
-            playSuccess(); // Success sound
-            console.log('BONUS TARGET HIT! +200 points');
-            // Record the hit with the bonus location
-            recordHit(new THREE.Vector2(bonusPosition.x, bonusPosition.y), weaponType);
-            
-            // Add special score display for bonus
-            const bonusScoreIndicator = document.createElement('div');
-            bonusScoreIndicator.style.position = 'fixed';
-            bonusScoreIndicator.style.left = '50%'; 
-            bonusScoreIndicator.style.top = '30%';
-            bonusScoreIndicator.style.transform = 'translate(-50%, -50%)';
-            bonusScoreIndicator.style.color = '#FFD700'; // Gold color for bonus
-            bonusScoreIndicator.style.fontSize = '60px'; // Extra large for bonus
-            bonusScoreIndicator.style.fontWeight = 'bold';
-            bonusScoreIndicator.style.textShadow = '3px 3px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000'; // Black outline
-            bonusScoreIndicator.style.zIndex = '1000';
-            bonusScoreIndicator.style.opacity = '1';
-            bonusScoreIndicator.style.transition = 'all 0.9s ease-out';
-            bonusScoreIndicator.style.padding = '10px 20px'; // Add padding for better visibility
-            bonusScoreIndicator.style.backgroundColor = 'rgba(0,0,0,0.7)'; // Darker semi-transparent background
-            bonusScoreIndicator.style.borderRadius = '15px'; // Rounded corners
-            bonusScoreIndicator.style.border = '3px solid #FFA500'; // Orange border
-            bonusScoreIndicator.innerText = `BONUS! +${points}`;
-            
-            // Add to DOM
-            document.body.appendChild(bonusScoreIndicator);
-            
-            // Animate and remove
-            setTimeout(() => {
-              bonusScoreIndicator.style.opacity = '0';
-              bonusScoreIndicator.style.transform = 'translate(-50%, -150px) scale(1.2)';
-              setTimeout(() => {
-                bonusScoreIndicator.remove();
-              }, 1000);
-            }, 800);
-            
-            // Add points and decrement squirt
-            addScore(points);
-            decrementSquirt();
-            
-            // Create a splash at the bonus location
-            // Convert normalized bonus position to viewport coordinates
-            const viewportX = ((bonusPosition.x + 1) / 2) * targetRect.width + targetCenterX;
-            const viewportY = ((bonusPosition.y + 1) / 2) * targetRect.height + targetCenterY;
-            
-            // Create a special gold splash for bonus hits
-            const splash = document.createElement('div');
-            splash.className = 'splash bonus-splash';
-            
-            // Style for the bonus splash
-            splash.style.position = 'fixed';
-            splash.style.left = `${viewportX}px`;
-            splash.style.top = `${viewportY}px`;
-            splash.style.width = '60px'; // Larger splash for bonus
-            splash.style.height = '60px';
-            splash.style.borderRadius = '50%';
-            splash.style.backgroundColor = '#FFD700'; // Gold color for bonus
-            splash.style.transform = 'translate(-50%, -50%)';
-            splash.style.opacity = '1';
-            splash.style.zIndex = '200';
-            splash.style.boxShadow = '0 0 30px #FFD700, 0 0 15px #FFA500'; // Strong gold glow
-            splash.style.border = '2px solid #FFA500'; // Orange border
-            
-            // Add to body
-            document.body.appendChild(splash);
-            
-            return;
-          }
-        }
-      }
-      
       // Bullseye hit (center red circle)
       if (distanceFromCenter < 0.1) {
         hitType = 'bullseye';
