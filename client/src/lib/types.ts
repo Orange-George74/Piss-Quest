@@ -67,6 +67,5 @@ export interface Projectile {
 export interface HitResult {
   hit: boolean;
   isBullseye: boolean;
-  isBonus: boolean;
   position?: THREE.Vector3;
 }

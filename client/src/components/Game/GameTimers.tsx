@@ -5,7 +5,7 @@ import { useGameState } from '../../lib/stores/useGameState';
 // This component handles the game timers
 const GameTimers: React.FC = () => {
   const { 
-    updateRefill, updateBonusTimer, gamePhase
+    updateRefill, gamePhase
   } = useGameState();
   
   // Update timers
@@ -14,9 +14,6 @@ const GameTimers: React.FC = () => {
     
     // Update refill timer
     updateRefill(delta);
-    
-    // Update bonus timer
-    updateBonusTimer(delta);
   });
   
   // This is a logic-only component, no visual elements needed

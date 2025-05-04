@@ -9,9 +9,6 @@ export const useGameState = create<GameState>((set, get) => ({
   squirtsLeft: GAME_CONSTANTS.TOTAL_SQUIRTS,
   isRefilling: false,
   refillProgress: 1, // Start full
-  bonusActive: false,
-  bonusPosition: new THREE.Vector2(0, 0),
-  bonusTimer: 0,
   finalScore: 0,
   finalTitle: '',
   finalMessage: '',
@@ -23,7 +20,6 @@ export const useGameState = create<GameState>((set, get) => ({
     squirtsLeft: GAME_CONSTANTS.TOTAL_SQUIRTS,
     isRefilling: false,
     refillProgress: 1,
-    bonusActive: false,
     hitSplashes: []
   }),
   
@@ -194,7 +190,6 @@ export const useGameState = create<GameState>((set, get) => ({
       squirtsLeft: GAME_CONSTANTS.TOTAL_SQUIRTS,
       isRefilling: false,
       refillProgress: 1,
-      bonusActive: false,
       finalScore: 0,
       finalTitle: '',
       finalMessage: '',

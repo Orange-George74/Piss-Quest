@@ -23,9 +23,7 @@ const Controls: React.FC = () => {
   const { 
     decrementSquirt, 
     addScore, 
-    isRefilling, 
-    bonusActive, 
-    bonusPosition,
+    isRefilling,
     recordHit,
     gamePhase
   } = useGameState();
@@ -130,13 +128,6 @@ const Controls: React.FC = () => {
               addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
               playSuccess();
               console.log('Bullseye hit!');
-            } 
-            // Bonus hit
-            else if (bonusActive && Math.abs(newPos.x - bonusPosition.x) < 0.1 && 
-                     Math.abs(newPos.y - bonusPosition.y) < 0.1) {
-              addScore(GAME_CONSTANTS.BONUS_SCORE);
-              playSuccess();
-              console.log('Bonus target hit!');
             } 
             // Regular hit (anywhere on the urinal)
             else {
