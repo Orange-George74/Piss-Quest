@@ -50,20 +50,35 @@ export const usePlayerState = create<PlayerState>((set, get) => ({
     const rawCrosshairX = Math.sin(time * 0.7) * swayAmount * 250; 
     const rawCrosshairY = Math.cos(time * 0.9) * swayAmount * 250;
     
+    // Get viewport dimensions for strict constraining to screen bounds
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+    
+    // Calculate max allowed movement to keep crosshair fully on screen
+    // Note: 40px is crosshair size (accounting for a 40x40px crosshair element)
+    const maxScreenX = (viewportWidth / 2) - 40; 
+    const maxScreenY = (viewportHeight / 2) - 40;
+    
+    // We'll use the smaller of the screen-based or target-based constraints
+    let maxX = maxScreenX;
+    let maxY = maxScreenY;
+    
     // Find the target element to limit movement to its vicinity
     const targetElement = document.querySelector('.target-container');
-    let maxX = 300; // Default max distance in pixels
-    let maxY = 300;
     
-    // If we have the target element, use its size to determine boundaries
+    // If we have the target element, use its size as an additional constraint
     if (targetElement instanceof HTMLElement) {
       const rect = targetElement.getBoundingClientRect();
-      // Set max offsets to 2x the target width/height
-      maxX = rect.width * 1.2;
-      maxY = rect.height * 1.2;
+      // Set target-based offsets to 1.5x the target width/height
+      const targetMaxX = rect.width * 1.5;
+      const targetMaxY = rect.height * 1.5;
+      
+      // Use whichever constraint is smaller (screen edge or target vicinity)
+      maxX = Math.min(maxScreenX, targetMaxX);
+      maxY = Math.min(maxScreenY, targetMaxY);
     }
     
-    // Constrain the crosshair movement to reasonable bounds
+    // Constrain the crosshair movement to stay on screen
     const crosshairX = Math.max(-maxX, Math.min(maxX, rawCrosshairX));
     const crosshairY = Math.max(-maxY, Math.min(maxY, rawCrosshairY));
     

@@ -4,6 +4,22 @@ import { useGameState } from '../../lib/stores/useGameState';
 import { GAME_CONSTANTS } from '../../lib/constants';
 import { cn } from '../../lib/utils';
 
+// Hide the target container when game over is shown
+const hideTargetContainer = () => {
+  const targetContainer = document.querySelector('.target-container');
+  if (targetContainer) {
+    targetContainer.classList.add('hidden');
+  }
+};
+
+// Show the target container when going back to the game
+const showTargetContainer = () => {
+  const targetContainer = document.querySelector('.target-container');
+  if (targetContainer) {
+    targetContainer.classList.remove('hidden');
+  }
+};
+
 const GameOver: React.FC = () => {
   const { finalScore, finalTitle, finalMessage, resetGame, startGame } = useGameState();
   const [showRestart, setShowRestart] = useState(false);
@@ -11,13 +27,20 @@ const GameOver: React.FC = () => {
   // Calculate score percentage
   const scorePercentage = Math.min(100, (finalScore / GAME_CONSTANTS.MAX_SCORE) * 100);
   
-  // Show restart button after a delay
+  // Show restart button after a delay and hide target
   useEffect(() => {
+    // Hide the target container when game over screen is shown
+    hideTargetContainer();
+    
     const timer = setTimeout(() => {
       setShowRestart(true);
     }, 2000);
     
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      // Show the target container again when game over component unmounts
+      showTargetContainer();
+    };
   }, []);
   
   return (
