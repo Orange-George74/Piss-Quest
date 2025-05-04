@@ -7,16 +7,20 @@ import { cn } from '../../lib/utils';
 // Hide the target container when game over is shown
 const hideTargetContainer = () => {
   const targetContainer = document.querySelector('.target-container');
-  if (targetContainer) {
-    targetContainer.classList.add('hidden');
+  if (targetContainer && targetContainer instanceof HTMLElement) {
+    // Use display:none to completely hide it instead of using a class
+    targetContainer.style.display = 'none';
+    console.log('Target container hidden for game over screen');
   }
 };
 
 // Show the target container when going back to the game
 const showTargetContainer = () => {
   const targetContainer = document.querySelector('.target-container');
-  if (targetContainer) {
-    targetContainer.classList.remove('hidden');
+  if (targetContainer && targetContainer instanceof HTMLElement) {
+    // Restore the display property
+    targetContainer.style.display = ''; 
+    console.log('Target container visibility restored');
   }
 };
 

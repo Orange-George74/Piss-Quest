@@ -9,7 +9,7 @@ export const CONTROLS = [
 
 // Game constants
 export const GAME_CONSTANTS = {
-  TOTAL_SQUIRTS: 5, // Reduced to just 5 squirts per game for simplicity
+  TOTAL_SQUIRTS: 7, // Increased to 7 squirts per game as requested
   REFILL_TIME: 5, // seconds
   MAX_SCORE: 1000,
   BULLSEYE_SCORE: 100, // Bullseye center score
