@@ -174,8 +174,8 @@ const BathroomScene: React.FC = () => {
         {/* Graffiti on walls - following specific placement instructions */}
         
         {/* Graffiti 1 - "INTERN WAS HERE" orange splash - larger and in top left corner */}
-        <mesh position={[-0.6, 0.4, -0.78]} rotation={[0, 0, -0.05]}>
-          <planeGeometry args={[0.3, 0.2]} /> {/* Double size as requested */}
+        <mesh position={[-0.57, 0.5, -0.78]} rotation={[0, 0, -0.05]}>
+          <planeGeometry args={[0.33, 0.2]} /> {/* Double size as requested */}
           <meshBasicMaterial 
             map={graffitiTextures[0]} 
             transparent={true} 
@@ -185,8 +185,8 @@ const BathroomScene: React.FC = () => {
         </mesh>
         
         {/* Graffiti 2 - "MACHINE GUN ZOEY" - ULTRA VISIBLE with white tint */}
-        <mesh position={[0.65, 0.65, -0.75]} rotation={[0, 0, 0.05]}>
-          <planeGeometry args={[0.60, 0.30]} /> {/* Much larger for visibility */}
+        <mesh position={[0.55, 0.650, -0.75]} rotation={[0, 0, 0.05]}>
+          <planeGeometry args={[0.20, 0.10]} /> {/* Much larger for visibility */}
           <meshBasicMaterial 
             map={graffitiTextures[1]} 
             transparent={true} 
@@ -198,8 +198,8 @@ const BathroomScene: React.FC = () => {
         </mesh>
         
         {/* Graffiti 3 - "WTF AM I DOING..." - ULTRA VISIBLE */}
-        <mesh position={[0, 0.35, -0.75]} rotation={[0, 0, 0]}>
-          <planeGeometry args={[0.8, 0.5]} /> {/* MUCH larger for visibility */}
+        <mesh position={[0.03, 0.9, -0.75]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.3, 0.15]} /> {/* MUCH larger for visibility */}
           <meshBasicMaterial 
             map={graffitiTextures[2]} 
             transparent={true} 
@@ -211,8 +211,8 @@ const BathroomScene: React.FC = () => {
         </mesh>
         
         {/* Graffiti 4 - "Smile" - 20% larger as requested */}
-        <mesh position={[0.5, 0.4, -0.78]} rotation={[0, 0, 0]}>
-          <planeGeometry args={[0.288, 0.288]} /> {/* Increased by 20% from 0.24 */}
+        <mesh position={[-0.5, 0.1, -0.78]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.253, 0.253]} /> {/* Increased by 20% from 0.24 */}
           <meshBasicMaterial 
             map={graffitiTextures[3]} 
             transparent={true} 
@@ -222,7 +222,7 @@ const BathroomScene: React.FC = () => {
         </mesh>
         
         {/* Graffiti 5 - "G74" - keeping this one the same as it was visible */}
-        <mesh position={[-0.55, 0.1, -0.78]} rotation={[0, 0, 0.1]}>
+        <mesh position={[0.55, 0.4, -0.78]} rotation={[0, 0, 0.1]}>
           <planeGeometry args={[0.1, 0.07]} />
           <meshBasicMaterial 
             map={graffitiTextures[4]} 
@@ -233,8 +233,8 @@ const BathroomScene: React.FC = () => {
         </mesh>
         
         {/* Graffiti 6 - "MY HARDEST HIT" - 50% larger as requested */}
-        <mesh position={[-0.5, 0.8, -0.77]} rotation={[0, 0, 0]}>
-          <planeGeometry args={[0.36, 0.24]} /> {/* 50% larger than original 0.24, 0.16 */}
+        <mesh position={[-0.45, 0.9, -0.77]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.5, 0.24]} /> {/* 50% larger than original 0.24, 0.16 */}
           <meshBasicMaterial 
             map={graffitiTextures[5]} 
             transparent={true} 
