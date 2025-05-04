@@ -187,9 +187,34 @@ const Controls: React.FC = () => {
       crosshairRect.left + crosshairRect.width/2 <= targetRect.right &&
       crosshairRect.top + crosshairRect.height/2 >= targetRect.top &&
       crosshairRect.top + crosshairRect.height/2 <= targetRect.bottom;
+      
+    // Calculate the distance from center of the target properly
+    let distanceFromCenter = 1.0; // Default to max distance
     
-    // Determine hit type based on distance from center
-    const distanceFromCenter = hitPosition.length();
+    if (isInsideTarget && targetRect) {
+      // Calculate target center in screen coordinates
+      const targetCenterX = targetRect.left + targetRect.width/2;
+      const targetCenterY = targetRect.top + targetRect.height/2;
+      
+      // Get crosshair position
+      const crosshairX = crosshairRect.left + crosshairRect.width/2;
+      const crosshairY = crosshairRect.top + crosshairRect.height/2;
+      
+      // Calculate actual distance from target center in pixels
+      const dx = crosshairX - targetCenterX;
+      const dy = crosshairY - targetCenterY;
+      
+      // Calculate Euclidean distance
+      const pixelDistance = Math.sqrt(dx*dx + dy*dy);
+      
+      // Normalize by target radius (half the target width or height, whichever is smaller)
+      const targetRadius = Math.min(targetRect.width, targetRect.height) / 2;
+      distanceFromCenter = pixelDistance / targetRadius;
+      
+      console.log(`Hit detection: distance=${distanceFromCenter.toFixed(2)}, pixelDist=${pixelDistance.toFixed(2)}, targetRadius=${targetRadius.toFixed(2)}`);
+    }
+    
+    // Determine hit type based on normalized distance from center
     let hitType = 'miss';
     let points = GAME_CONSTANTS.MISS_SCORE; // Default to 0 for a miss
     
