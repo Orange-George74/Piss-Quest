@@ -184,27 +184,29 @@ const BathroomScene: React.FC = () => {
           />
         </mesh>
         
-        {/* Graffiti 2 - "MACHINE GUN ZOEY" - larger and moved to view field */}
-        <mesh position={[0.7, 0.45, -0.77]} rotation={[0, 0, 0.05]}>
-          <planeGeometry args={[0.40, 0.20]} /> {/* Much larger for visibility */}
+        {/* Graffiti 2 - "MACHINE GUN ZOEY" - ULTRA VISIBLE with white tint */}
+        <mesh position={[0.65, 0.65, -0.75]} rotation={[0, 0, 0.05]}>
+          <planeGeometry args={[0.60, 0.30]} /> {/* Much larger for visibility */}
           <meshBasicMaterial 
             map={graffitiTextures[1]} 
             transparent={true} 
             depthWrite={false}
             side={THREE.DoubleSide}
             opacity={1.0} /* Force full opacity */
+            color={"#ffffff"} /* Add white tint to make it more visible */
           />
         </mesh>
         
-        {/* Graffiti 3 - "WTF AM I DOING..." - move to more visible position */}
-        <mesh position={[0, 0.25, -0.77]} rotation={[0, 0, 0]}>
-          <planeGeometry args={[0.5, 0.3]} /> {/* Much larger for visibility */}
+        {/* Graffiti 3 - "WTF AM I DOING..." - ULTRA VISIBLE */}
+        <mesh position={[0, 0.35, -0.75]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.8, 0.5]} /> {/* MUCH larger for visibility */}
           <meshBasicMaterial 
             map={graffitiTextures[2]} 
             transparent={true} 
             depthWrite={false}
             side={THREE.DoubleSide}
             opacity={1.0} /* Force full opacity */
+            color={"#ffffff"} /* Add white tint to make it more visible */
           />
         </mesh>
         
