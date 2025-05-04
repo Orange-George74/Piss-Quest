@@ -1,102 +1,48 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
-import { useKeyboardControls } from '@react-three/drei';
+import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { useFrame } from '@react-three/fiber';
+import { useKeyboardControls } from '@react-three/drei';
 import { nanoid } from 'nanoid';
-
-import { useGameState } from '../../lib/stores/useGameState';
 import { usePlayerState } from '../../lib/stores/usePlayerState';
-import { useAudio } from '../../lib/stores/useAudio';
+import { useGameState } from '../../lib/stores/useGameState';
 import { GAME_CONSTANTS } from '../../lib/constants';
+import { Projectile } from '../../lib/types';
 
-// Projectile interface - better typing
-interface Projectile {
-  id: string;
-  position: THREE.Vector3;
-  velocity: THREE.Vector3;
-  createdAt: number;
-  remove?: boolean;
-}
+// Create sound effects
+const hitSound = new Audio('/sounds/hit.mp3');
+const successSound = new Audio('/sounds/success.mp3');
+
+// Function to play hit sound
+const playHit = () => {
+  const hitSoundClone = hitSound.cloneNode() as HTMLAudioElement;
+  hitSoundClone.volume = 0.6;
+  hitSoundClone.play();
+};
+
+// Function to play success sound
+const playSuccess = () => {
+  const successSoundClone = successSound.cloneNode() as HTMLAudioElement;
+  successSoundClone.volume = 0.8;
+  successSoundClone.play();
+};
 
 const Controls: React.FC = () => {
-  const { camera } = useThree();
-  const { 
-    decrementSquirt, 
-    addScore, 
-    isRefilling,
-    recordHit,
-    gamePhase
-  } = useGameState();
-  const { 
-    streamColor,
-    weaponType,
-    swayAmount, 
-    swaySpeed,
-    crosshairPosition, 
-    updateSwayEffect, 
-    increaseDrunkenness 
-  } = usePlayerState();
-  const { playHit, playSuccess } = useAudio();
+  // Get state
+  const { streamColor, weaponType } = usePlayerState();
+  const { decrementSquirt, addScore, isRefilling } = useGameState();
   
-  // Track projectiles
+  // State for projectiles
   const [projectiles, setProjectiles] = useState<Projectile[]>([]);
-  const canShoot = useRef(true);
   
-  // Get keyboard controls
+  // Ref for limiting shoot rate
+  const canShoot = useRef(true);
+
+  // Subscribe to keyboard controls
   const shoot = useKeyboardControls((state) => state.shoot);
   
-  // Handle mouse click shooting
-  useEffect(() => {
-    const handleMouseDown = () => {
-      if (canShoot.current && !isRefilling) {
-        shootProjectile();
-      }
-    };
-    
-    window.addEventListener('mousedown', handleMouseDown);
-    return () => {
-      window.removeEventListener('mousedown', handleMouseDown);
-    };
-  }, [isRefilling]);
-  
-  // Update camera, crosshair, and drunkenness
+  // Handle shooting and projectile movement in every frame
   useFrame((state, delta) => {
-    // Apply crosshair sway in both menu and playing state
-    updateSwayEffect(delta);
-    
-    // Increase drunkenness only during gameplay
-    if (gamePhase === 'playing') {
-      increaseDrunkenness(delta);
-    }
-    
-    // Apply crosshair movement directly - much more exaggerated for visibility!
-    const crosshair = document.getElementById('dynamic-crosshair');
-    if (crosshair) {
-      const time = performance.now() * 0.001;
-      
-      // Create an extremely erratic, drunk-like motion with multiple sine waves - much wider range
-      const fastSway = Math.sin(time * 2.2) * 30;
-      const slowSway = Math.sin(time * 0.7) * 50;
-      const mediumSway = Math.cos(time * 1.5) * 40;
-      
-      // Apply a multi-frequency random movement with much larger range
-      // Using a multiplier of 6 to make it very extreme and cover much more area
-      const moveX = (fastSway + slowSway + mediumSway) * (swayAmount * 6);
-      const moveY = (Math.cos(time * 2.5) * 35 + Math.sin(time * 0.8) * 60) * (swayAmount * 6);
-      
-      // Log for debugging
-      console.log(`Crosshair sway: x=${moveX.toFixed(1)}, y=${moveY.toFixed(1)}, swayAmount=${swayAmount.toFixed(2)}`);
-      
-      // Apply the movement with a smooth transition
-      crosshair.style.transition = 'transform 0.05s ease-out';
-      crosshair.style.transform = `translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))`;
-    }
-    
-    // Keep camera stable
-    camera.rotation.x = 0;
-    camera.rotation.z = 0;
-    
-    // Handle keyboard shooting
+    // Shoot new projectile when space is pressed
     if (shoot && canShoot.current && !isRefilling) {
       shootProjectile();
       canShoot.current = false;
@@ -117,9 +63,14 @@ const Controls: React.FC = () => {
           );
           
           // Check for hitting the urinal - targets are positioned at [0, -0.10, -0.50]
-          // and with larger hit area to better match the visible target
-          if (newPos.z < -0.4 && Math.abs(newPos.x) < 0.6 && newPos.y > -0.3 && newPos.y < 0.3) {
-            // Determine hit type - target center is at [0, -0.10, -0.50] as defined in BathroomScene.tsx
+          if (newPos.z < -0.45) {
+            // First determine if we're hitting the actual target (circle with 0.2 radius)
+            // Target center is at [0, -0.10, -0.50] as defined in BathroomScene.tsx
+            const distFromCenterXY = Math.sqrt(
+              Math.pow(newPos.x, 2) + Math.pow(newPos.y + 0.10, 2) 
+            );
+            
+            // Calculate distance from center for scoring
             const distFromCenter = Math.sqrt(
               Math.pow(newPos.x, 2) + Math.pow(newPos.y + 0.10, 2) + Math.pow(newPos.z + 0.50, 2)
             );
@@ -182,7 +133,7 @@ const Controls: React.FC = () => {
             position: newPos,
             remove: false
           };
-        }).filter(p => !p.remove);
+        }).filter(p => p.remove !== true);
       });
     }
   });
@@ -211,12 +162,22 @@ const Controls: React.FC = () => {
     const targetContainerElement = document.querySelector('.target-container');
     const targetRect = targetContainerElement?.getBoundingClientRect();
     
-    // Determine if we hit inside the target at all
-    const isInsideTarget = targetRect && 
-      crosshairRect.left + crosshairRect.width/2 >= targetRect.left &&
-      crosshairRect.left + crosshairRect.width/2 <= targetRect.right &&
-      crosshairRect.top + crosshairRect.height/2 >= targetRect.top &&
-      crosshairRect.top + crosshairRect.height/2 <= targetRect.bottom;
+    // Create a more accurate circular hit area for the target
+    let isInsideTarget = false;
+    if (targetRect) {
+      // Calculate target center
+      const targetCenterX = targetRect.left + targetRect.width/2;
+      const targetCenterY = targetRect.top + targetRect.height/2;
+      
+      // Get distance from crosshair to target center
+      const dx = crosshairRect.left + crosshairRect.width/2 - targetCenterX;
+      const dy = crosshairRect.top + crosshairRect.height/2 - targetCenterY;
+      const distance = Math.sqrt(dx*dx + dy*dy);
+      
+      // Check if within the target's circle (80% of the smaller dimension)
+      const targetRadius = Math.min(targetRect.width, targetRect.height) * 0.4;
+      isInsideTarget = distance <= targetRadius;
+    }
     
     // Determine hit type based on distance from center
     const distanceFromCenter = hitPosition.length();
@@ -397,7 +358,24 @@ const Controls: React.FC = () => {
     // Add to body - splash sticks to any surface (target, urinal or wall)
     document.body.appendChild(splash);
     
-    // No removal timeout - splashes stay permanently until game end
+    // Create and add a 3D projectile
+    const camera = document.querySelector('canvas')?.parentElement;
+    if (camera) {
+      // Create vectors for the projectile
+      const projectileVelocity = new THREE.Vector3(normalizedX, normalizedY, -1).normalize().multiplyScalar(2);
+      const projectilePosition = new THREE.Vector3(0, 0, 0.5); // Start in front of camera
+      
+      // Add to projectiles state
+      setProjectiles(prev => [
+        ...prev,
+        {
+          id: nanoid(),
+          position: projectilePosition,
+          velocity: projectileVelocity,
+          createdAt: Date.now()
+        }
+      ]);
+    }
   };
   
   // Render all active projectiles
