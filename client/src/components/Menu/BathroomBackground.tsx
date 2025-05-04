@@ -19,6 +19,10 @@ const BathroomScene: React.FC = () => {
     useLoader(TextureLoader, '/images/graffiti/6.png'),
   ];
   
+  // Load our new graffiti images
+  const manGraffiti = useLoader(TextureLoader, '/images/man.png');
+  const toiletGraffiti = useLoader(TextureLoader, '/images/toilet.png');
+  
   // Load beer bottle textures
   const beerTextures = [
     useLoader(TextureLoader, '/images/props/beer-1.png'),
@@ -127,6 +131,30 @@ const BathroomScene: React.FC = () => {
             transparent={true} 
             depthWrite={false}
             side={THREE.DoubleSide}
+          />
+        </mesh>
+        
+        {/* New Graffiti - Man image - left of the smiley graffiti */}
+        <mesh position={[-0.8, 0.5, -0.77]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.35, 0.35]} />
+          <meshBasicMaterial 
+            map={manGraffiti} 
+            transparent={true} 
+            depthWrite={false}
+            side={THREE.DoubleSide}
+            opacity={1.0}
+          />
+        </mesh>
+        
+        {/* New Graffiti - Toilet image - right of the "INTERN WAS HERE" graffiti */}
+        <mesh position={[0.8, 0.35, -0.77]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.35, 0.5]} />
+          <meshBasicMaterial 
+            map={toiletGraffiti} 
+            transparent={true} 
+            depthWrite={false}
+            side={THREE.DoubleSide}
+            opacity={1.0}
           />
         </mesh>
         
