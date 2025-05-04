@@ -129,29 +129,29 @@ const Controls: React.FC = () => {
             // Simple scoring system with 5 levels: 100, 75, 50, 25, 10
             // Matches the same distances as the other hit detection system
             
-            // Black center bull's eye (100 points) - based on 0.02 radius from BathroomScene.tsx
-            if (distFromCenter < 0.03) {
+            // RED CENTER ZONE (100 points)
+            if (distFromCenter < 0.06) {
               addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
               playSuccess();
-              console.log('BULLSEYE HIT! +100 points');
+              console.log('RED CENTER ZONE HIT! +100 points');
             } 
-            // Yellow inner ring (75 points) - based on 0.03-0.06 radius from BathroomScene.tsx
-            else if (distFromCenter < 0.06) {
+            // FIRST BLACK ROUND LINE NEXT TO RED ZONE (75 points)
+            else if (distFromCenter < 0.08) {
               addScore(GAME_CONSTANTS.INNER_RING_SCORE);
               playHit();
-              console.log('Inner ring hit! +75 points');
+              console.log('First black line hit! +75 points');
             }
-            // Blue ring (50 points) - based on 0.08-0.11 radius from BathroomScene.tsx
-            else if (distFromCenter < 0.11) {
+            // SECOND BLACK ROUND LINE OUTSIDE RED ZONE (50 points)
+            else if (distFromCenter < 0.15) {
               addScore(GAME_CONSTANTS.MIDDLE_RING_SCORE);
               playHit();
-              console.log('Middle ring hit! +50 points');
+              console.log('Second black line hit! +50 points');
             }
-            // Red outer ring (25 points) - based on 0.15-0.18 radius from BathroomScene.tsx
+            // BETWEEN SECOND AND THIRD BLACK LINE (25 points)
             else if (distFromCenter < 0.18) {
               addScore(GAME_CONSTANTS.OUTER_RING_SCORE);
               playHit();
-              console.log('Outer ring hit! +25 points');
+              console.log('Between 2nd and 3rd line hit! +25 points');
             }
             // Paper hit (anywhere else on the urinal - 10 points)
             else {
@@ -225,33 +225,33 @@ const Controls: React.FC = () => {
       // Simple scoring system with 5 levels: 100, 75, 50, 25, 10
       // Distance is relative to center in the normalized coordinate system
       
-      // Black center bull's eye (100 points) - using same thresholds as 3D detection
-      if (distanceFromCenter < 0.03) {
+      // RED CENTER ZONE (100 points)
+      if (distanceFromCenter < 0.06) {
         hitType = 'bullseye';
         points = GAME_CONSTANTS.BULLSEYE_SCORE;
         playSuccess(); // Bullseye sound
-        console.log("BULLSEYE! +100 points");
+        console.log("RED CENTER ZONE HIT! +100 points");
       } 
-      // Yellow inner ring (75 points) 
-      else if (distanceFromCenter < 0.06) {
+      // FIRST BLACK ROUND LINE NEXT TO RED ZONE (75 points)
+      else if (distanceFromCenter < 0.08) {
         hitType = 'inner';
         points = GAME_CONSTANTS.INNER_RING_SCORE;
         playHit(); // Regular hit sound
-        console.log("Inner ring hit! +75 points");
+        console.log("First black line hit! +75 points");
       }
-      // Blue ring (50 points)
-      else if (distanceFromCenter < 0.11) {
+      // SECOND BLACK ROUND LINE OUTSIDE RED ZONE (50 points)
+      else if (distanceFromCenter < 0.15) {
         hitType = 'middle';
         points = GAME_CONSTANTS.MIDDLE_RING_SCORE;
         playHit(); // Regular hit sound
-        console.log("Middle ring hit! +50 points");
+        console.log("Second black line hit! +50 points");
       }
-      // Red outer ring (25 points)
+      // BETWEEN SECOND AND THIRD BLACK LINE (25 points)
       else if (distanceFromCenter < 0.18) {
         hitType = 'outer';
         points = GAME_CONSTANTS.OUTER_RING_SCORE;
         playHit(); // Regular hit sound
-        console.log("Outer ring hit! +25 points");
+        console.log("Between 2nd and 3rd line hit! +25 points");
       }
       // Paper hit (anywhere on the target but outside rings - 10 points)
       else {
