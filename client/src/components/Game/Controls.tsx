@@ -1,48 +1,102 @@
-import React, { useEffect, useRef, useState } from 'react';
-import * as THREE from 'three';
-import { useFrame } from '@react-three/fiber';
+import React, { useRef, useState, useEffect } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
 import { useKeyboardControls } from '@react-three/drei';
+import * as THREE from 'three';
 import { nanoid } from 'nanoid';
-import { usePlayerState } from '../../lib/stores/usePlayerState';
+
 import { useGameState } from '../../lib/stores/useGameState';
+import { usePlayerState } from '../../lib/stores/usePlayerState';
+import { useAudio } from '../../lib/stores/useAudio';
 import { GAME_CONSTANTS } from '../../lib/constants';
-import { Projectile } from '../../lib/types';
 
-// Create sound effects
-const hitSound = new Audio('/sounds/hit.mp3');
-const successSound = new Audio('/sounds/success.mp3');
-
-// Function to play hit sound
-const playHit = () => {
-  const hitSoundClone = hitSound.cloneNode() as HTMLAudioElement;
-  hitSoundClone.volume = 0.6;
-  hitSoundClone.play();
-};
-
-// Function to play success sound
-const playSuccess = () => {
-  const successSoundClone = successSound.cloneNode() as HTMLAudioElement;
-  successSoundClone.volume = 0.8;
-  successSoundClone.play();
-};
+// Projectile interface - better typing
+interface Projectile {
+  id: string;
+  position: THREE.Vector3;
+  velocity: THREE.Vector3;
+  createdAt: number;
+  remove?: boolean;
+}
 
 const Controls: React.FC = () => {
-  // Get state
-  const { streamColor, weaponType } = usePlayerState();
-  const { decrementSquirt, addScore, isRefilling } = useGameState();
+  const { camera } = useThree();
+  const { 
+    decrementSquirt, 
+    addScore, 
+    isRefilling,
+    recordHit,
+    gamePhase
+  } = useGameState();
+  const { 
+    streamColor,
+    weaponType,
+    swayAmount, 
+    swaySpeed,
+    crosshairPosition, 
+    updateSwayEffect, 
+    increaseDrunkenness 
+  } = usePlayerState();
+  const { playHit, playSuccess } = useAudio();
   
-  // State for projectiles
+  // Track projectiles
   const [projectiles, setProjectiles] = useState<Projectile[]>([]);
-  
-  // Ref for limiting shoot rate
   const canShoot = useRef(true);
-
-  // Subscribe to keyboard controls
+  
+  // Get keyboard controls
   const shoot = useKeyboardControls((state) => state.shoot);
   
-  // Handle shooting and projectile movement in every frame
+  // Handle mouse click shooting
+  useEffect(() => {
+    const handleMouseDown = () => {
+      if (canShoot.current && !isRefilling) {
+        shootProjectile();
+      }
+    };
+    
+    window.addEventListener('mousedown', handleMouseDown);
+    return () => {
+      window.removeEventListener('mousedown', handleMouseDown);
+    };
+  }, [isRefilling]);
+  
+  // Update camera, crosshair, and drunkenness
   useFrame((state, delta) => {
-    // Shoot new projectile when space is pressed
+    // Apply crosshair sway in both menu and playing state
+    updateSwayEffect(delta);
+    
+    // Increase drunkenness only during gameplay
+    if (gamePhase === 'playing') {
+      increaseDrunkenness(delta);
+    }
+    
+    // Apply crosshair movement directly - much more exaggerated for visibility!
+    const crosshair = document.getElementById('dynamic-crosshair');
+    if (crosshair) {
+      const time = performance.now() * 0.001;
+      
+      // Create an extremely erratic, drunk-like motion with multiple sine waves - much wider range
+      const fastSway = Math.sin(time * 2.2) * 30;
+      const slowSway = Math.sin(time * 0.7) * 50;
+      const mediumSway = Math.cos(time * 1.5) * 40;
+      
+      // Apply a multi-frequency random movement with much larger range
+      // Using a multiplier of 6 to make it very extreme and cover much more area
+      const moveX = (fastSway + slowSway + mediumSway) * (swayAmount * 6);
+      const moveY = (Math.cos(time * 2.5) * 35 + Math.sin(time * 0.8) * 60) * (swayAmount * 6);
+      
+      // Log for debugging
+      console.log(`Crosshair sway: x=${moveX.toFixed(1)}, y=${moveY.toFixed(1)}, swayAmount=${swayAmount.toFixed(2)}`);
+      
+      // Apply the movement with a smooth transition
+      crosshair.style.transition = 'transform 0.05s ease-out';
+      crosshair.style.transform = `translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px))`;
+    }
+    
+    // Keep camera stable
+    camera.rotation.x = 0;
+    camera.rotation.z = 0;
+    
+    // Handle keyboard shooting
     if (shoot && canShoot.current && !isRefilling) {
       shootProjectile();
       canShoot.current = false;
@@ -62,59 +116,24 @@ const Controls: React.FC = () => {
             proj.velocity.clone().multiplyScalar(delta)
           );
           
-          // Check for hitting the urinal - targets are positioned at [0, -0.10, -0.50]
-          if (newPos.z < -0.45) {
-            // First determine if we're hitting the actual target (circle with 0.2 radius)
-            // Target center is at [0, -0.10, -0.50] as defined in BathroomScene.tsx
-            const distFromCenterXY = Math.sqrt(
-              Math.pow(newPos.x, 2) + Math.pow(newPos.y + 0.10, 2) 
-            );
-            
-            // Calculate distance from center for scoring
+          // Check for hitting the urinal - new position is at [0, 0.65, -1.0]
+          if (newPos.z < -0.7 && Math.abs(newPos.x) < 0.6 && newPos.y > 0.3 && newPos.y < 1.0) {
+            // Determine hit type - target is at [0, 0.65, -1.32]
             const distFromCenter = Math.sqrt(
-              Math.pow(newPos.x, 2) + Math.pow(newPos.y + 0.10, 2) + Math.pow(newPos.z + 0.50, 2)
+              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.65, 2) + Math.pow(newPos.z + 1.32, 2)
             );
             
-            console.log(`Hit distance from center: ${distFromCenter.toFixed(3)}`);
-            
-            // Simple scoring system with 5 levels: 100, 75, 50, 25, 10
-            // Matches the same distances as the other hit detection system
-            
-            // RED CENTER ZONE (includes bullseye and red area) - 100 points
-            if (distFromCenter < 0.03) {
+            // Bullseye hit (center white dot)
+            if (distFromCenter < 0.05) {
               addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
               playSuccess();
-              console.log('RED CENTER ZONE HIT! +100 points');
+              console.log('Bullseye hit!');
             } 
-            // YELLOW RING - FIRST BLACK LINE (75 points)
-            else if (distFromCenter < 0.06) {
-              addScore(GAME_CONSTANTS.INNER_RING_SCORE);
-              playHit();
-              console.log('First black line hit! +75 points');
-            }
-            // BLUE RING - SECOND BLACK LINE (50 points)
-            else if (distFromCenter < 0.11) {
-              addScore(GAME_CONSTANTS.MIDDLE_RING_SCORE);
-              playHit();
-              console.log('Second black line hit! +50 points');
-            }
-            // BETWEEN BLUE AND RED OUTER RING (25 points)
-            else if (distFromCenter < 0.15) {
-              addScore(GAME_CONSTANTS.OUTER_RING_SCORE);
-              playHit();
-              console.log('Between 2nd and 3rd line hit! +25 points');
-            }
-            // RED OUTER RING (10 points)
-            else if (distFromCenter < 0.18) {
-              addScore(GAME_CONSTANTS.PAPER_SCORE);
-              playHit();
-              console.log('Outside third black line! +10 points');
-            }
-            // Paper hit (anywhere else on the urinal - 10 points)
+            // Regular hit (anywhere on the urinal)
             else {
-              addScore(GAME_CONSTANTS.PAPER_SCORE);
+              addScore(GAME_CONSTANTS.OUTER_RING_SCORE); // Using outer ring score
               playHit();
-              console.log('Paper hit! +10 points');
+              console.log('Target hit!');
             }
             
             // Remove this projectile on any hit
@@ -133,7 +152,7 @@ const Controls: React.FC = () => {
             position: newPos,
             remove: false
           };
-        }).filter(p => p.remove !== true);
+        }).filter(p => !p.remove);
       });
     }
   });
@@ -162,77 +181,49 @@ const Controls: React.FC = () => {
     const targetContainerElement = document.querySelector('.target-container');
     const targetRect = targetContainerElement?.getBoundingClientRect();
     
-    // Create a more accurate circular hit area for the target
-    let isInsideTarget = false;
-    if (targetRect) {
-      // Calculate target center
-      const targetCenterX = targetRect.left + targetRect.width/2;
-      const targetCenterY = targetRect.top + targetRect.height/2;
-      
-      // Get distance from crosshair to target center
-      const dx = crosshairRect.left + crosshairRect.width/2 - targetCenterX;
-      const dy = crosshairRect.top + crosshairRect.height/2 - targetCenterY;
-      const distance = Math.sqrt(dx*dx + dy*dy);
-      
-      // Check if within the target's circle (80% of the smaller dimension)
-      const targetRadius = Math.min(targetRect.width, targetRect.height) * 0.4;
-      isInsideTarget = distance <= targetRadius;
-    }
+    // Determine if we hit inside the target at all
+    const isInsideTarget = targetRect && 
+      crosshairRect.left + crosshairRect.width/2 >= targetRect.left &&
+      crosshairRect.left + crosshairRect.width/2 <= targetRect.right &&
+      crosshairRect.top + crosshairRect.height/2 >= targetRect.top &&
+      crosshairRect.top + crosshairRect.height/2 <= targetRect.bottom;
     
     // Determine hit type based on distance from center
     const distanceFromCenter = hitPosition.length();
     let hitType = 'miss';
     let points = GAME_CONSTANTS.MISS_SCORE; // Default to 0 for a miss
     
-    // Log the distance for debugging
-    console.log(`Distance from center: ${distanceFromCenter.toFixed(3)}`);
-    
     // Only score points if we hit inside the target
     if (isInsideTarget) {
-      // Simple scoring system with 5 levels: 100, 75, 50, 25, 10
-      // Distance is relative to center in the normalized coordinate system
-      
-      // RED CENTER ZONE (100 points)
-      if (distanceFromCenter < 0.03) {
+      // Bullseye hit (center red circle)
+      if (distanceFromCenter < 0.1) {
         hitType = 'bullseye';
         points = GAME_CONSTANTS.BULLSEYE_SCORE;
         playSuccess(); // Bullseye sound
-        console.log("RED CENTER ZONE HIT! +100 points");
       } 
-      // YELLOW RING - FIRST BLACK LINE (75 points)
-      else if (distanceFromCenter < 0.06) {
+      // Inner ring hit
+      else if (distanceFromCenter < 0.2) {
         hitType = 'inner';
         points = GAME_CONSTANTS.INNER_RING_SCORE;
         playHit(); // Regular hit sound
-        console.log("First black line hit! +75 points");
       }
-      // BLUE RING - SECOND BLACK LINE (50 points)
-      else if (distanceFromCenter < 0.11) {
+      // Middle ring hit
+      else if (distanceFromCenter < 0.4) {
         hitType = 'middle';
         points = GAME_CONSTANTS.MIDDLE_RING_SCORE;
         playHit(); // Regular hit sound
-        console.log("Second black line hit! +50 points");
       }
-      // BETWEEN BLUE AND RED OUTER RING (25 points)
-      else if (distanceFromCenter < 0.15) {
+      // Outer ring hit
+      else if (distanceFromCenter < 0.6) {
         hitType = 'outer';
         points = GAME_CONSTANTS.OUTER_RING_SCORE;
         playHit(); // Regular hit sound
-        console.log("Between 2nd and 3rd line hit! +25 points");
       }
-      // RED OUTER RING (10 points)
-      else if (distanceFromCenter < 0.18) {
-        hitType = 'paper';
-        points = GAME_CONSTANTS.PAPER_SCORE;
-        playHit(); // Regular hit sound
-        console.log("Outside third black line! +10 points");
-      }
-      // Paper hit (anywhere on the target but outside rings - 10 points)
+      // Still inside target but outside the rings
       else {
         hitType = 'paper';
-        points = GAME_CONSTANTS.PAPER_SCORE;
+        points = GAME_CONSTANTS.OUTER_RING_SCORE; // Same as outer ring
         playHit(); // Regular hit sound
-        console.log("Paper hit! +10 points");
       }
     } else {
       // Miss - no points, but still make a splash
@@ -267,21 +258,15 @@ const Controls: React.FC = () => {
     } else if (hitType === 'bullseye') {
       message = `+${points}`;
       color = '#FF4500'; // Orange-red for bullseye
-      // Add a special indicator for bullseye
-      scoreIndicator.style.filter = 'drop-shadow(0 0 10px gold)';
     } else if (hitType === 'inner') {
       message = `+${points}`;
       color = '#FFA500'; // Orange for inner ring
     } else if (hitType === 'middle') {
       message = `+${points}`;
       color = '#FFCC00'; // Yellow-orange for middle ring
-    } else if (hitType === 'outer') {
+    } else if (hitType === 'outer' || hitType === 'paper') {
       message = `+${points}`;
       color = '#FFFF00'; // Yellow for outer ring
-    } else if (hitType === 'paper') {
-      // Paper hit is worth 10 points
-      message = `+${points}`;
-      color = '#CCCC00'; // Darker yellow for paper/edge hits
     }
     
     // Style the indicator - with improved color scheme and visibility
@@ -358,24 +343,7 @@ const Controls: React.FC = () => {
     // Add to body - splash sticks to any surface (target, urinal or wall)
     document.body.appendChild(splash);
     
-    // Create and add a 3D projectile
-    const camera = document.querySelector('canvas')?.parentElement;
-    if (camera) {
-      // Create vectors for the projectile
-      const projectileVelocity = new THREE.Vector3(normalizedX, normalizedY, -1).normalize().multiplyScalar(2);
-      const projectilePosition = new THREE.Vector3(0, 0, 0.5); // Start in front of camera
-      
-      // Add to projectiles state
-      setProjectiles(prev => [
-        ...prev,
-        {
-          id: nanoid(),
-          position: projectilePosition,
-          velocity: projectileVelocity,
-          createdAt: Date.now()
-        }
-      ]);
-    }
+    // No removal timeout - splashes stay permanently until game end
   };
   
   // Render all active projectiles
