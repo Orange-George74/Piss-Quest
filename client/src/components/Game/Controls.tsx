@@ -126,26 +126,28 @@ const Controls: React.FC = () => {
             console.log(`Hit distance from center: ${distFromCenter.toFixed(3)}`);
             
             // Simple scoring system with 5 levels: 100, 75, 50, 25, 10
-            // Bullseye hit (100 points)
+            // Matches the same distances as the other hit detection system
+            
+            // Red center bull's eye (100 points)
             if (distFromCenter < 0.05) {
               addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
               playSuccess();
               console.log('BULLSEYE HIT! +100 points');
             } 
-            // Inner ring hit (75 points)
-            else if (distFromCenter < 0.10) {
+            // Yellow inner ring (75 points)
+            else if (distFromCenter < 0.12) {
               addScore(GAME_CONSTANTS.INNER_RING_SCORE);
               playHit();
               console.log('Inner ring hit! +75 points');
             }
-            // Middle ring hit (50 points)
-            else if (distFromCenter < 0.15) {
+            // First white ring (50 points)
+            else if (distFromCenter < 0.22) {
               addScore(GAME_CONSTANTS.MIDDLE_RING_SCORE);
               playHit();
               console.log('Middle ring hit! +50 points');
             }
-            // Outer ring hit (25 points)
-            else if (distFromCenter < 0.25) {
+            // Second white ring (25 points)
+            else if (distFromCenter < 0.32) {
               addScore(GAME_CONSTANTS.OUTER_RING_SCORE);
               playHit();
               console.log('Outer ring hit! +25 points');
@@ -220,29 +222,31 @@ const Controls: React.FC = () => {
     // Only score points if we hit inside the target
     if (isInsideTarget) {
       // Simple scoring system with 5 levels: 100, 75, 50, 25, 10
-      // Bullseye hit (100 points)
-      if (distanceFromCenter < 0.08) {
+      // Distance is relative to center in the normalized coordinate system
+      
+      // Red center bull's eye (100 points) - made smaller for more precision
+      if (distanceFromCenter < 0.05) {
         hitType = 'bullseye';
         points = GAME_CONSTANTS.BULLSEYE_SCORE;
         playSuccess(); // Bullseye sound
         console.log("BULLSEYE! +100 points");
       } 
-      // Inner ring hit (75 points)
-      else if (distanceFromCenter < 0.16) {
+      // Yellow inner ring (75 points) 
+      else if (distanceFromCenter < 0.12) {
         hitType = 'inner';
         points = GAME_CONSTANTS.INNER_RING_SCORE;
         playHit(); // Regular hit sound
         console.log("Inner ring hit! +75 points");
       }
-      // Middle ring hit (50 points)
-      else if (distanceFromCenter < 0.28) {
+      // First white ring (50 points)
+      else if (distanceFromCenter < 0.22) {
         hitType = 'middle';
         points = GAME_CONSTANTS.MIDDLE_RING_SCORE;
         playHit(); // Regular hit sound
         console.log("Middle ring hit! +50 points");
       }
-      // Outer ring hit (25 points)
-      else if (distanceFromCenter < 0.4) {
+      // Second white ring (25 points)
+      else if (distanceFromCenter < 0.32) {
         hitType = 'outer';
         points = GAME_CONSTANTS.OUTER_RING_SCORE;
         playHit(); // Regular hit sound
@@ -251,7 +255,7 @@ const Controls: React.FC = () => {
       // Paper hit (anywhere on the target but outside rings - 10 points)
       else {
         hitType = 'paper';
-        points = GAME_CONSTANTS.PAPER_SCORE; // Now using the fixed 10 points
+        points = GAME_CONSTANTS.PAPER_SCORE;
         playHit(); // Regular hit sound
         console.log("Paper hit! +10 points");
       }
@@ -300,7 +304,7 @@ const Controls: React.FC = () => {
       message = `+${points}`;
       color = '#FFFF00'; // Yellow for outer ring
     } else if (hitType === 'paper') {
-      // Paper hit is worth half the outer ring points
+      // Paper hit is worth 10 points
       message = `+${points}`;
       color = '#CCCC00'; // Darker yellow for paper/edge hits
     }
