@@ -184,8 +184,8 @@ const BathroomScene: React.FC = () => {
           />
         </mesh>
         
-        {/* Graffiti 2 - "MACHINE GUN ZOEY" - moved higher between SCORE window and 4.png */}
-        <mesh position={[0.8, 0.6, -0.78]} rotation={[0, 0, 0]}>
+        {/* Graffiti 2 - "MACHINE GUN ZOEY" - moved further right above Sniper Phil */}
+        <mesh position={[0.9, 0.5, -0.78]} rotation={[0, 0, 0]}>
           <planeGeometry args={[0.25, 0.12]} />
           <meshBasicMaterial 
             map={graffitiTextures[1]} 
@@ -195,8 +195,8 @@ const BathroomScene: React.FC = () => {
           />
         </mesh>
         
-        {/* Graffiti 3 - "WTF AM I DOING..." - same height as SCORE window but above urinal */}
-        <mesh position={[0, 0.2, -0.78]} rotation={[0, 0, 0]}>
+        {/* Graffiti 3 - "WTF AM I DOING..." - directly over the urinal */}
+        <mesh position={[0, 0.05, -0.78]} rotation={[0, 0, 0]}>
           <planeGeometry args={[0.28, 0.16]} />
           <meshBasicMaterial 
             map={graffitiTextures[2]} 
@@ -228,8 +228,8 @@ const BathroomScene: React.FC = () => {
           />
         </mesh>
         
-        {/* Graffiti 6 - "MY HARDEST HIT" - moved to top left corner as requested */}
-        <mesh position={[-0.7, 0.6, -0.78]} rotation={[0, 0, 0]}>
+        {/* Graffiti 6 - "MY HARDEST HIT" - moved higher and more to the right */}
+        <mesh position={[-0.5, 0.8, -0.78]} rotation={[0, 0, 0]}>
           <planeGeometry args={[0.24, 0.16]} />
           <meshBasicMaterial 
             map={graffitiTextures[5]} 
