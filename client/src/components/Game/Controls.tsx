@@ -116,11 +116,12 @@ const Controls: React.FC = () => {
             proj.velocity.clone().multiplyScalar(delta)
           );
           
-          // Check for hitting the urinal - new position is at [0, 0.65, -1.0]
-          if (newPos.z < -0.7 && Math.abs(newPos.x) < 0.6 && newPos.y > 0.3 && newPos.y < 1.0) {
-            // Determine hit type - target is at [0, 0.65, -1.32]
+          // Check for hitting the urinal - targets are positioned at [0, -0.10, -0.50]
+          // and with larger hit area to better match the visible target
+          if (newPos.z < -0.4 && Math.abs(newPos.x) < 0.6 && newPos.y > -0.3 && newPos.y < 0.3) {
+            // Determine hit type - target center is at [0, -0.10, -0.50] as defined in BathroomScene.tsx
             const distFromCenter = Math.sqrt(
-              Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.65, 2) + Math.pow(newPos.z + 1.32, 2)
+              Math.pow(newPos.x, 2) + Math.pow(newPos.y + 0.10, 2) + Math.pow(newPos.z + 0.50, 2)
             );
             
             console.log(`Hit distance from center: ${distFromCenter.toFixed(3)}`);
@@ -128,26 +129,26 @@ const Controls: React.FC = () => {
             // Simple scoring system with 5 levels: 100, 75, 50, 25, 10
             // Matches the same distances as the other hit detection system
             
-            // Red center bull's eye (100 points)
-            if (distFromCenter < 0.05) {
+            // Black center bull's eye (100 points) - based on 0.02 radius from BathroomScene.tsx
+            if (distFromCenter < 0.03) {
               addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
               playSuccess();
               console.log('BULLSEYE HIT! +100 points');
             } 
-            // Yellow inner ring (75 points)
-            else if (distFromCenter < 0.12) {
+            // Yellow inner ring (75 points) - based on 0.03-0.06 radius from BathroomScene.tsx
+            else if (distFromCenter < 0.06) {
               addScore(GAME_CONSTANTS.INNER_RING_SCORE);
               playHit();
               console.log('Inner ring hit! +75 points');
             }
-            // First white ring (50 points)
-            else if (distFromCenter < 0.22) {
+            // Blue ring (50 points) - based on 0.08-0.11 radius from BathroomScene.tsx
+            else if (distFromCenter < 0.11) {
               addScore(GAME_CONSTANTS.MIDDLE_RING_SCORE);
               playHit();
               console.log('Middle ring hit! +50 points');
             }
-            // Second white ring (25 points)
-            else if (distFromCenter < 0.32) {
+            // Red outer ring (25 points) - based on 0.15-0.18 radius from BathroomScene.tsx
+            else if (distFromCenter < 0.18) {
               addScore(GAME_CONSTANTS.OUTER_RING_SCORE);
               playHit();
               console.log('Outer ring hit! +25 points');
@@ -224,29 +225,29 @@ const Controls: React.FC = () => {
       // Simple scoring system with 5 levels: 100, 75, 50, 25, 10
       // Distance is relative to center in the normalized coordinate system
       
-      // Red center bull's eye (100 points) - made smaller for more precision
-      if (distanceFromCenter < 0.05) {
+      // Black center bull's eye (100 points) - using same thresholds as 3D detection
+      if (distanceFromCenter < 0.03) {
         hitType = 'bullseye';
         points = GAME_CONSTANTS.BULLSEYE_SCORE;
         playSuccess(); // Bullseye sound
         console.log("BULLSEYE! +100 points");
       } 
       // Yellow inner ring (75 points) 
-      else if (distanceFromCenter < 0.12) {
+      else if (distanceFromCenter < 0.06) {
         hitType = 'inner';
         points = GAME_CONSTANTS.INNER_RING_SCORE;
         playHit(); // Regular hit sound
         console.log("Inner ring hit! +75 points");
       }
-      // First white ring (50 points)
-      else if (distanceFromCenter < 0.22) {
+      // Blue ring (50 points)
+      else if (distanceFromCenter < 0.11) {
         hitType = 'middle';
         points = GAME_CONSTANTS.MIDDLE_RING_SCORE;
         playHit(); // Regular hit sound
         console.log("Middle ring hit! +50 points");
       }
-      // Second white ring (25 points)
-      else if (distanceFromCenter < 0.32) {
+      // Red outer ring (25 points)
+      else if (distanceFromCenter < 0.18) {
         hitType = 'outer';
         points = GAME_CONSTANTS.OUTER_RING_SCORE;
         playHit(); // Regular hit sound
