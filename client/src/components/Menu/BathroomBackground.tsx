@@ -201,25 +201,7 @@ const BathroomScene: React.FC = () => {
           />
         </mesh>
         
-        {/* Fallen over beer bottle */}
-        <mesh position={[-0.7, -0.5, -0.5]} rotation={[0, -0.3, Math.PI/2]}>
-          <planeGeometry args={[0.125, 0.25]} />
-          <meshBasicMaterial 
-            map={beerTextures[1]} 
-            transparent={true}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
-        
-        {/* Spilled beer bottle */}
-        <mesh position={[1.2, -0.48, -0.35]} rotation={[0, 0.5, Math.PI/2 + 0.2]}>
-          <planeGeometry args={[0.15, 0.3]} />
-          <meshBasicMaterial 
-            map={beerTextures[2]} 
-            transparent={true}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
+        {/* Removed fallen and spilled bottles */}
       </group>
     </group>
   );
