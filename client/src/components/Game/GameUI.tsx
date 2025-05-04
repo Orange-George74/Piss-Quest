@@ -379,7 +379,6 @@ const GameUI: React.FC = () => {
               position: 'absolute',
               top: '50%',
               left: '50%',
-              transform: `translate(${bonusPosition.x * 125}px, ${bonusPosition.y * 125}px)`,
               width: '40px',
               height: '40px',
               borderRadius: '50%',
@@ -391,9 +390,13 @@ const GameUI: React.FC = () => {
               display: 'flex',
               justifyContent: 'center',
               alignItems: 'center',
-              // Add some visual indication of timer
-              backgroundImage: `conic-gradient(transparent ${(1 - bonusTimer/GAME_CONSTANTS.BONUS_DURATION) * 360}deg, rgba(255, 255, 255, 0.2) 0)`,
-            }}
+              // Add CSS variables for the animation transform
+              '--x': `${bonusPosition.x * 125}px`,
+              '--y': `${bonusPosition.y * 125}px`,
+              transform: 'translate(var(--x), var(--y))',
+              // Add visual indication of timer
+              backgroundImage: `conic-gradient(transparent ${(1 - bonusTimer/GAME_CONSTANTS.BONUS_DURATION) * 360}deg, rgba(255, 255, 255, 0.3) 0)`,
+            } as React.CSSProperties}
           >
             <div
               style={{

@@ -125,24 +125,57 @@ const Controls: React.FC = () => {
               Math.pow(newPos.x, 2) + Math.pow(newPos.y - 0.65, 2) + Math.pow(newPos.z + 1.32, 2)
             );
             
-            // Bullseye hit (center white dot)
-            if (distFromCenter < 0.05) {
+            // Convert the position to normalized target coordinates (between -1 and 1)
+            const targetX = (newPos.x) / 0.3; // TARGET_SIZE is 0.3
+            const targetY = (newPos.y - 0.65) / 0.3;
+            const distanceFromCenter = Math.sqrt(targetX * targetX + targetY * targetY);
+            
+            // Record hit position for splash effect (normalized -1 to 1 coordinates)
+            recordHit(new THREE.Vector2(targetX, targetY), weaponType);
+            
+            // Bonus hit detection - check if active bonus was hit
+            if (bonusActive) {
+              // Convert 3D world coordinates to match the 2D bonus position
+              const bonusDistX = Math.abs(targetX - bonusPosition.x);
+              const bonusDistY = Math.abs(targetY - bonusPosition.y);
+              const bonusHit = bonusDistX < 0.3 && bonusDistY < 0.3;
+              
+              if (bonusHit) {
+                addScore(GAME_CONSTANTS.BONUS_SCORE);
+                playSuccess();
+                console.log('Bonus target hit! +200 points');
+                return { ...proj, remove: true };
+              }
+            }
+            
+            // Bullseye hit (center red dot)
+            if (distanceFromCenter < 0.2) {
               addScore(GAME_CONSTANTS.BULLSEYE_SCORE);
               playSuccess();
-              console.log('Bullseye hit!');
+              console.log('Bullseye hit! +100 points');
             } 
-            // Bonus hit
-            else if (bonusActive && Math.abs(newPos.x - bonusPosition.x) < 0.1 && 
-                     Math.abs(newPos.y - bonusPosition.y) < 0.1) {
-              addScore(GAME_CONSTANTS.BONUS_SCORE);
-              playSuccess();
-              console.log('Bonus target hit!');
-            } 
-            // Regular hit (anywhere on the urinal)
-            else {
-              addScore(GAME_CONSTANTS.OUTER_RING_SCORE); // Using outer ring score
+            // Inner ring hit
+            else if (distanceFromCenter < 0.4) {
+              addScore(GAME_CONSTANTS.INNER_RING_SCORE);
               playHit();
-              console.log('Target hit!');
+              console.log('Inner ring hit! +75 points');
+            }
+            // Middle ring hit
+            else if (distanceFromCenter < 0.6) {
+              addScore(GAME_CONSTANTS.MIDDLE_RING_SCORE);
+              playHit();
+              console.log('Middle ring hit! +50 points');
+            }
+            // Outer ring hit
+            else if (distanceFromCenter < 0.9) {
+              addScore(GAME_CONSTANTS.OUTER_RING_SCORE);
+              playHit();
+              console.log('Outer ring hit! +25 points');
+            }
+            // Miss (still hit the urinal)
+            else {
+              playHit();
+              console.log('Miss! +0 points');
             }
             
             // Remove this projectile on any hit
@@ -204,6 +237,44 @@ const Controls: React.FC = () => {
     
     // Only score points if we hit inside the target
     if (isInsideTarget) {
+      // Check for bonus target hit first
+      if (bonusActive) {
+        // Get the crosshair position in normalized coordinates
+        const targetContainer = document.querySelector('.target-container');
+        if (targetContainer) {
+          const targetRect = targetContainer.getBoundingClientRect();
+          
+          // Calculate relative position within the target (0,0 is center)
+          const targetCenterX = targetRect.left + targetRect.width / 2;
+          const targetCenterY = targetRect.top + targetRect.height / 2;
+          
+          // Calculate click position relative to target center
+          const clickX = crosshairRect.left + crosshairRect.width / 2 - targetCenterX;
+          const clickY = crosshairRect.top + crosshairRect.height / 2 - targetCenterY;
+          
+          // Normalize to -1 to 1 range
+          const normalizedClickX = clickX / (targetRect.width / 2);
+          const normalizedClickY = clickY / (targetRect.height / 2);
+          
+          // Get bonus target position (which is in normalized -0.8 to 0.8 range)
+          // Calculate distance to bonus target
+          const bonusDistX = Math.abs(normalizedClickX - bonusPosition.x);
+          const bonusDistY = Math.abs(normalizedClickY - bonusPosition.y);
+          
+          // Check if hit is within bonus target radius (0.3 is the detection radius)
+          if (bonusDistX < 0.3 && bonusDistY < 0.3) {
+            hitType = 'bonus';
+            points = GAME_CONSTANTS.BONUS_SCORE; // 200 points
+            playSuccess(); // Success sound
+            console.log('BONUS TARGET HIT! +200 points');
+            // Record the hit with the bonus location
+            recordHit(new THREE.Vector2(bonusPosition.x, bonusPosition.y), weaponType);
+            // Exit early
+            return;
+          }
+        }
+      }
+      
       // Bullseye hit (center red circle)
       if (distanceFromCenter < 0.1) {
         hitType = 'bullseye';
