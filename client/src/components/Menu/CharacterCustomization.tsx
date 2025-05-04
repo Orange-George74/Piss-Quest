@@ -4,6 +4,7 @@ import { usePlayerState } from '../../lib/stores/usePlayerState';
 import { CHARACTER_OPTIONS } from '../../lib/constants';
 import { cn } from '../../lib/utils';
 import { WeaponType } from '../../lib/types';
+import BathroomBackground from './BathroomBackground';
 
 const CharacterCustomization: React.FC = () => {
   const { setGamePhase } = useGameState();
@@ -83,8 +84,11 @@ const CharacterCustomization: React.FC = () => {
   };
   
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-blue-900 to-blue-950 text-white">
-      <div className="w-full max-w-4xl p-8 bg-black/80 text-center">
+    <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
+      {/* Bathroom background from the game */}
+      <BathroomBackground />
+      
+      <div className="w-full max-w-4xl p-8 bg-black/70 text-center backdrop-blur-sm z-10">
         {/* Title styled similar to the reference */}
         <h1 
           className="text-4xl font-extrabold mb-8 text-center text-yellow-300"

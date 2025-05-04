@@ -4,6 +4,7 @@ import { usePlayerState } from '../../lib/stores/usePlayerState';
 import { CHARACTER_OPTIONS } from '../../lib/constants';
 import { cn } from '../../lib/utils';
 import { WeaponType } from '../../lib/types';
+import BathroomBackground from './BathroomBackground';
 
 const MainMenu: React.FC = () => {
   const { setGamePhase } = useGameState();
