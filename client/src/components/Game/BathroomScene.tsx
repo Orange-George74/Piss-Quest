@@ -184,25 +184,27 @@ const BathroomScene: React.FC = () => {
           />
         </mesh>
         
-        {/* Graffiti 2 - "MACHINE GUN ZOEY" - moved further right above Sniper Phil */}
-        <mesh position={[0.9, 0.5, -0.78]} rotation={[0, 0, 0]}>
-          <planeGeometry args={[0.25, 0.12]} />
+        {/* Graffiti 2 - "MACHINE GUN ZOEY" - larger and moved to view field */}
+        <mesh position={[0.7, 0.45, -0.77]} rotation={[0, 0, 0.05]}>
+          <planeGeometry args={[0.40, 0.20]} /> {/* Much larger for visibility */}
           <meshBasicMaterial 
             map={graffitiTextures[1]} 
             transparent={true} 
             depthWrite={false}
             side={THREE.DoubleSide}
+            opacity={1.0} /* Force full opacity */
           />
         </mesh>
         
-        {/* Graffiti 3 - "WTF AM I DOING..." - directly over the urinal */}
-        <mesh position={[0, 0.05, -0.78]} rotation={[0, 0, 0]}>
-          <planeGeometry args={[0.28, 0.16]} />
+        {/* Graffiti 3 - "WTF AM I DOING..." - move to more visible position */}
+        <mesh position={[0, 0.25, -0.77]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.5, 0.3]} /> {/* Much larger for visibility */}
           <meshBasicMaterial 
             map={graffitiTextures[2]} 
             transparent={true} 
             depthWrite={false}
             side={THREE.DoubleSide}
+            opacity={1.0} /* Force full opacity */
           />
         </mesh>
         
@@ -228,9 +230,9 @@ const BathroomScene: React.FC = () => {
           />
         </mesh>
         
-        {/* Graffiti 6 - "MY HARDEST HIT" - moved higher and more to the right */}
-        <mesh position={[-0.5, 0.8, -0.78]} rotation={[0, 0, 0]}>
-          <planeGeometry args={[0.24, 0.16]} />
+        {/* Graffiti 6 - "MY HARDEST HIT" - 50% larger as requested */}
+        <mesh position={[-0.5, 0.8, -0.77]} rotation={[0, 0, 0]}>
+          <planeGeometry args={[0.36, 0.24]} /> {/* 50% larger than original 0.24, 0.16 */}
           <meshBasicMaterial 
             map={graffitiTextures[5]} 
             transparent={true} 
