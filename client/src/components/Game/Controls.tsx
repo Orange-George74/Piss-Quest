@@ -74,15 +74,20 @@ const Controls: React.FC = () => {
     if (crosshair) {
       const time = performance.now() * 0.001;
       
-      // Create an extremely erratic, drunk-like motion with multiple sine waves - much wider range
-      const fastSway = Math.sin(time * 2.2) * 30;
-      const slowSway = Math.sin(time * 0.7) * 50;
-      const mediumSway = Math.cos(time * 1.5) * 40;
+      // Create a more controlled drunk-like motion that stays more often in target zone
+      // Reduced amplitude by 20% to stay in target more often
+      const fastSway = Math.sin(time * 2.2) * 24; // Reduced from 30
+      const slowSway = Math.sin(time * 0.7) * 40; // Reduced from 50
+      const mediumSway = Math.cos(time * 1.5) * 32; // Reduced from 40
       
-      // Apply a multi-frequency random movement with much larger range
-      // Using a multiplier of 6 to make it very extreme and cover much more area
-      const moveX = (fastSway + slowSway + mediumSway) * (swayAmount * 6);
-      const moveY = (Math.cos(time * 2.5) * 35 + Math.sin(time * 0.8) * 60) * (swayAmount * 6);
+      // Add center-biasing factor to keep crosshair more often in the target zone
+      // This creates a tendency for the crosshair to return toward the center
+      const centerBias = Math.sin(time * 0.3) * 20 * (1 - swayAmount * 0.5); // Bias toward center
+      
+      // Apply multi-frequency movement with reduced range to spend more time in target
+      // Reduced multiplier from 6 to 5 for 20% more target time
+      const moveX = (fastSway + slowSway + mediumSway + centerBias) * (swayAmount * 5);
+      const moveY = (Math.cos(time * 2.5) * 28 + Math.sin(time * 0.8) * 48 + centerBias) * (swayAmount * 5);
       
       // Log for debugging
       console.log(`Crosshair sway: x=${moveX.toFixed(1)}, y=${moveY.toFixed(1)}, swayAmount=${swayAmount.toFixed(2)}`);

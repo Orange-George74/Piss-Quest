@@ -30,14 +30,14 @@ export const GAME_CONSTANTS = {
   }
 };
 
-// Sway effect constants - extremely exaggerated for visible drunk effect
+// Sway effect constants - adjusted to keep aim more often in target zone
 export const SWAY_CONSTANTS = {
   BASE_SWAY_SPEED: 1.5,      // Start with faster movement
-  MAX_SWAY_SPEED: 6.0,       // Maximum speed is extreme
+  MAX_SWAY_SPEED: 5.0,       // Reduced maximum speed for better targeting
   BASE_SWAY_AMPLITUDE: 0.2,  // Start with significant sway
-  MAX_SWAY_AMPLITUDE: 1.0,   // Maximum amplitude is very large
-  SWAY_PROGRESSION_RATE: 0.1, // Progression rate is faster
-  DRUNKENNESS_RATE: 0.08,    // Drunkenness increases more rapidly
+  MAX_SWAY_AMPLITUDE: 0.8,   // Reduced maximum amplitude by 20% for more on-target time
+  SWAY_PROGRESSION_RATE: 0.08, // Slightly slower progression rate
+  DRUNKENNESS_RATE: 0.07,    // Slightly reduced drunkenness increase rate
 };
 
 // Game phase types
