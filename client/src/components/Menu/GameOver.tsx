@@ -53,12 +53,23 @@ const GameOver: React.FC = () => {
       {/* Bathroom background from the game */}
       <BathroomBackground />
       
-      {/* Desktop Optimized badge */}
-      <div className="absolute top-4 left-4 z-20 bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full border border-yellow-500 flex items-center">
-        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-1 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-        <span className="text-yellow-100 font-semibold text-sm tracking-wide">Desktop Optimized</span>
+      {/* 16+ Warning image in top left corner */}
+      <div className="absolute top-4 left-4 z-20 w-48">
+        <img 
+          src="/images/age-warning.png" 
+          alt="16+ Warning: This game contains explicit images that may be offensive to some players" 
+          className="w-full" 
+        />
+      </div>
+      
+      {/* Desktop Optimized badge - positioned at the top right */}
+      <div className="absolute top-4 right-4 z-20">
+        <div className="bg-black/40 backdrop-blur-sm px-3 py-1 rounded-full border border-yellow-500 flex items-center">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-1 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span className="text-yellow-100 font-semibold text-sm tracking-wide">Desktop Optimized</span>
+        </div>
       </div>
       
       <motion.div 
