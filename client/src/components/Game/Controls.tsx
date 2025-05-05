@@ -45,7 +45,7 @@ const Controls: React.FC = () => {
   // Get keyboard controls
   const shoot = useKeyboardControls((state) => state.shoot);
   
-  // Handle mouse and touch shooting
+  // Handle mouse shooting
   useEffect(() => {
     const handleMouseDown = () => {
       if (canShoot.current && !isRefilling) {
@@ -53,19 +53,10 @@ const Controls: React.FC = () => {
       }
     };
     
-    // Handle touch events for mobile devices
-    const handleTouchStart = () => {
-      if (canShoot.current && !isRefilling) {
-        shootProjectile();
-      }
-    };
-    
     window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('touchstart', handleTouchStart);
     
     return () => {
       window.removeEventListener('mousedown', handleMouseDown);
-      window.removeEventListener('touchstart', handleTouchStart);
     };
   }, [isRefilling]);
   

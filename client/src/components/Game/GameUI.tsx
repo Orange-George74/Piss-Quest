@@ -176,54 +176,7 @@ const GameUI: React.FC = () => {
         </div>
       </div>
       
-      {/* Mobile-friendly SHOOT button - centered and higher */}
-      {gamePhase === 'playing' && (
-        <div 
-          id="shoot-button"
-          onClick={() => {
-            // Create and dispatch a mousedown event to trigger shooting
-            const event = new MouseEvent('mousedown', {
-              bubbles: true,
-              cancelable: true,
-              view: window
-            });
-            document.dispatchEvent(event);
-          }}
-          onTouchStart={() => {
-            // Also trigger a touch event for mobile
-            const event = new TouchEvent('touchstart', {
-              bubbles: true,
-              cancelable: true,
-              view: window
-            });
-            document.dispatchEvent(event);
-          }}
-          style={{
-            position: 'absolute',
-            bottom: '108px',
-            right: '20px',
-            width: '120px',
-            height: '60px',
-            backgroundColor: '#FF3300',
-            color: 'white',
-            borderRadius: '15px',
-            fontSize: '24px',
-            fontWeight: 'bold',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            boxShadow: '0 4px 8px rgba(0, 0, 0, 0.5)',
-            cursor: 'pointer',
-            userSelect: 'none',
-            border: '3px solid #FF6600',
-            pointerEvents: 'auto',
-            zIndex: 103,
-            touchAction: 'manipulation' // Improve touch behavior
-          }}
-        >
-          SHOOT
-        </div>
-      )}
+      {/* Removed mobile-specific SHOOT button */}
 
       {/* Squirts remaining display - enhanced visibility */}
       <div style={{
