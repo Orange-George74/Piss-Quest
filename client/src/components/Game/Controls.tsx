@@ -59,20 +59,6 @@ const Controls: React.FC = () => {
     };
   }, [isRefilling]);
   
-  // Handle touch screen shooting for mobile users
-  useEffect(() => {
-    const handleTouchStart = () => {
-      if (canShoot.current && !isRefilling) {
-        shootProjectile();
-      }
-    };
-    
-    window.addEventListener('touchstart', handleTouchStart);
-    return () => {
-      window.removeEventListener('touchstart', handleTouchStart);
-    };
-  }, [isRefilling]);
-  
   // Update camera, crosshair, and drunkenness
   useFrame((state, delta) => {
     // Apply crosshair sway in both menu and playing state
