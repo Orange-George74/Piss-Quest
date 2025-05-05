@@ -12,7 +12,9 @@ import SoundManager from "./components/Game/SoundManager";
 import MainMenu from "./components/Menu/MainMenu";
 import CharacterCustomization from "./components/Menu/CharacterCustomization";
 import GameOver from "./components/Menu/GameOver";
+import MobileOrientationHint from "./components/MobileOrientationHint";
 import "@fontsource/inter";
+import "./styles/mobile.css";
 
 // Loading screen component
 const LoadingScreen = () => (
@@ -163,6 +165,9 @@ function App() {
 
   return (
     <div style={{ width: '100vw', height: '100vh', position: 'relative', overflow: 'hidden' }}>
+      {/* Mobile orientation hint - only shows on mobile devices in portrait mode */}
+      <MobileOrientationHint />
+      
       {showCanvas && (
         <KeyboardControls map={CONTROLS}>
           {gamePhase === 'menu' && <MainMenu />}
