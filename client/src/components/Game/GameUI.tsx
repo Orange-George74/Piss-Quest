@@ -189,6 +189,15 @@ const GameUI: React.FC = () => {
             });
             document.dispatchEvent(event);
           }}
+          onTouchStart={() => {
+            // Also trigger a touch event for mobile
+            const event = new TouchEvent('touchstart', {
+              bubbles: true,
+              cancelable: true,
+              view: window
+            });
+            document.dispatchEvent(event);
+          }}
           style={{
             position: 'absolute',
             bottom: '108px',
@@ -208,7 +217,8 @@ const GameUI: React.FC = () => {
             userSelect: 'none',
             border: '3px solid #FF6600',
             pointerEvents: 'auto',
-            zIndex: 103
+            zIndex: 103,
+            touchAction: 'manipulation' // Improve touch behavior
           }}
         >
           SHOOT

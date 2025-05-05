@@ -85,7 +85,13 @@ export const usePlayerState = create<PlayerState>((set, get) => ({
     // Move the DOM element directly
     const crosshair = document.getElementById('dynamic-crosshair');
     if (crosshair) {
-      crosshair.style.transform = `translate(calc(-50% + ${crosshairX}px), calc(-50% + ${crosshairY}px))`;
+      // Apply the movement with a smooth transition
+      // Use transform3d for better performance on mobile
+      crosshair.style.transform = `translate3d(calc(-50% + ${crosshairX}px), calc(-50% + ${crosshairY}px), 0)`;
+      
+      // Ensure the transition is smooth but not too slow
+      crosshair.style.transition = 'transform 0.05s ease-out';
+      
       // Debug the position
       console.log(`Crosshair sway: x=${(window.innerWidth/2 + crosshairX).toFixed(1)}, y=${(window.innerHeight/2 + crosshairY).toFixed(1)}, swayAmount=${swayAmount.toFixed(2)}`);
     }
